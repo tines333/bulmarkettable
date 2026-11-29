@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BulMarket Table – вариант Б</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#e9e9e6;color:#1d1d1b;padding:32px 16px}
+.frame{max-width:1200px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.12);background:#f6efe3;padding-bottom:30px}
+img{display:block;max-width:100%}
+.btn{display:inline-block;border:0;border-radius:999px;padding:12px 22px;font:600 15px Inter;cursor:pointer;text-decoration:none}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px}
+.logo{font:600 24px Lora;color:#7a2e1c}
+.lang{font:500 13px Inter;color:#7a2e1c}
+.wx{background:#2f4a3a;color:#f3eadb;padding:22px 28px;display:flex;gap:28px;align-items:center}
+.wx h1{font:600 26px Lora}
+.fc{display:flex;gap:6px;flex:1}.fc div{flex:1;text-align:center;font-size:12px;line-height:1.5;padding:6px 2px;border-radius:8px;background:rgba(255,255,255,.08)}
+.fc .ic{font-size:20px;line-height:1.2}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;padding:28px}
+.ph{background:#e7dcc8 center/cover;display:flex;align-items:center;justify-content:center;color:#a08c70;font:500 14px Lora;font-style:italic}
+.hero .ph{border-radius:12px;height:360px}
+h2{font:600 30px Lora;color:#3b2a1e;line-height:1.2}
+.cols{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:22px;padding:0 28px}
+.box{background:#fffaf2;border:1px solid #e7dcc8;border-radius:12px;padding:18px}
+h3{font:600 17px Lora;color:#7a2e1c;margin-bottom:8px}
+ul.k{list-style:none;font-size:14px;line-height:1.9}ul.k li:before{content:"✓ ";color:#4a8b2c;font-weight:600}
+ul.n{list-style:none;font-size:14px;line-height:1.9;color:#666}ul.n li:before{content:"+ "}
+ol.s{padding-left:18px;font-size:14px;line-height:1.7}
+.price{font:600 26px Lora;color:#3b2a1e}
+.qty{display:inline-flex;border:1px solid #d8c9b0;border-radius:999px;font-size:15px;background:#fffaf2}.qty span{padding:9px 13px}
+.sec{display:flex;justify-content:space-between;align-items:end;padding:38px 28px 0}
+.sec h2{font-size:26px}
+.tabs{display:flex;gap:8px;padding:16px 28px 0;flex-wrap:wrap}
+.tabs span{border:1px solid #d8c9b0;border-radius:999px;padding:8px 16px;font-size:14px;color:#5a4a3c;background:#fffaf2;cursor:pointer}
+.tabs span.on{background:#2f4a3a;color:#f3eadb;border-color:#2f4a3a}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:20px 28px 0}
+.g{background:#fffaf2;border:1px solid #e7dcc8;border-radius:12px;overflow:hidden}
+.g .ph{height:170px}
+.g .t{padding:16px}
+.g b{font:600 17px Lora;color:#3b2a1e}
+.g .meta{color:#7a6a58;font-size:14px;margin:4px 0 12px}
+.g .row{display:flex;justify-content:space-between;align-items:center}
+.g .p{font:600 19px Lora;color:#3b2a1e}
+.mini{background:#2f4a3a;color:#fff;padding:8px 16px;font-size:13px}
+@media(max-width:760px){.hero,.cols,.grid{grid-template-columns:1fr}.wx{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="top"><div class="logo">BulMarket Table</div><div style="display:flex;gap:18px;align-items:center"><span class="lang"><b>BG</b> · EN · NL</span><a class="btn" style="background:#7a2e1c;color:#fff;padding:9px 16px;font-size:13px" href="#">Пазарувай в bulmarket24 →</a></div></div>
+
+  <div class="wx">
+    <div style="min-width:280px"><h1>Какво да хапна в това време?</h1><div style="margin-top:6px;font-size:16px"><span class="wxIcon"></span> <span class="wxNow">Зареждам времето…</span></div><div style="font-size:13px;opacity:.7;margin-top:2px">Айндховен</div></div>
+    <div class="fc" id="fc"></div>
+  </div>
+
+  <div class="hero">
+    <div class="ph pepper">снимка на сета</div>
+    <div>
+      <div style="font:500 14px Lora;color:#7a2e1c;font-style:italic">Сет за днес, когато навън е <span class="wxShort">хладно</span></div>
+      <h2 style="margin:8px 0 10px">Пълнени пиперки с ориз на фурна</h2>
+      <p style="font-size:15px;line-height:1.7;color:#5a4a3c;margin-bottom:16px">Постно ястие, което мирише на неделен обяд. Всичко нужно – в една кутия, в цели пакети.</p>
+      <div style="display:flex;gap:22px;font-size:14px;color:#5a4a3c;margin-bottom:20px"><span>🍽 2 хранения × 3 порции</span><span>⏱ 60 мин.</span></div>
+      <div style="display:flex;align-items:center;gap:14px"><span class="price">32 €</span><span class="qty"><span>−</span><span>1</span><span>+</span></span><a class="btn" style="background:#2f4a3a;color:#fff" href="#">Поръчай сета</a></div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="box"><h3>Какво получаваш</h3><ul class="k"><li>Червени чушки 1,5 кг</li><li>Ориз 1 кг</li><li>Лук 1 кг, моркови 500 г</li><li>Картофи 1 кг</li><li>Домати 1 кг, магданоз</li><li>Олио 1 л</li></ul></div>
+    <div class="box"><h3>Ще ти трябва</h3><ul class="n"><li>Сол</li><li>2–3 яйца (по желание)</li><li>1 ч.ч. мляко (по желание)</li></ul></div>
+    <div class="box"><h3>Начин на приготвяне</h3><ol class="s"><li>Почисти чушките и ги посоли отвътре.</li><li>Запържи лука и морковите, добави ориза, картофите и доматите.</li><li>Напълни чушките, залей с вода до половината.</li><li>Печи в умерена фурна.</li></ol></div>
+  </div>
+
+  <div class="sec"><h2>Всички сетове</h2><span style="font:500 14px Lora;font-style:italic;color:#7a2e1c">Поръчваш, плащаш и готово</span></div>
+  <div class="tabs"><span class="on">Всички</span><span>Единични</span><span>Седмични – 3 рецепти</span><span>Седмични – 4 рецепти</span></div>
+  <div class="grid">
+    <div class="g"><div class="ph pepper">снимка</div><div class="t"><b>Пълнени пиперки с ориз</b><div class="meta">Единичен · 2 хранения × 3 порции</div><div class="row"><span class="p">32 €</span><a class="btn mini" href="#">Поръчай</a></div></div></div>
+    <div class="g"><div class="ph">снимка предстои</div><div class="t"><b>Седмичен сет – 3 рецепти</b><div class="meta">3 вечери × 3 порции</div><div class="row"><span class="p">от 79 €</span><a class="btn mini" href="#">Виж сета</a></div></div></div>
+    <div class="g"><div class="ph">снимка предстои</div><div class="t"><b>Седмичен сет – 4 рецепти</b><div class="meta">4 вечери × 3 порции</div><div class="row"><span class="p">от 99 €</span><a class="btn mini" href="#">Виж сета</a></div></div></div>
+  </div>
+</div>
+
+<script>
+const IMG='https://bulmarket24.nl/wp-content/uploads/2026/11/piperki-palneni-s-oriz-na-furna.jpg';
+const im=new Image();im.onload=()=>document.querySelectorAll('.pepper').forEach(e=>{e.style.backgroundImage=`url(${IMG})`;e.textContent=''});im.src=IMG;
+const D=['Нд','Пн','Вт','Ср','Чт','Пт','Сб'];
+function wx(c,day){if(c===0)return[day?'☀️':'🌙',day?'ясно':'ясна нощ'];if(c<=2)return[day?'🌤':'☁️','разкъсана облачност'];if(c===3)return['☁️','облачно'];if(c<=48)return['🌫','мъгла'];if(c<=67||(c>=80&&c<=82))return['🌧','дъжд'];if(c<=77||c===85||c===86)return['🌨','сняг'];return['⛈','гръмотевици'];}
+fetch('https://api.open-meteo.com/v1/forecast?latitude=51.44&longitude=5.48&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe/Amsterdam')
+.then(r=>r.json()).then(d=>{
+  const c=d.current,[ic,txt]=wx(c.weather_code,c.is_day),t=Math.round(c.temperature_2m);
+  document.querySelector('.wxIcon').textContent=ic;
+  document.querySelector('.wxNow').textContent=`В момента времето отвън е ${t} °C, ${txt}`;
+  document.querySelector('.wxShort').textContent=t<10?'студено':t<18?'хладно':'топло';
+  document.getElementById('fc').innerHTML=d.daily.time.map((x,i)=>`<div><div>${i?D[new Date(x).getDay()]:'Днес'}</div><div class="ic">${wx(d.daily.weather_code[i],1)[0]}</div><div><b>${Math.round(d.daily.temperature_2m_max[i])}°</b> / ${Math.round(d.daily.temperature_2m_min[i])}°</div><div style="opacity:.75">💧${d.daily.precipitation_probability_max[i]}%</div></div>`).join('');
+}).catch(()=>document.querySelector('.wxNow').textContent='Времето не се зареди');
+</script>
+</body>
+</html>

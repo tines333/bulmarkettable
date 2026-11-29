@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BulMarket Table – варианти</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#e9e9e6;color:#1d1d1b;padding:32px 16px}
+.label{max-width:1200px;margin:0 auto 10px;font:600 15px Inter;color:#444;letter-spacing:.02em}
+.frame{max-width:1200px;margin:0 auto 56px;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+img{display:block;max-width:100%}
+.btn{display:inline-block;border:0;border-radius:999px;padding:12px 22px;font:600 15px Inter;cursor:pointer;text-decoration:none}
+.lang{font:500 13px Inter;opacity:.85}.lang b{opacity:1}
+.fc{display:flex;gap:6px}.fc div{flex:1;text-align:center;font-size:12px;line-height:1.5;padding:6px 2px;border-radius:8px}
+.fc .ic{font-size:20px;line-height:1.2}
+ul.k{list-style:none;font-size:14px;line-height:1.9}ul.k li:before{content:"✓ ";color:#4a8b2c;font-weight:600}
+ul.n{list-style:none;font-size:14px;line-height:1.9;color:#666}ul.n li:before{content:"+ ";}
+ol.s{padding-left:18px;font-size:14px;line-height:1.7}
+/* A */
+#A{transition:background .6s;padding:22px}
+#A .top{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:18px}
+#A .logo{font:600 22px Inter;color:#fff}
+#A .wx{display:grid;grid-template-columns:1.1fr 1.4fr;gap:24px;color:#fff;margin-bottom:22px;align-items:center}
+#A .wx h1{font:600 30px Inter;line-height:1.2}
+#A .now{font-size:17px;margin-top:8px;opacity:.95}
+#A .fc div{background:rgba(255,255,255,.18);color:#fff}
+#A .card{background:#fff;border-radius:14px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+#A .card .body{padding:26px}
+#A .sets{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+#A .mini{background:rgba(255,255,255,.92);border-radius:14px;padding:18px}
+/* B */
+#B{background:#f6efe3;padding:0 0 26px}
+#B .top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px}
+#B .logo{font:600 24px Lora;color:#7a2e1c}
+#B .wx{background:#2f4a3a;color:#f3eadb;padding:22px 28px;display:flex;gap:28px;align-items:center}
+#B .wx h1{font:600 26px Lora}
+#B .fc div{background:rgba(255,255,255,.08)}
+#B .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;padding:28px}
+#B .hero img{border-radius:12px;height:360px;width:100%;object-fit:cover}
+#B h2{font:600 30px Lora;color:#3b2a1e;line-height:1.2}
+#B .cols{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:22px;padding:0 28px}
+#B .box{background:#fffaf2;border:1px solid #e7dcc8;border-radius:12px;padding:18px}
+#B h3{font:600 17px Lora;color:#7a2e1c;margin-bottom:8px}
+/* C */
+#C{background:#fff}
+#C .strip{background:#f2f7ee;display:flex;align-items:center;gap:18px;padding:10px 28px;font-size:14px;color:#2d4a1f;flex-wrap:wrap}
+#C .strip .fc div{padding:2px 6px;min-width:58px}
+#C .top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid #eee}
+#C .logo{font:600 22px Inter;color:#2f7d32}
+#C .hero{display:grid;grid-template-columns:1fr 1fr;gap:0}
+#C .hero img{height:100%;min-height:420px;object-fit:cover;width:100%}
+#C .hero .body{padding:34px}
+#C h2{font:600 32px Inter;line-height:1.15}
+#C .tabs{display:flex;gap:8px;padding:22px 28px 0}
+#C .tabs span{border:1px solid #ddd;border-radius:999px;padding:7px 14px;font-size:14px}
+#C .tabs span.on{background:#1d1d1b;color:#fff;border-color:#1d1d1b}
+#C .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:22px 28px 30px}
+#C .g{border:1px solid #eee;border-radius:12px;overflow:hidden}
+#C .g .ph{height:150px;background:#f1efe8 center/cover}
+#C .g .t{padding:14px;font-size:14px}
+.price{font:600 26px Inter}
+.tag{display:inline-block;font:600 12px Inter;padding:4px 10px;border-radius:999px}
+@media(max-width:760px){#A .wx,#A .card,#A .sets,#B .hero,#B .cols,#C .hero,#C .grid{grid-template-columns:1fr}#B .wx{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<div class="label">ВАРИАНТ А — „Небето отвън“: целият фон на сайта се оцветява според времето в момента</div>
+<div class="frame" id="A">
+  <div class="top"><div class="logo">BulMarket Table</div><div class="lang"><b>BG</b> · EN · NL &nbsp;&nbsp; <a class="btn" style="background:#fff;color:#1d1d1b;padding:8px 16px;font-size:13px" href="#">Към пазара bulmarket24 →</a></div></div>
+  <div class="wx">
+    <div><h1>Какво да хапна в това време?</h1><div class="now"><span class="wxIcon"></span> <span class="wxNow">Зареждам времето…</span></div><div class="now" style="font-size:14px;opacity:.8">Айндховен</div></div>
+    <div class="fc fcBox"></div>
+  </div>
+  <div class="card">
+    <img src="https://bulmarket24.nl/wp-content/uploads/2026/11/piperki-palneni-s-oriz-na-furna.jpg" style="height:100%;min-height:380px;object-fit:cover">
+    <div class="body">
+      <span class="tag" style="background:#fdecd9;color:#8a4a12">Препоръка за днес</span>
+      <h2 style="font:600 26px Inter;margin:10px 0 4px">Пълнени пиперки с ориз на фурна</h2>
+      <div style="color:#666;font-size:14px;margin-bottom:14px">2 хранения × 3 порции · 60 мин.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px">
+        <div><b style="font-size:14px">Какво получаваш</b><ul class="k"><li>Червени чушки 1,5 кг</li><li>Ориз 1 кг</li><li>Лук, моркови, картофи</li><li>Домати 1 кг, магданоз</li><li>Олио 1 л</li></ul></div>
+        <div><b style="font-size:14px">Ще ти трябва</b><ul class="n"><li>Сол</li><li>2–3 яйца*</li><li>1 ч.ч. мляко*</li></ul><div style="font-size:12px;color:#999">* за заливка, по желание</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px"><span class="price">32 €</span><a class="btn" style="background:#e4572e;color:#fff" href="#">Поръчай</a><span style="font-size:13px;color:#888">Начин на приготвяне ↓</span></div>
+    </div>
+  </div>
+  <div class="sets">
+    <div class="mini"><b>Седмичен сет – 3 рецепти</b><div style="font-size:14px;color:#666;margin:6px 0 10px">3 вечери × 3 порции</div><span class="price" style="font-size:20px">от 79 €</span></div>
+    <div class="mini"><b>Седмичен сет – 4 рецепти</b><div style="font-size:14px;color:#666;margin:6px 0 10px">4 вечери × 3 порции</div><span class="price" style="font-size:20px">от 99 €</span></div>
+  </div>
+</div>
+
+<div class="label">ВАРИАНТ Б — „Кухненска маса“: топъл, домашен, като готварска книга</div>
+<div class="frame" id="B">
+  <div class="top"><div class="logo">BulMarket Table</div><div style="display:flex;gap:18px;align-items:center"><span class="lang" style="color:#7a2e1c"><b>BG</b> · EN · NL</span><a class="btn" style="background:#7a2e1c;color:#fff;padding:9px 16px;font-size:13px" href="#">Пазарувай в bulmarket24 →</a></div></div>
+  <div class="wx">
+    <div style="min-width:280px"><h1>Какво да хапна в това време?</h1><div style="margin-top:6px;font-size:16px"><span class="wxIcon"></span> <span class="wxNow">Зареждам времето…</span></div><div style="font-size:13px;opacity:.7;margin-top:2px">Айндховен</div></div>
+    <div class="fc fcBox" style="flex:1"></div>
+  </div>
+  <div class="hero">
+    <img src="https://bulmarket24.nl/wp-content/uploads/2026/11/piperki-palneni-s-oriz-na-furna.jpg">
+    <div>
+      <div style="font:500 14px Lora;color:#7a2e1c;font-style:italic">Сет за днес, когато навън е <span class="wxShort">хладно</span></div>
+      <h2 style="margin:8px 0 10px">Пълнени пиперки с ориз на фурна</h2>
+      <p style="font-size:15px;line-height:1.7;color:#5a4a3c;margin-bottom:16px">Постно ястие, което мирише на неделен обяд. Всичко нужно – в една кутия, в цели пакети.</p>
+      <div style="display:flex;gap:22px;font-size:14px;color:#5a4a3c;margin-bottom:20px"><span>🍽 2 хранения × 3 порции</span><span>⏱ 60 мин.</span></div>
+      <div style="display:flex;align-items:center;gap:16px"><span class="price" style="font-family:Lora;color:#3b2a1e">32 €</span><a class="btn" style="background:#2f4a3a;color:#fff" href="#">Поръчай сета</a></div>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="box"><h3>Какво получаваш</h3><ul class="k"><li>Червени чушки 1,5 кг</li><li>Ориз 1 кг</li><li>Лук 1 кг, моркови 500 г</li><li>Картофи 1 кг</li><li>Домати 1 кг, магданоз</li><li>Олио 1 л</li></ul></div>
+    <div class="box"><h3>Ще ти трябва</h3><ul class="n"><li>Сол</li><li>2–3 яйца (по желание)</li><li>1 ч.ч. мляко (по желание)</li></ul></div>
+    <div class="box"><h3>Начин на приготвяне</h3><ol class="s"><li>Почисти чушките и ги посоли отвътре.</li><li>Запържи лука и морковите, добави ориза, картофите и доматите.</li><li>Напълни чушките, залей с вода до половината.</li><li>Печи в умерена фурна.</li></ol></div>
+  </div>
+</div>
+
+<div class="label">ВАРИАНТ В — „Пазар“: чист, бял, бърз – сетовете са главното</div>
+<div class="frame" id="C">
+  <div class="strip"><b>Какво да хапна в това време?</b><span><span class="wxIcon"></span> <span class="wxNow">Зареждам…</span> · Айндховен</span><div class="fc fcBox" style="margin-left:auto"></div></div>
+  <div class="top"><div class="logo">BulMarket Table</div><div style="display:flex;gap:18px;align-items:center"><span class="lang"><b>BG</b> · EN · NL</span><a class="btn" style="background:#2f7d32;color:#fff;padding:9px 16px;font-size:13px" href="#">Целият пазар → bulmarket24</a></div></div>
+  <div class="hero">
+    <img src="https://bulmarket24.nl/wp-content/uploads/2026/11/piperki-palneni-s-oriz-na-furna.jpg">
+    <div class="body">
+      <span class="tag" style="background:#eaf3de;color:#27500a">Единичен сет</span>
+      <h2 style="margin:12px 0 6px">Пълнени пиперки с ориз на фурна</h2>
+      <div style="color:#666;font-size:15px;margin-bottom:18px">2 хранения × 3 порции · 60 мин. · постно</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px">
+        <div><b style="font-size:14px">Какво получаваш</b><ul class="k"><li>Червени чушки 1,5 кг</li><li>Ориз 1 кг</li><li>Лук, моркови, картофи</li><li>Домати, магданоз</li><li>Олио 1 л</li></ul></div>
+        <div><b style="font-size:14px">Ще ти трябва</b><ul class="n"><li>Сол</li><li>Яйца, мляко (по желание)</li></ul></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px"><span class="price">32 €</span>
+        <span style="display:inline-flex;border:1px solid #ddd;border-radius:999px;font-size:15px"><span style="padding:9px 14px">−</span><span style="padding:9px 6px">1</span><span style="padding:9px 14px">+</span></span>
+        <a class="btn" style="background:#2f7d32;color:#fff" href="#">Поръчай</a></div>
+    </div>
+  </div>
+  <div class="tabs"><span class="on">Всички сетове</span><span>Единични</span><span>Седмични – 3 рецепти</span><span>Седмични – 4 рецепти</span></div>
+  <div class="grid">
+    <div class="g"><div class="ph" style="background-image:url(https://bulmarket24.nl/wp-content/uploads/2026/11/piperki-palneni-s-oriz-na-furna.jpg)"></div><div class="t"><b>Пълнени пиперки</b><br><span style="color:#666">2 × 3 порции</span><div style="margin-top:6px;font-weight:600">32 €</div></div></div>
+    <div class="g"><div class="ph"></div><div class="t"><b>Седмичен сет – 3 рецепти</b><br><span style="color:#666">3 вечери × 3 порции</span><div style="margin-top:6px;font-weight:600">от 79 €</div></div></div>
+    <div class="g"><div class="ph"></div><div class="t"><b>Седмичен сет – 4 рецепти</b><br><span style="color:#666">4 вечери × 3 порции</span><div style="margin-top:6px;font-weight:600">от 99 €</div></div></div>
+  </div>
+</div>
+
+<script>
+const D=['Нд','Пн','Вт','Ср','Чт','Пт','Сб'];
+function wx(c,day){if(c===0)return[day?'☀️':'🌙',day?'ясно':'ясна нощ'];if(c<=2)return[day?'🌤':'☁️','разкъсана облачност'];if(c===3)return['☁️','облачно'];if(c<=48)return['🌫','мъгла'];if(c<=67||(c>=80&&c<=82))return['🌧','дъжд'];if(c<=77||c===85||c===86)return['🌨','сняг'];return['⛈','гръмотевици'];}
+function sky(c,day){if(!day)return'#1f2a44';if(c===0||c===1)return'#3a8fd6';if(c<=3)return'#7d93a8';if(c<=48)return'#9aa3a8';if(c<=67||c>=80)return'#5b6b7a';return'#8fa7bf';}
+fetch('https://api.open-meteo.com/v1/forecast?latitude=51.44&longitude=5.48&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe/Amsterdam')
+.then(r=>r.json()).then(d=>{
+  const c=d.current,[ic,txt]=wx(c.weather_code,c.is_day),t=Math.round(c.temperature_2m);
+  document.querySelectorAll('.wxIcon').forEach(e=>e.textContent=ic);
+  document.querySelectorAll('.wxNow').forEach(e=>e.textContent=`В момента времето отвън е ${t} °C, ${txt}`);
+  document.querySelectorAll('.wxShort').forEach(e=>e.textContent=t<10?'студено':t<18?'хладно':'топло');
+  document.getElementById('A').style.background=sky(c.weather_code,c.is_day);
+  const html=d.daily.time.map((x,i)=>`<div><div>${i?D[new Date(x).getDay()]:'Днес'}</div><div class="ic">${wx(d.daily.weather_code[i],1)[0]}</div><div><b>${Math.round(d.daily.temperature_2m_max[i])}°</b> / ${Math.round(d.daily.temperature_2m_min[i])}°</div><div style="opacity:.75">💧${d.daily.precipitation_probability_max[i]}%</div></div>`).join('');
+  document.querySelectorAll('.fcBox').forEach(e=>e.innerHTML=html);
+}).catch(()=>document.querySelectorAll('.wxNow').forEach(e=>e.textContent='Времето не се зареди'));
+</script>
+</body>
+</html>

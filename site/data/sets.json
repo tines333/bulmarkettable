@@ -1,0 +1,88 @@
+[
+  {
+    "id": "piperki",
+    "type": "single",
+    "product_id": null,
+    "price": 18.05,
+    "img": "assets/img/piperki.jpg",
+    "minutes": 60,
+    "meals": 2,
+    "portions": 3,
+    "weather": ["cold", "cool", "rain"],
+    "recipe_url": "https://bulmarket24.nl/retsepti/piperki-palneni-s-oriz-na-furna/",
+    "title": {
+      "bg": "Пълнени пиперки с ориз на фурна",
+      "en": "Oven-baked peppers stuffed with rice",
+      "nl": "Gevulde paprika's met rijst uit de oven"
+    },
+    "intro": {
+      "bg": "Постно ястие, което мирише на неделен обяд – сочно, ароматно и още по-вкусно на следващия ден.",
+      "en": "A meat-free dish that smells like Sunday lunch – juicy, fragrant and even better the next day.",
+      "nl": "Een vleesloos gerecht dat ruikt naar zondagse lunch – sappig, geurig en de volgende dag nog lekkerder."
+    },
+    "includes": [
+      {"pid": 9066, "qty": "1 kg", "price": 4.65, "bg": "Червен пипер", "en": "Red peppers", "nl": "Rode paprika's"},
+      {"pid": 1374, "qty": "1 kg", "price": 1.50, "bg": "Лук", "en": "Onions", "nl": "Uien"},
+      {"pid": 1429, "qty": "1 kg", "price": 1.70, "bg": "Картофи", "en": "Potatoes", "nl": "Aardappelen"},
+      {"pid": 3461, "qty": "1 kg", "price": 4.45, "bg": "Розови домати", "en": "Pink tomatoes", "nl": "Roze tomaten"},
+      {"pid": 17504, "qty": "500 g", "price": 1.50, "bg": "Ориз Фамилекс", "en": "Familex rice", "nl": "Familex rijst"},
+      {"pid": 6433, "qty": "1 l", "price": 3.85, "bg": "Олио Роса", "en": "Rosa sunflower oil", "nl": "Rosa zonnebloemolie"},
+      {"pid": 3258, "qty": "10 g", "price": 0.40, "bg": "Магданоз сушен", "en": "Dried parsley", "nl": "Gedroogde peterselie"}
+    ],
+    "needs": [
+      {"bg": "Сол", "en": "Salt", "nl": "Zout"},
+      {"bg": "1–2 моркова", "en": "1–2 carrots", "nl": "1–2 wortels"},
+      {"bg": "2–3 яйца (за заливка, по желание)", "en": "2–3 eggs (for the topping, optional)", "nl": "2–3 eieren (voor de topping, optioneel)"},
+      {"bg": "1 ч.ч. прясно или кисело мляко (по желание)", "en": "1 cup of milk or yoghurt (optional)", "nl": "1 kopje melk of yoghurt (optioneel)"}
+    ],
+    "steps": {
+      "bg": [
+        "Почисти чушките от семките. Отдели 2 от тях за плънката, а останалите посоли леко отвътре.",
+        "Запържи в олиото ситно нарязания лук и настърганите моркови. Посоли на вкус.",
+        "Когато лукът омекне, добави ориза, нарязаните на ситно 2 чушки, картофите на кубчета и настърганите домати.",
+        "Остави да поври, докато течността намалее, и добави магданоза.",
+        "Напълни чушките, като оставиш място оризът да набъбне.",
+        "Нареди ги в тава, залей с вода до половината и печи в умерена фурна около 45–50 минути.",
+        "По желание: залей изпечените чушки с 2–3 разбити яйца и чаша мляко и запечи още 10 минути."
+      ],
+      "en": [
+        "Remove the seeds from the peppers. Set 2 aside for the filling and lightly salt the rest on the inside.",
+        "Fry the finely chopped onion and grated carrots in the oil. Salt to taste.",
+        "When the onion is soft, add the rice, the 2 finely chopped peppers, the diced potatoes and the grated tomatoes.",
+        "Let it simmer until the liquid reduces, then add the parsley.",
+        "Fill the peppers, leaving room for the rice to swell.",
+        "Arrange them in a baking dish, pour in water to half their height and bake in a moderate oven for about 45–50 minutes.",
+        "Optional: pour 2–3 beaten eggs mixed with a cup of milk over the baked peppers and bake for 10 more minutes."
+      ],
+      "nl": [
+        "Verwijder de zaadjes uit de paprika's. Houd er 2 apart voor de vulling en bestrooi de rest vanbinnen met een beetje zout.",
+        "Bak de fijngesneden ui en geraspte wortels in de olie. Breng op smaak met zout.",
+        "Voeg als de ui zacht is de rijst, de 2 fijngesneden paprika's, de aardappelblokjes en de geraspte tomaten toe.",
+        "Laat sudderen tot het vocht inkookt en voeg de peterselie toe.",
+        "Vul de paprika's en laat ruimte zodat de rijst kan opzwellen.",
+        "Leg ze in een ovenschaal, giet water tot halverwege en bak ze in een matige oven ongeveer 45–50 minuten.",
+        "Optioneel: giet 2–3 losgeklopte eieren met een kopje melk over de gebakken paprika's en bak nog 10 minuten."
+      ]
+    }
+  },
+  {
+    "id": "week3",
+    "type": "week3",
+    "placeholder": true,
+    "product_id": null,
+    "price": null,
+    "img": null,
+    "title": {"bg": "Седмичен сет – 3 рецепти", "en": "Weekly box – 3 recipes", "nl": "Weekbox – 3 recepten"},
+    "intro": {"bg": "3 вечери × 3 порции", "en": "3 dinners × 3 servings", "nl": "3 diners × 3 porties"}
+  },
+  {
+    "id": "week4",
+    "type": "week4",
+    "placeholder": true,
+    "product_id": null,
+    "price": null,
+    "img": null,
+    "title": {"bg": "Седмичен сет – 4 рецепти", "en": "Weekly box – 4 recipes", "nl": "Weekbox – 4 recepten"},
+    "intro": {"bg": "4 вечери × 3 порции", "en": "4 dinners × 3 servings", "nl": "4 diners × 3 porties"}
+  }
+]
