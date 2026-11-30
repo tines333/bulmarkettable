@@ -2,6 +2,7 @@
 Run: py build.py   → output in ../dist
 """
 import json, shutil, html, hashlib
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -13,6 +14,29 @@ I18N = json.loads((ROOT / "data/i18n.json").read_text(encoding="utf-8"))
 SETS = json.loads((ROOT / "data/sets.json").read_text(encoding="utf-8"))
 e = html.escape
 VER = hashlib.md5(((ROOT/"assets/style.css").read_bytes()+(ROOT/"assets/app.js").read_bytes())).hexdigest()[:8]
+
+
+DISCOUNT = Decimal("0.05")  # всички сетове: 5% под сбора на продуктите поотделно
+
+
+def prices(s):
+    """(пълна цена = сборът на продуктите, цена на сета с 5% отстъпка)"""
+    if s.get("includes"):
+        full = sum(Decimal(str(i["price"])) for i in s["includes"])
+    elif s.get("price") is not None:
+        full = Decimal(str(s["price"]))
+    else:
+        return None
+    sale = (full * (1 - DISCOUNT)).quantize(Decimal("0.01"), ROUND_HALF_UP)
+    return float(full), float(sale)
+
+
+def price_html(s, lang, cls="price"):
+    pr = prices(s)
+    if not pr:
+        return ""
+    full, sale = pr
+    return f'<span class="was">{money(full, lang)}</span><span class="{cls}">{money(sale, lang)}</span><span class="off">−{int(DISCOUNT*100)}%</span>'
 
 
 def money(v, lang):
@@ -39,7 +63,7 @@ def set_section(s, T, lang, first):
     needs = "".join(f"<li>{e(n[lang])}</li>" for n in s["needs"])
     steps = "".join(f"<li>{e(x)}</li>" for x in s["steps"][lang])
     return f'''
-<section class="set{' on' if first else ''}" id="set-{s["id"]}" data-weather="{' '.join(s.get("weather", []))}">
+<section class="set{' on' if first else ''}" id="set-{s["id"]}" data-type="{s["type"]}" data-weather="{' '.join(s.get("weather", []))}">
   <div class="hero">
     {photo(s, T)}
     <div>
@@ -47,9 +71,10 @@ def set_section(s, T, lang, first):
       <h2>{e(s["title"][lang])}</h2>
       <p class="intro">{e(s["intro"][lang])}</p>
       <div class="facts"><span>🍽 {e(facts)}</span><span>⏱ {e(T["minutes"].format(n=s["minutes"]))}</span></div>
-      <div class="buy"><span class="price">{money(s["price"], lang)}</span>
+      <div class="buy"><span class="prices">{price_html(s, lang)}</span>
         <span class="qty"><button data-d="-1" aria-label="-">−</button><span>1</span><button data-d="1" aria-label="+">+</button></span>
         {order_btn(s, T)}</div>
+      <div class="save">{e(T["discount_note"])}</div>
     </div>
   </div>
   <div class="cols">
@@ -65,9 +90,21 @@ def card(s, T, lang):
         meta, price, btn = s["intro"][lang], "", f'<a class="btn sm" aria-disabled="true">{e(T["soon"])}</a>'
     else:
         meta = f'{T["single"]} · {T["meals"].format(m=s["meals"], p=s["portions"])}'
-        price = money(s["price"], lang)
+        price = price_html(s, lang, "p")
         btn = f'<a class="btn sm view" data-id="{s["id"]}" href="#{s["id"]}">{e(T["view"])}</a>'
-    return f'''<div class="g" data-type="{s["type"]}">{photo(s, T)}<div class="t"><b>{e(s["title"][lang])}</b><div class="meta">{e(meta)}</div><div class="row"><span class="p">{price}</span>{btn}</div></div></div>'''
+    return f'''<div class="g" data-type="{s["type"]}">{photo(s, T)}<div class="t"><b>{e(s["title"][lang])}</b><div class="meta">{e(meta)}</div><div class="row"><span class="prices">{price}</span>{btn}</div></div></div>'''
+
+
+def mini(s, T, lang):
+    ph = photo(s, T, "mph")
+    if s.get("placeholder"):
+        return f'<a class="mini soon" data-id="{s["id"]}" data-type="{s["type"]}" aria-disabled="true">{ph}<span><b>{e(s["title"][lang])}</b><small>{e(T["soon"])}</small></span></a>'
+    return f'<a class="mini" data-id="{s["id"]}" data-type="{s["type"]}" href="#{s["id"]}">{ph}<span><b>{e(s["title"][lang])}</b><small class="prices">{price_html(s, lang, "p")}</small></span></a>'
+
+
+def tabs(T):
+    return (f'<div class="tabs"><button class="on" data-f="all">{e(T["tab_all"])}</button><button data-f="single">{e(T["tab_single"])}</button>'
+            f'<button data-f="week3">{e(T["tab_week3"])}</button><button data-f="week4">{e(T["tab_week4"])}</button></div>')
 
 
 def page(lang):
@@ -76,9 +113,10 @@ def page(lang):
     real = [s for s in SETS if not s.get("placeholder")]
     sections = "".join(set_section(s, T, lang, i == 0) for i, s in enumerate(real))
     cards = "".join(card(s, T, lang) for s in SETS)
+    minis = "".join(mini(s, T, lang) for s in SETS)
     langs = "".join(f'<a href="/{p}" class="{"on" if l == lang else ""}" hreflang="{l}">{l.upper()}</a>' for l, p in LANGS.items())
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{p}">' for l, p in LANGS.items())
-    js_t = {k: T[k] for k in ("wx_now", "wx_error", "wx", "feel", "days", "today", "shop_base")}
+    js_t = {k: T[k] for k in ("wx_now", "wx_error", "wx", "feel", "days", "today", "shop_base", "rail_empty")}
     shop_home = T["shop_base"]
     return f'''<!doctype html>
 <html lang="{T["html_lang"]}">
@@ -97,14 +135,19 @@ def page(lang):
 <body>
 <header class="wrap top"><a class="logo" href="/{pre}">BulMarket Table</a>
   <div class="topr"><nav class="lang">{langs}</nav><a class="btn wine sm" href="{shop_home}">{e(T["to_shop"])}</a></div></header>
-<div class="wx"><div class="wrap">
+<div class="wx"><div class="wxfx" aria-hidden="true"></div><div class="wrap">
   <div class="wxl" style="min-width:280px"><h1>{e(T["wx_title"])}</h1><div class="wxnow"><span id="wxIcon"></span> <span id="wxNow">{e(T["wx_loading"])}</span></div><div class="wxcity">{e(T["city"])}</div></div>
   <div class="fc" id="fc"></div>
 </div></div>
 <main class="wrap">
-{sections}
-<div class="sec"><h2>{e(T["all_sets"])}</h2><span class="kicker">{e(T["all_sets_note"])}</span></div>
-<div class="tabs"><button class="on" data-f="all">{e(T["tab_all"])}</button><button data-f="single">{e(T["tab_single"])}</button><button data-f="week3">{e(T["tab_week3"])}</button><button data-f="week4">{e(T["tab_week4"])}</button></div>
+{tabs(T)}
+<div class="stage">
+  <div class="sets">{sections}</div>
+  <aside class="rail"><h3>{e(T["more_sets"])}</h3><div class="minis">{minis}</div><p class="rail-empty" hidden>{e(T["rail_empty"])}</p>
+    <a class="btn sm all" href="#all-sets">{e(T["see_all"])}</a></aside>
+</div>
+<div class="sec" id="all-sets"><h2>{e(T["all_sets"])}</h2><span class="kicker">{e(T["all_sets_note"])}</span></div>
+{tabs(T)}
 <div class="grid">{cards}</div>
 </main>
 <footer>{e(T["footer"])}</footer>
