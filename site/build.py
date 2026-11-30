@@ -74,7 +74,6 @@ def set_section(s, T, lang, first):
       <div class="buy"><span class="prices">{price_html(s, lang)}</span>
         <span class="qty"><button data-d="-1" aria-label="-">−</button><span>1</span><button data-d="1" aria-label="+">+</button></span>
         {order_btn(s, T)}</div>
-      <div class="save">{e(T["discount_note"])}</div>
     </div>
   </div>
   <div class="cols">
