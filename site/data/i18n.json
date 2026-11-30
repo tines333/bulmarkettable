@@ -56,7 +56,8 @@
     "footer": "Сетовете се поръчват и плащат в bulmarket24.nl. Там можеш да добавиш и още продукти от пазара.",
     "more_sets": "Още сетове",
     "see_all": "Всички сетове →",
-    "rail_empty": "Скоро още сетове от този вид."
+    "rail_empty": "Скоро още сетове от този вид.",
+    "out_of_stock": "Временно изчерпан"
   },
   "en": {
     "html_lang": "en",
@@ -115,7 +116,8 @@
     "footer": "Boxes are ordered and paid at bulmarket24.nl, where you can add more products from the market too.",
     "more_sets": "More boxes",
     "see_all": "All boxes →",
-    "rail_empty": "More boxes of this kind coming soon."
+    "rail_empty": "More boxes of this kind coming soon.",
+    "out_of_stock": "Temporarily sold out"
   },
   "nl": {
     "html_lang": "nl",
@@ -174,6 +176,7 @@
     "footer": "Boxen bestel en betaal je bij bulmarket24.nl, waar je ook andere producten uit de markt kunt toevoegen.",
     "more_sets": "Meer boxen",
     "see_all": "Alle boxen →",
-    "rail_empty": "Binnenkort meer boxen van deze soort."
+    "rail_empty": "Binnenkort meer boxen van deze soort.",
+    "out_of_stock": "Tijdelijk uitverkocht"
   }
 }

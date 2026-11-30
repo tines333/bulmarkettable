@@ -61,7 +61,7 @@ footer{padding:40px 28px;font-size:13px;color:var(--muted);text-align:center}
  .hero{padding:20px 16px}.cols,.grid,.tabs{padding-left:16px;padding-right:16px}.sec{padding:36px 16px 0}.top{padding:14px 16px}
  .wx .wrap{flex-direction:column;align-items:stretch;padding:18px 16px}
  .wxl{min-width:0!important}
- .fc{width:100%;overflow-x:auto}.fc div{min-width:52px}
+ .fc{width:100%;overflow-x:auto;flex:none;margin-left:0}.fc div{min-width:52px}
  .hero .ph{min-height:260px}h2{font-size:25px}
 }
 /* цени: задраскана пълна цена + цена с 5% отстъпка */
@@ -94,26 +94,32 @@ main>.tabs:first-child{padding-top:24px}
 .stage .hero .ph{min-height:330px}
 .stage .cols{grid-template-columns:1fr 1fr;padding-right:0}
 .stage .cols .box:last-child{grid-column:1/-1}
-/* полупрозрачно време в зелената лента */
+/* полупрозрачно време: само на празно място (подредбата е в app.js – никога под текст) */
 .wx{position:relative;overflow:hidden}
 .wx .wrap{position:relative;z-index:1}
-.wxfx{position:absolute;inset:0;pointer-events:none}
-.wxfx .cl{position:absolute;opacity:.13;animation:drift linear infinite alternate}
-.wxfx .cl svg{display:block;width:100%;height:auto}
-.wxfx.rain .cl,.wxfx.snow .cl{opacity:.18}
-@keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
-.wxfx .sun{position:absolute;width:170px;height:170px;top:-45px;left:31%;border-radius:50%;opacity:.22;
+.fc{flex:0 1 560px;margin-left:auto}
+.wxfx,.pagefx{position:absolute;inset:0;pointer-events:none}
+.pagefx{bottom:auto;z-index:3;overflow:hidden}
+.wxfx .cl,.pagefx .cl{position:absolute;animation:drift ease-in-out infinite alternate}
+.wxfx .cl{opacity:.14}.wxfx.rain .cl,.wxfx.snow .cl{opacity:.18}
+.wxfx .cl g{fill:#fff}
+.pagefx .cl{opacity:.07}.pagefx .cl g{fill:var(--green)}
+.cl svg{display:block;width:100%;height:auto}
+@keyframes drift{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+.wxfx .sun{position:absolute;border-radius:50%;opacity:.24;
  background:radial-gradient(circle,#ffe7a3 0 34%,rgba(255,231,163,.35) 35% 52%,transparent 53%)}
 .wxfx .sun:before{content:"";position:absolute;inset:0;border-radius:50%;animation:spin 90s linear infinite;
  background:repeating-conic-gradient(rgba(255,231,163,.55) 0 4deg,transparent 4deg 30deg);
  -webkit-mask:radial-gradient(circle,transparent 0 56%,#000 57% 72%,transparent 73%);mask:radial-gradient(circle,transparent 0 56%,#000 57% 72%,transparent 73%)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.wxfx .moon{position:absolute;width:70px;height:70px;top:16px;left:33%;border-radius:50%;box-shadow:16px 10px 0 0 #fff6dc;opacity:.2}
-.wxfx i{position:absolute;top:-20px;width:1.5px;height:15px;background:#fff;opacity:.35;border-radius:1px;animation:fall linear infinite}
-.wxfx.snow i{width:5px;height:5px;border-radius:50%;opacity:.45;animation-name:snowfall}
-@keyframes fall{to{transform:translate(-14px,240px)}}
-@keyframes snowfall{to{transform:translate(20px,240px)}}
-@media(prefers-reduced-motion:reduce){.wxfx *,.wxfx *:before{animation:none!important}.wxfx i{display:none}}
+.wxfx .moon{position:absolute;border-radius:50%;opacity:.22;box-shadow:14px 8px 0 0 #fff6dc}
+.wxfx i,.pagefx i{position:absolute;width:1.5px;height:15px;border-radius:1px;opacity:0;animation:fall linear infinite;--o:.38}
+.wxfx i{background:#fff}.pagefx i{background:var(--green);--o:.22}
+.wxfx.snow i,.pagefx.snow i{width:5px;height:5px;border-radius:50%;--o:.5;animation-name:snowfall}
+.pagefx.snow i{background:#7d968a;--o:.35}
+@keyframes fall{0%{opacity:0;transform:translate(0,0)}12%,85%{opacity:var(--o)}100%{opacity:0;transform:translate(-5px,var(--d))}}
+@keyframes snowfall{0%{opacity:0;transform:translate(0,0)}12%,85%{opacity:var(--o)}50%{transform:translate(6px,calc(var(--d)*.5))}100%{opacity:0;transform:translate(-2px,var(--d))}}
+@media(prefers-reduced-motion:reduce){.wxfx *,.wxfx *:before,.pagefx *{animation:none!important}}
 @media(max-width:980px){
  .stage{grid-template-columns:1fr;padding-right:0}
  .rail{padding:20px 28px 0}
@@ -126,6 +132,5 @@ main>.tabs:first-child{padding-top:24px}
  .stage .hero .ph{min-height:260px}
  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs button{flex:0 0 auto}
  main>.tabs:first-child{padding-top:16px}
- .wxfx .sun{left:auto;right:-40px}
- .wxfx .moon{left:auto;right:30px}
+ .fc{flex:none;margin-left:0}
 }

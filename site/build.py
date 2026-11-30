@@ -1,7 +1,7 @@
 """Build bulmarkettable.nl as static pages: dist/ (bg), dist/en/, dist/nl/.
 Run: py build.py   → output in ../dist
 """
-import json, shutil, html, hashlib
+import json, shutil, html, hashlib, urllib.request
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
@@ -18,9 +18,23 @@ VER = hashlib.md5(((ROOT/"assets/style.css").read_bytes()+(ROOT/"assets/app.js")
 
 DISCOUNT = Decimal("0.05")  # всички сетове: 5% под сбора на продуктите поотделно
 
+# Текущите цени на сетовете от магазина (добавка „BulMarket Table - цени на сетовете“ в bulmarket24):
+# {"<product_id>": {"regular": сборът, "sale": −5%, "in_stock": true}}. Ако не се зареди – цените от sets.json.
+LIVE_URL = "https://bulmarket24.nl/wp-json/bmt/v1/sets"
+try:
+    _req = urllib.request.Request(LIVE_URL, headers={"User-Agent": "Mozilla/5.0 (compatible; bulmarkettable-build)"})
+    LIVE = json.loads(urllib.request.urlopen(_req, timeout=15).read().decode("utf-8"))
+    print("цени от магазина:", LIVE)
+except Exception as ex:  # сайтът се сглобява и без тях
+    LIVE = {}
+    print("цените от магазина не се заредиха:", ex)
+
 
 def prices(s):
     """(пълна цена = сборът на продуктите, цена на сета с 5% отстъпка)"""
+    live = LIVE.get(str(s.get("product_id")))
+    if live:
+        return float(live["regular"]), float(live["sale"])
     if s.get("includes"):
         full = sum(Decimal(str(i["price"])) for i in s["includes"])
     elif s.get("price") is not None:
@@ -36,7 +50,9 @@ def price_html(s, lang, cls="price"):
     if not pr:
         return ""
     full, sale = pr
-    return f'<span class="was">{money(full, lang)}</span><span class="{cls}">{money(sale, lang)}</span><span class="off">−{int(DISCOUNT*100)}%</span>'
+    pid = s.get("product_id") or ""
+    return (f'<span class="was" data-reg="{pid}">{money(full, lang)}</span><span class="{cls}" data-sale="{pid}">{money(sale, lang)}</span>'
+            f'<span class="off">−{int(DISCOUNT*100)}%</span>')
 
 
 def money(v, lang):
@@ -45,6 +61,9 @@ def money(v, lang):
 
 
 def order_btn(s, T, cls="order"):
+    live = LIVE.get(str(s.get("product_id")))
+    if live and not live.get("in_stock", True):
+        return f'<a class="btn {cls}" data-pid="{s["product_id"]}" aria-disabled="true">{e(T["out_of_stock"])}</a>'
     if s.get("product_id"):
         href = f'{T["shop_base"]}?add-to-cart={s["product_id"]}&quantity=1'
         return f'<a class="btn {cls}" data-pid="{s["product_id"]}" href="{e(href)}">{e(T["order"] if cls == "order" else T["order_short"])}</a>'
@@ -115,7 +134,7 @@ def page(lang):
     minis = "".join(mini(s, T, lang) for s in SETS)
     langs = "".join(f'<a href="/{p}" class="{"on" if l == lang else ""}" hreflang="{l}">{l.upper()}</a>' for l, p in LANGS.items())
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{p}">' for l, p in LANGS.items())
-    js_t = {k: T[k] for k in ("wx_now", "wx_error", "wx", "feel", "days", "today", "shop_base", "rail_empty")}
+    js_t = {k: T[k] for k in ("wx_now", "wx_error", "wx", "feel", "days", "today", "shop_base", "rail_empty", "html_lang", "out_of_stock", "order")}
     shop_home = T["shop_base"]
     return f'''<!doctype html>
 <html lang="{T["html_lang"]}">
