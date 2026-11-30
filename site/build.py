@@ -52,8 +52,7 @@ def price_html(s, lang, cls="price"):
         return ""
     full, sale = pr
     pid = s.get("product_id") or ""
-    return (f'<span class="was" data-reg="{pid}">{money(full, lang)}</span><span class="{cls}" data-sale="{pid}">{money(sale, lang)}</span>'
-            f'<span class="off">−{int(DISCOUNT*100)}%</span>')
+    return f'<span class="was" data-reg="{pid}">{money(full, lang)}</span><span class="{cls}" data-sale="{pid}">{money(sale, lang)}</span>'
 
 
 def money(v, lang):

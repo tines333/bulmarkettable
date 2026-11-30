@@ -73,7 +73,7 @@ function render(){
     hist,el('a',{class:'ad-b',href:'/',target:'_blank'},'Виж сайта ↗'),
     el('button',{class:'ad-b',onclick:async()=>{if(dirty&&!confirm('Има незапазени промени. Изход?'))return;await api('/api/admin/logout',{});setDirty(false);loginView()}},'Изход'),
     el('div',{class:'ad-status'})));
-  const help=el('p',{class:'ad-help'},'Пиши направо в текстовете. ',el('b',{},'→'),' мести продукт в „Какво ще ти трябва“, ',el('b',{},'←'),' го връща в „Какво получаваш“, ',el('b',{},'✕'),' трие ред. Езикът (BG / EN / NL) се сменя горе. Промените излизат на сайта, след като натиснеш „Запази“.');
+  const help=el('p',{class:'ad-help'},el('b',{},'Пиши само на български'),' - при „Запази“ английският и нидерландският се превеждат сами. ',el('b',{},'→'),' мести продукт в „Какво ще ти трябва“, ',el('b',{},'←'),' го връща в „Какво получаваш“, ',el('b',{},'✕'),' трие ред. EN / NL горе са само за проверка или ръчна поправка на превода.');
   app.replaceChildren(bar,help,el('main',{class:'wrap',id:'ed'}));
   renderSet();
 }
@@ -98,7 +98,7 @@ function renderSet(){
       el('div',{class:'facts'},
         el('span',{},'🍽 ',inp(s,'meals',{type:'number',min:0,max:99}),' хранения × ',inp(s,'portions',{type:'number',min:0,max:99}),' порции'),
         el('span',{},'⏱ ',inp(s,'minutes',{type:'number',min:0,max:999}),' мин.')),
-      el('div',{class:'buy'},el('span',{class:'prices'},el('span',{class:'was'},money(full)),el('span',{class:'price'},money(sale(full))),el('span',{class:'off'},'−5%'))),
+      el('div',{class:'buy'},el('span',{class:'prices'},el('span',{class:'was'},money(full)),el('span',{class:'price'},money(sale(full))))),
       out.length?el('p',{class:'note',style:'color:#a3261b'},'Изчерпани в магазина: '+out.map(i=>i.bg).join(', ')+' – сетът е „Временно изчерпан“.'):null,
       el('p',{class:'note'},'Цената се смята сама: сборът на продуктите в „Какво получаваш“ по текущите цени в bulmarket24, и −5%.')));
 
@@ -131,17 +131,18 @@ function renderSet(){
   const st=s.steps[lang]||[];
   const n=Math.max(...LANGS.map(l=>(s.steps[l]||[]).length));
   LANGS.forEach(l=>{s.steps[l]=s.steps[l]||[];while(s.steps[l].length<n)s.steps[l].push('')});
-  const mv=(a,b)=>{LANGS.forEach(l=>{const x=s.steps[l];[x[a],x[b]]=[x[b],x[a]]});setDirty();renderSet()};
+  const SK=()=>Object.keys(s.steps);
+  const mv=(a,b)=>{SK().forEach(l=>{const x=s.steps[l];[x[a],x[b]]=[x[b],x[a]]});setDirty();renderSet()};
   const steps=el('ol',{class:'s'},s.steps[lang].map((_,k)=>{
     const t=el('textarea',{placeholder:lang==='bg'?'':(s.steps.bg[k]?s.steps.bg[k]+'  (няма превод)':''),oninput:e=>{s.steps[lang][k]=e.target.value;setDirty();fit(e.target)}});
     t.value=s.steps[lang][k];requestAnimationFrame(()=>fit(t));
     return el('li',{class:'row'},t,el('div',{class:'tools'},
       el('button',{class:'ib',title:'Нагоре',disabled:k===0,onclick:()=>mv(k,k-1)},'↑'),
       el('button',{class:'ib',title:'Надолу',disabled:k===n-1,onclick:()=>mv(k,k+1)},'↓'),
-      el('button',{class:'ib rm',title:'Изтрий стъпката (на трите езика)',onclick:()=>{if(!confirm('Да изтрия ли стъпка '+(k+1)+'? (и на трите езика)'))return;LANGS.forEach(l=>s.steps[l].splice(k,1));setDirty();renderSet()}},'✕')));
+      el('button',{class:'ib rm',title:'Изтрий стъпката (на трите езика)',onclick:()=>{if(!confirm('Да изтрия ли стъпка '+(k+1)+'? (и на трите езика)'))return;SK().forEach(l=>s.steps[l].splice(k,1));setDirty();renderSet()}},'✕')));
   }));
   const stBox=el('div',{class:'box'},el('h3',{},L.steps),steps,
-    el('button',{class:'add',onclick:()=>{LANGS.forEach(l=>s.steps[l].push(''));setDirty();renderSet();const t=document.querySelectorAll('.s textarea');t[t.length-1].focus()}},'+ Добави стъпка'));
+    el('button',{class:'add',onclick:()=>{SK().forEach(l=>s.steps[l].push(l==='_src'?null:''));setDirty();renderSet();const t=document.querySelectorAll('.s textarea');t[t.length-1].focus()}},'+ Добави стъпка'));
 
   box.replaceChildren(el('section',{class:'set on ed'},hero,el('div',{class:'cols'},incBox,needBox,stBox)));
   void st;
@@ -178,11 +179,12 @@ async function save(){
   try{
     const r=await api('/api/admin/save',{sets:S});
     S=r.sets;setDirty(false);render();
-    status('Запазено ✓ Сайтът е обновен.','ok');
+    const trMsg=r.translated?' Преведени на EN и NL: '+r.translated+'.':'';
+    status(r.warn?'Запазено ✓ '+r.warn:'Запазено ✓ Сайтът е обновен.'+trMsg,r.warn?'bad':'ok');
     // магазинът да преизчисли цената веднага
     fetch('https://bulmarket24.nl/wp-json/bmt/v1/sets?fresh=1').then(x=>x.json()).then(j=>{
       const s=set();const c=s&&j[String(s.product_id)];
-      if(c)status('Запазено ✓ Сайтът е обновен. Цена в магазина: '+money(c.sale)+' (вместо '+money(c.regular)+')'+(c.in_stock?'':' – временно изчерпан'),'ok');
+      if(c&&!r.warn)status('Запазено ✓ Сайтът е обновен.'+trMsg+' Цена в магазина: '+money(c.sale)+' (вместо '+money(c.regular)+')'+(c.in_stock?'':' - временно изчерпан'),'ok');
     }).catch(()=>{});
   }catch(e){if(e.status===401){saving=false;return loginView('Сесията изтече – влез пак. Промените не са записани.')}status(e.message,'bad')}
   saving=false;setDirty(dirty);

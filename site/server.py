@@ -55,22 +55,38 @@ def ensure_data():
     HIST.mkdir(exist_ok=True)
     repo = load_json(ROOT / "data/sets.json")
     if not SETS_FILE.exists():
-        save_json(SETS_FILE, repo)
+        cur, changed = repo, True
         log("sets.json: първо копие от git")
-        return
-    # нови сетове от git (по id), които ги няма в данните от админа, или са били само „скоро“ – добавят се
-    cur = load_json(SETS_FILE)
-    by_id = {s["id"]: i for i, s in enumerate(cur)}
-    changed = False
-    for s in repo:
-        i = by_id.get(s["id"])
-        if i is None:
-            cur.append(s); changed = True
-        elif cur[i].get("placeholder") and not s.get("placeholder"):
-            cur[i] = s; changed = True
-    if changed:
+    else:
+        # нови сетове от git (по id), които ги няма в данните от админа, или са били само „скоро“ – добавят се
+        cur = load_json(SETS_FILE)
+        by_id = {s["id"]: i for i, s in enumerate(cur)}
+        changed = False
+        for s in repo:
+            i = by_id.get(s["id"])
+            if i is None:
+                cur.append(s); changed = True
+            elif cur[i].get("placeholder") and not s.get("placeholder"):
+                cur[i] = s; changed = True
+    if fill_src(cur) or changed:
         save_json(SETS_FILE, cur)
-        log("sets.json: добавени нови сетове от git")
+
+
+def fill_src(sets):
+    """Отбелязва за всеки текст от кой BG са сегашните EN/NL (_src), ако още не е отбелязано –
+    така после при смяна на BG се знае, че трябва нов превод."""
+    ch = False
+    for t in sets:
+        if t.get("placeholder"):
+            continue
+        for o in [t.get("title"), t.get("intro")] + t.get("includes", []) + t.get("needs", []):
+            if isinstance(o, dict) and o.get("bg") and o.get("en") and o.get("nl") and "_src" not in o:
+                o["_src"] = o["bg"]; ch = True
+        st = t.get("steps")
+        if isinstance(st, dict) and "_src" not in st and st.get("bg"):
+            st["_src"] = [b if (k < len(st.get("en", [])) and st["en"][k]) else None for k, b in enumerate(st["bg"])]
+            ch = True
+    return ch
 
 
 def build():
@@ -115,7 +131,10 @@ def s_(v, n, name):
 def i18n_(v, n, name):
     if not isinstance(v, dict):
         raise Bad(f"{name}: липсва")
-    return {l: s_(v.get(l, ""), n, f"{name} ({l})") for l in LANGS}
+    out = {l: s_(v.get(l, ""), n, f"{name} ({l})") for l in LANGS}
+    if isinstance(v.get("_src"), str):
+        out["_src"] = v["_src"][:n + 10]
+    return out
 
 
 def int_(v, lo, hi, name):
@@ -132,6 +151,8 @@ def clean_item(it, need_pid, name):
     if not isinstance(it, dict):
         raise Bad(name + ": грешен ред")
     out = {l: s_(it.get(l, ""), 300, f"{name} ({l})") for l in LANGS}
+    if isinstance(it.get("_src"), str):
+        out["_src"] = it["_src"][:310]
     if not out["bg"]:
         raise Bad(name + ": празен ред (BG)")
     if it.get("pid") not in (None, ""):
@@ -181,9 +202,116 @@ def clean_sets(new):
             if not isinstance(lst, list) or len(lst) > 60:
                 raise Bad("грешни стъпки")
             t["steps"][l] = [s_(x, 1500, f"Стъпка {i + 1} ({l})") for i, x in enumerate(lst)]
+        src = st.get("_src")
+        if isinstance(src, list):
+            t["steps"]["_src"] = [x[:1510] if isinstance(x, str) else None for x in src][:len(t["steps"]["bg"])]
         t["price"] = round(sum(x.get("price", 0) for x in t["includes"]), 2)  # само резервна цена
         out.append(t)
     return out
+
+
+# ---------- автоматичен превод: пише се само на BG, EN и NL се превеждат при запис ----------
+# Всеки текст пази "_src" = BG текстът, от който са преведени EN/NL. Ако BG се смени – превежда се наново.
+# Ръчно поправен превод (EN/NL), без промяна на BG в същия запис, остава.
+# С ANTHROPIC_API_KEY в EasyPanel превежда Claude; без него – безплатната услуга MyMemory.
+def tr_mymemory(text, lang):
+    parts, out, chunk = re.split(r"(?<=[.!?])\s+", text), [], ""
+    for p_ in parts + [None]:
+        if p_ is not None and len(chunk) + len(p_) < 450:
+            chunk = (chunk + " " + p_).strip()
+            continue
+        if chunk:
+            url = "https://api.mymemory.translated.net/get?" + urllib.parse.urlencode({"q": chunk, "langpair": "bg|" + lang})
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            d = json.loads(urllib.request.urlopen(req, timeout=20).read().decode("utf-8"))
+            if int(d.get("responseStatus") or 0) != 200:
+                raise RuntimeError(str(d.get("responseDetails"))[:120])
+            out.append(htmlmod.unescape(d["responseData"]["translatedText"]))
+        chunk = p_ or ""
+    return " ".join(out)
+
+
+TR_SYSTEM = ("You translate short Bulgarian texts for BulMarket Table, a Dutch web shop that sells Bulgarian groceries as recipe "
+             "boxes: recipe titles and descriptions, cooking steps, product names with quantities, and ingredient lines. "
+             "Translate each text into natural English and natural Dutch as a native food writer would. Keep numbers, units, "
+             "quantities and brand names (transliterate Cyrillic brands, e.g. Роса -> Rosa, Фамилекс -> Familex). Use a plain "
+             "hyphen '-' instead of long dashes. Return the translations in the same order and count as the input list.")
+
+
+def tr_claude(texts):
+    import anthropic  # официалният SDK; ключът е в ANTHROPIC_API_KEY
+    client = anthropic.Anthropic()
+    schema = {"type": "object", "additionalProperties": False, "required": ["en", "nl"],
+              "properties": {"en": {"type": "array", "items": {"type": "string"}},
+                             "nl": {"type": "array", "items": {"type": "string"}}}}
+    resp = client.beta.messages.create(
+        model="claude-opus-5-5", max_tokens=16000,
+        betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+        output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema}},
+        system=TR_SYSTEM,
+        messages=[{"role": "user", "content": json.dumps(texts, ensure_ascii=False)}])
+    if resp.stop_reason == "refusal":
+        raise RuntimeError("Claude отказа превода")
+    d = json.loads(next(b.text for b in resp.content if b.type == "text"))
+    if len(d["en"]) != len(texts) or len(d["nl"]) != len(texts):
+        raise RuntimeError("грешен брой преводи")
+    return d["en"], d["nl"]
+
+
+def translate(texts):
+    """[bg] → ([en], [nl]); при грешка вдига изключение"""
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        try:
+            return tr_claude(texts)
+        except Exception as ex:
+            log("claude translate failed, using MyMemory:", repr(ex)[:300])
+    return [tr_mymemory(t, "en") for t in texts], [tr_mymemory(t, "nl") for t in texts]
+
+
+def auto_translate(sets):
+    """Превежда текстовете, чийто BG е нов или сменен. Връща (брой преведени, предупреждение или None)."""
+    jobs = []
+
+    def need(bg, en, nl, src):
+        if not bg:
+            return False
+        if src is None:
+            return not en or not nl or en == bg or nl == bg
+        return src != bg
+
+    for t in sets:
+        if t.get("placeholder"):
+            continue
+        for o in [t["title"], t["intro"]] + t.get("includes", []) + t.get("needs", []):
+            if need(o["bg"], o.get("en"), o.get("nl"), o.get("_src")):
+                jobs.append((o["bg"], lambda en, nl, o=o: o.update(en=en, nl=nl, _src=o["bg"])))
+            elif o.get("_src") is None:
+                o["_src"] = o["bg"]
+        st = t["steps"]
+        n = len(st["bg"])
+        st["_src"] = ((st.get("_src") or []) + [None] * n)[:n]
+        for l in ("en", "nl"):
+            st[l] = (st.get(l, []) + [""] * n)[:n]
+        for k, bg in enumerate(st["bg"]):
+            if need(bg, st["en"][k], st["nl"][k], st["_src"][k]):
+                def setk(en, nl, k=k, st=st):
+                    st["en"][k], st["nl"][k], st["_src"][k] = en, nl, st["bg"][k]
+                jobs.append((bg, setk))
+            elif st["_src"][k] is None:
+                st["_src"][k] = bg
+    if not jobs:
+        return 0, None
+    uniq = list(dict.fromkeys(bg for bg, _ in jobs))
+    try:
+        en, nl = translate(uniq)
+    except Exception as ex:
+        log("translate error", repr(ex)[:300])
+        return 0, "Преводът на EN/NL не успя този път - ще се опита пак при следващия запис."
+    dash = lambda x: re.sub(r"[–—]", "-", x or "").strip()  # обикновено тире, както в българския текст
+    m = {u: (dash(en[i]), dash(nl[i])) for i, u in enumerate(uniq)}
+    for bg, fn in jobs:
+        fn(*m[bg])
+    return len(uniq), None
 
 
 # ---------- магазинът (публичното Store API на WooCommerce) ----------
@@ -262,11 +390,8 @@ class H(BaseHTTPRequestHandler):
         self.send(code, json.dumps(obj, ensure_ascii=False), "application/json; charset=utf-8", h)
 
     def body(self):
-        n = int(self.headers.get("Content-Length") or 0)
-        if n > 2_000_000:
-            raise Bad("твърде голяма заявка")
         try:
-            return json.loads(self.rfile.read(n).decode("utf-8") or "{}")
+            return json.loads(self._raw.decode("utf-8") or "{}")
         except Exception:
             raise Bad("грешни данни")
 
@@ -319,6 +444,11 @@ class H(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urllib.parse.urlsplit(self.path).path
+        n = int(self.headers.get("Content-Length") or 0)
+        if n > 2_000_000:
+            self.close_connection = True
+            return self.json(413, {"error": "твърде голяма заявка"})
+        self._raw = self.rfile.read(n) if n else b""
         if self.headers.get("X-BMT") != "1":
             return self.json(403, {"error": "забранено"})
         try:
@@ -331,6 +461,7 @@ class H(BaseHTTPRequestHandler):
                 return self.json(401, {"error": "Влез отново"})
             if path == "/api/admin/save":
                 new = clean_sets(self.body().get("sets"))
+                n_tr, warn = auto_translate(new)
                 stamp = time.strftime("%Y-%m-%d_%H-%M-%S")
                 shutil.copy(SETS_FILE, HIST / f"{stamp}_{role}.json")
                 save_json(SETS_FILE, new)
@@ -340,7 +471,7 @@ class H(BaseHTTPRequestHandler):
                     shutil.copy(HIST / f"{stamp}_{role}.json", SETS_FILE)  # връщаме старото
                     return self.json(500, {"error": str(ex)})
                 log("saved by", role)
-                return self.json(200, {"ok": True, "sets": new})
+                return self.json(200, {"ok": True, "sets": new, "translated": n_tr, "warn": warn})
             if path == "/api/admin/restore":
                 name = str(self.body().get("file", ""))
                 if not re.fullmatch(r"[\w\-]+\.json", name) or not (HIST / name).exists():
