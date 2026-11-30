@@ -13,7 +13,7 @@ SITE = "https://bulmarkettable.nl/"
 I18N = json.loads((ROOT / "data/i18n.json").read_text(encoding="utf-8"))
 SETS = json.loads((ROOT / "data/sets.json").read_text(encoding="utf-8"))
 e = html.escape
-VER = hashlib.md5(((ROOT/"assets/style.css").read_bytes()+(ROOT/"assets/app.js").read_bytes())).hexdigest()[:8]
+VER = hashlib.md5(b"".join((ROOT/"assets"/f).read_bytes() for f in ("style.css", "app.js", "sky.js"))).hexdigest()[:8]
 
 
 DISCOUNT = Decimal("0.05")  # всички сетове: 5% под сбора на продуктите поотделно
@@ -153,7 +153,7 @@ def page(lang):
 <body>
 <header class="wrap top"><a class="logo" href="/{pre}">BulMarket Table</a>
   <div class="topr"><nav class="lang">{langs}</nav><a class="btn wine sm" href="{shop_home}">{e(T["to_shop"])}</a></div></header>
-<div class="wx"><div class="wxfx" aria-hidden="true"></div><div class="wrap">
+<div class="wx"><div class="wrap">
   <div class="wxl" style="min-width:280px"><h1>{e(T["wx_title"])}</h1><div class="wxnow"><span id="wxIcon"></span> <span id="wxNow">{e(T["wx_loading"])}</span></div><div class="wxcity">{e(T["city"])}</div></div>
   <div class="fc" id="fc"></div>
 </div></div>
@@ -170,6 +170,7 @@ def page(lang):
 </main>
 <footer>{e(T["footer"])}</footer>
 <script>window.BMT_I18N={json.dumps(js_t, ensure_ascii=False)};</script>
+<script src="/assets/sky.js?v={VER}" defer></script>
 <script src="/assets/app.js?v={VER}" defer></script>
 </body>
 </html>'''

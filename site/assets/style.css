@@ -94,32 +94,13 @@ main>.tabs:first-child{padding-top:24px}
 .stage .hero .ph{min-height:330px}
 .stage .cols{grid-template-columns:1fr 1fr;padding-right:0}
 .stage .cols .box:last-child{grid-column:1/-1}
-/* полупрозрачно време: само на празно място (подредбата е в app.js – никога под текст) */
+/* „живо небе“ (assets/sky.js): canvas в лентата и над страницата; текстът се изрязва с мек ръб */
 .wx{position:relative;overflow:hidden}
 .wx .wrap{position:relative;z-index:1}
 .fc{flex:0 1 560px;margin-left:auto}
-.wxfx,.pagefx{position:absolute;inset:0;pointer-events:none}
-.pagefx{bottom:auto;z-index:3;overflow:hidden}
-.wxfx .cl,.pagefx .cl{position:absolute;animation:drift ease-in-out infinite alternate}
-.wxfx .cl{opacity:.14}.wxfx.rain .cl,.wxfx.snow .cl{opacity:.18}
-.wxfx .cl g{fill:#fff}
-.pagefx .cl{opacity:.07}.pagefx .cl g{fill:var(--green)}
-.cl svg{display:block;width:100%;height:auto}
-@keyframes drift{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
-.wxfx .sun{position:absolute;border-radius:50%;opacity:.24;
- background:radial-gradient(circle,#ffe7a3 0 34%,rgba(255,231,163,.35) 35% 52%,transparent 53%)}
-.wxfx .sun:before{content:"";position:absolute;inset:0;border-radius:50%;animation:spin 90s linear infinite;
- background:repeating-conic-gradient(rgba(255,231,163,.55) 0 4deg,transparent 4deg 30deg);
- -webkit-mask:radial-gradient(circle,transparent 0 56%,#000 57% 72%,transparent 73%);mask:radial-gradient(circle,transparent 0 56%,#000 57% 72%,transparent 73%)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.wxfx .moon{position:absolute;border-radius:50%;opacity:.22;box-shadow:14px 8px 0 0 #fff6dc}
-.wxfx i,.pagefx i{position:absolute;width:1.5px;height:15px;border-radius:1px;opacity:0;animation:fall linear infinite;--o:.38}
-.wxfx i{background:#fff}.pagefx i{background:var(--green);--o:.22}
-.wxfx.snow i,.pagefx.snow i{width:5px;height:5px;border-radius:50%;--o:.5;animation-name:snowfall}
-.pagefx.snow i{background:#7d968a;--o:.35}
-@keyframes fall{0%{opacity:0;transform:translate(0,0)}12%,85%{opacity:var(--o)}100%{opacity:0;transform:translate(-5px,var(--d))}}
-@keyframes snowfall{0%{opacity:0;transform:translate(0,0)}12%,85%{opacity:var(--o)}50%{transform:translate(6px,calc(var(--d)*.5))}100%{opacity:0;transform:translate(-2px,var(--d))}}
-@media(prefers-reduced-motion:reduce){.wxfx *,.wxfx *:before,.pagefx *{animation:none!important}}
+canvas.sky{pointer-events:none;display:block}
+.sky-band{position:absolute;left:0;top:0;z-index:0}
+.sky-page{position:fixed;left:0;top:0;z-index:3}
 @media(max-width:980px){
  .stage{grid-template-columns:1fr;padding-right:0}
  .rail{padding:20px 28px 0}
