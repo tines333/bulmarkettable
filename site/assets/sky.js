@@ -122,9 +122,9 @@ function Layer(o){
       for(const r of [22,17,13]){const p=spot(r*3,r*3,-r,world.H-r*2);if(p){L.moon={x:p[0]+r*1.5,y:p[1]+r*1.5,r,img:moonSprite(r)};break}}
       for(let i=0;i<world.W*world.H/1800&&L.stars.length<140;i++){const p=spot(4,4,0,world.H-4);if(p){placed.pop();L.stars.push({x:p[0]+2,y:p[1]+2,r:R(.4,1.3),ph:R(0,TAU),sp:R(.6,2)})}}
     }
-    const nCl=k==='partly'?(o.fixed?3:4):k==='clear'||k==='night'?0:many?(o.fixed?Math.min(10,Math.round(world.W*world.H/200000)):9):0;
+    const nCl=k==='partly'?(o.fixed?3:4):k==='clear'||k==='night'?0:many?(o.fixed?Math.min(10,Math.round(world.W*world.H/200000)):7):0;
     for(let i=0;i<nCl;i++){
-      for(const w of o.fixed?[R(220,320),200,170,140,110]:[R(36,52),42,34,28]){
+      for(const w of o.fixed?[R(220,320),200,170,140,110]:[R(72,104),84,68,56]){
         const h=w*R(.5,.62),p=spot(w,h,-h*.25,world.H-h*.75);
         if(p){L.clouds.push({x:p[0],y:p[1],w,h,img:cloudSprite(w,h,o.tone),a:o.tone==='light'?R(.94,1):R(.55,.8)*(k==='rain'||k==='storm'?1.1:1),ph:R(0,TAU),sp:R(.03,.07)});break}
       }
