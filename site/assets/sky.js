@@ -1,11 +1,11 @@
 /* BulMarket Table – „живо небе“: облаци, слънце, луна и звезди, дъжд, гръмотевици, сняг и мъгла.
-   Рисува се на <canvas>: в зелената лента и (по подразбиране) по празните места на цялата страница.
+   Рисува се на <canvas> в зелената лента (по цялата страница – само с ?fx=page).
    Никога под текст: местата с текст, карти и снимки се изрязват с мек ръб (маска), а облаците и
    слънцето се слагат само там, където се побират изцяло. Проба: ?wx=rain|storm|snow|clear|partly|cloudy|fog|night,
    само в лентата: ?fx=band */
 (function(){
 const Q=new URLSearchParams(location.search);
-const PAGE=Q.get('fx')!=='band';
+const PAGE=Q.get('fx')==='page'; // по цялата страница – само за проба (?fx=page); по подразбиране само в лентата
 const CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DPR=Math.min(2,window.devicePixelRatio||1);
 const R=(a,b)=>a+Math.random()*(b-a);
@@ -29,14 +29,14 @@ function boxRects(root,sel){const o=[];root.querySelectorAll(sel).forEach(e=>{co
 function cloudSprite(w,h,tone){
   const c=document.createElement('canvas');c.width=Math.ceil(w*DPR);c.height=Math.ceil(h*DPR);
   const g=c.getContext('2d');g.scale(DPR,DPR);
-  const base=h*R(.66,.74),n=16+(w/10|0);
+  const base=h*R(.66,.74),n=22+(w/8|0);
   const light=tone==='light';
   for(let i=0;i<n;i++){
     const t=Math.pow(Math.random(),.9),x=w*(.1+.8*t),edge=1-Math.abs(t-.5)*2;
     const r=h*(.12+.22*edge*Math.random()+.07*Math.random()+.05);
     const y=base-r*R(.25,1.05)*(.45+edge*.75);
     const gr=g.createRadialGradient(x-r*.3,y-r*.4,r*.05,x,y,r);
-    if(light){gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(.5,'rgba(243,246,248,.5)');gr.addColorStop(1,'rgba(235,240,243,0)')}
+    if(light){gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.55,'rgba(250,251,252,.85)');gr.addColorStop(.8,'rgba(244,247,249,.4)');gr.addColorStop(1,'rgba(240,244,246,0)')}
     else{gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(.45,'rgba(232,236,240,.6)');gr.addColorStop(1,'rgba(214,221,228,0)')}
     g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();
   }
@@ -44,8 +44,8 @@ function cloudSprite(w,h,tone){
   g.globalCompositeOperation='source-atop';
   const sh=g.createLinearGradient(0,base-h*.55,0,base+h*.05);
   sh.addColorStop(0,'rgba(255,255,255,0)');
-  sh.addColorStop(.65,light?'rgba(105,125,135,.22)':'rgba(120,135,150,.3)');
-  sh.addColorStop(1,light?'rgba(80,100,110,.4)':'rgba(95,110,125,.5)');
+  sh.addColorStop(.65,light?'rgba(150,165,175,.16)':'rgba(120,135,150,.3)');
+  sh.addColorStop(1,light?'rgba(120,138,148,.3)':'rgba(95,110,125,.5)');
   g.fillStyle=sh;g.fillRect(0,0,w,h);
   // мека плоска основа
   g.globalCompositeOperation='destination-out';
@@ -126,7 +126,7 @@ function Layer(o){
     for(let i=0;i<nCl;i++){
       for(const w of o.fixed?[R(220,320),200,170,140,110]:[R(170,240),150,120,95,75]){
         const h=w*R(.5,.62),p=spot(w,h,-h*.25,world.H-h*.75);
-        if(p){L.clouds.push({x:p[0],y:p[1],w,h,img:cloudSprite(w,h,o.tone),a:o.tone==='light'?R(.38,.55):R(.55,.8)*(k==='rain'||k==='storm'?1.1:1),ph:R(0,TAU),sp:R(.03,.07)});break}
+        if(p){L.clouds.push({x:p[0],y:p[1],w,h,img:cloudSprite(w,h,o.tone),a:o.tone==='light'?R(.94,1):R(.55,.8)*(k==='rain'||k==='storm'?1.1:1),ph:R(0,TAU),sp:R(.03,.07)});break}
       }
     }
     if(k==='fog'){const fs=fogSprite(o.tone==='light'?'235,240,240':'170,180,185');for(let i=0;i<(o.fixed?6:4);i++)L.fogs.push({img:fs,x:R(-200,W),y:R(0,H),w:R(380,700),h:R(90,170),v:R(6,16)*(Math.random()<.5?-1:1),a:R(.18,.32)})}
@@ -168,17 +168,17 @@ function Layer(o){
       const {r}=L.sun,x=L.sun.x-sx,y=L.sun.y-sy;
       g.save();g.globalCompositeOperation='lighter';
       let gr=g.createRadialGradient(x,y,0,x,y,r*4.2);
-      gr.addColorStop(0,'rgba(255,226,160,.42)');gr.addColorStop(.22,'rgba(255,205,130,.16)');gr.addColorStop(1,'rgba(255,190,110,0)');
+      gr.addColorStop(0,'rgba(255,230,165,.6)');gr.addColorStop(.22,'rgba(255,208,135,.22)');gr.addColorStop(1,'rgba(255,190,110,0)');
       g.fillStyle=gr;g.beginPath();g.arc(x,y,r*4.2,0,TAU);g.fill();
       g.translate(x,y);g.rotate(t*.015);
       for(let i=0;i<14;i++){
         g.rotate(TAU/14);
         const len=r*(2.2+.5*Math.sin(t*.7+i*1.7)),lg=g.createLinearGradient(0,0,len,0);
-        lg.addColorStop(0,'rgba(255,232,170,.22)');lg.addColorStop(1,'rgba(255,232,170,0)');
+        lg.addColorStop(0,'rgba(255,234,175,.34)');lg.addColorStop(1,'rgba(255,232,170,0)');
         g.fillStyle=lg;g.beginPath();g.moveTo(r*.6,-r*.09);g.lineTo(len,0);g.lineTo(r*.6,r*.09);g.fill();
       }
       gr=g.createRadialGradient(0,0,0,0,0,r);
-      gr.addColorStop(0,'rgba(255,253,240,.95)');gr.addColorStop(.55,'rgba(255,240,190,.8)');gr.addColorStop(.85,'rgba(255,222,150,.35)');gr.addColorStop(1,'rgba(255,215,140,0)');
+      gr.addColorStop(0,'rgba(255,254,245,1)');gr.addColorStop(.55,'rgba(255,242,195,.95)');gr.addColorStop(.85,'rgba(255,222,150,.35)');gr.addColorStop(1,'rgba(255,215,140,0)');
       g.fillStyle=gr;g.beginPath();g.arc(0,0,r,0,TAU);g.fill();
       g.restore();
     }

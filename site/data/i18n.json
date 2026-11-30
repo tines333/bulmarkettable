@@ -57,7 +57,8 @@
     "more_sets": "Още сетове",
     "see_all": "Всички сетове →",
     "rail_empty": "Скоро още сетове от този вид.",
-    "out_of_stock": "Временно изчерпан"
+    "out_of_stock": "Временно изчерпан",
+    "settings": "Настройки"
   },
   "en": {
     "html_lang": "en",
@@ -117,7 +118,8 @@
     "more_sets": "More boxes",
     "see_all": "All boxes →",
     "rail_empty": "More boxes of this kind coming soon.",
-    "out_of_stock": "Temporarily sold out"
+    "out_of_stock": "Temporarily sold out",
+    "settings": "Settings"
   },
   "nl": {
     "html_lang": "nl",
@@ -177,6 +179,7 @@
     "more_sets": "Meer boxen",
     "see_all": "Alle boxen →",
     "rail_empty": "Binnenkort meer boxen van deze soort.",
-    "out_of_stock": "Tijdelijk uitverkocht"
+    "out_of_stock": "Tijdelijk uitverkocht",
+    "settings": "Instellingen"
   }
 }

@@ -1,0 +1,72 @@
+/* Настройки на BulMarket Table – над стиловете на сайта */
+.ad-wait{padding:60px;text-align:center;color:var(--muted)}
+.ad-login{max-width:380px;margin:12vh auto;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:0 10px 40px rgba(59,42,30,.08)}
+.ad-login h1{font:600 24px Lora,serif;color:var(--wine);margin-bottom:6px}
+.ad-login p{color:var(--muted);font-size:14px;margin-bottom:18px}
+.ad-login input{width:100%;padding:12px 14px;border:1px solid var(--line2);border-radius:10px;font:16px Inter,sans-serif;background:#fff;margin-bottom:12px}
+.ad-login .btn{width:100%}
+.ad-err{color:#a3261b;font-size:14px;min-height:20px;margin-bottom:8px}
+
+.ad-bar{position:sticky;top:0;z-index:20;background:var(--green);color:#f3eadb;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.ad-bar .wrap{display:flex;align-items:center;gap:10px;padding:10px 28px;flex-wrap:wrap}
+.ad-bar h1{font:600 18px Lora,serif;margin-right:auto;display:flex;align-items:center;gap:8px}
+.ad-bar select,.ad-bar .ad-langs button,.ad-bar .ad-b{font:500 13px Inter,sans-serif;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#f3eadb;padding:7px 12px;cursor:pointer;text-decoration:none}
+.ad-bar select option{color:#000}
+.ad-langs{display:inline-flex;gap:4px}
+.ad-langs button.on{background:#f3eadb;color:var(--green);border-color:#f3eadb;font-weight:600}
+.ad-bar .ad-save{background:#f3eadb;color:var(--green);font-weight:600;border-color:#f3eadb}
+.ad-bar .ad-save:disabled{opacity:.45;cursor:default}
+.ad-bar .ad-b:hover{background:rgba(255,255,255,.18)}
+.ad-status{font-size:13px;opacity:.9;width:100%;min-height:0}
+.ad-status:empty{display:none}
+.ad-status.ok{color:#cfe9c6}.ad-status.bad{color:#ffd2c8}
+.ad-dirty .ad-save{box-shadow:0 0 0 3px rgba(243,234,219,.35)}
+
+.ad-help{max-width:1200px;margin:16px auto 0;padding:0 28px;color:var(--muted);font-size:13px;line-height:1.6}
+
+/* полетата изглеждат като текста на сайта, но се редактират */
+.ed input,.ed textarea{font:inherit;color:inherit;background:transparent;border:1px dashed transparent;border-radius:6px;padding:2px 6px;margin:-3px -7px;width:calc(100% + 14px);resize:vertical}
+.ed input:hover,.ed textarea:hover{border-color:var(--line2)}
+.ed input:focus,.ed textarea:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(47,74,58,.12)}
+.ed .e-title{font:600 30px Lora,serif;line-height:1.2;margin:8px -7px 10px}
+.ed .e-intro{font-size:15px;line-height:1.7;color:var(--text2);min-height:86px;margin-bottom:12px}
+.ed ::placeholder{color:#b9a98f;font-style:italic}
+.ed .facts input{width:52px;margin:0 2px;padding:2px 4px;text-align:center;border-color:var(--line2);background:var(--paper)}
+.ed .note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+.ed .box ul,.ed .box ol{list-style:none;padding:0}
+.ed .row{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #f0e7d8;font-size:14px}
+.ed .row:last-child{border-bottom:0}
+.ed .row input.nm{flex:1;min-width:0;margin:0;width:auto}
+.ed .row input.qt{width:64px;margin:0;font-size:12px;color:var(--muted);border-color:#eadfcb}
+.ed .row .pp{font-size:12px;color:var(--muted);white-space:nowrap;min-width:46px;text-align:right}
+.ed .row .pp.out{color:#a3261b;font-weight:600}
+.ed .ib{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);background:#fff;cursor:pointer;font:600 14px Inter,sans-serif;color:var(--text2);display:inline-flex;align-items:center;justify-content:center;transition:all .15s}
+.ed .ib:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.ed .ib.rm:hover{background:#a3261b;border-color:#a3261b}
+.ed .ib:disabled{opacity:.3;cursor:default;background:#fff;color:var(--text2);border-color:var(--line2)}
+.ed .add{margin-top:10px;border:1px dashed var(--line2);background:transparent;border-radius:999px;padding:7px 14px;font:500 13px Inter,sans-serif;color:var(--green);cursor:pointer}
+.ed .add:hover{background:#fff;border-color:var(--green)}
+.ed ol.s li.row{align-items:flex-start;counter-increment:st}
+.ed ol.s{counter-reset:st}
+.ed ol.s li.row:before{content:counter(st)".";font-weight:600;color:var(--wine);padding-top:5px;min-width:18px}
+.ed ol.s textarea{flex:1;min-height:44px;margin:0;width:auto;font-size:14px;line-height:1.6}
+.ed .tools{display:flex;flex-direction:column;gap:4px}
+.ed .ghost{color:#b9a98f}
+.ed .flash{animation:flash 1s ease}
+@keyframes flash{from{background:#fff3c4}to{background:transparent}}
+
+/* избор на продукт от магазина */
+.ad-modal{position:fixed;inset:0;background:rgba(30,25,20,.45);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:8vh 16px}
+.ad-modal .in{background:var(--paper);border-radius:16px;width:100%;max-width:560px;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.ad-modal .hd{padding:18px 20px 10px;display:flex;gap:10px;align-items:center}
+.ad-modal .hd b{font:600 18px Lora,serif;color:var(--wine);flex:1}
+.ad-modal input{width:calc(100% - 40px);margin:0 20px 10px;padding:11px 14px;border:1px solid var(--line2);border-radius:10px;font:15px Inter,sans-serif}
+.ad-modal .res{overflow:auto;padding:0 12px 14px}
+.ad-modal .it{display:flex;gap:12px;align-items:center;padding:8px;border-radius:10px;cursor:pointer}
+.ad-modal .it:hover{background:#fff}
+.ad-modal .it img,.ad-modal .it .noimg{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#eee;flex:0 0 44px}
+.ad-modal .it span{flex:1;font-size:14px}
+.ad-modal .it small{color:var(--muted);white-space:nowrap}
+.ad-modal .it small.out{color:#a3261b}
+.ad-modal .empty{padding:16px;color:var(--muted);font-size:14px;text-align:center}
+@media(max-width:820px){.ad-bar .wrap{padding:10px 16px}.ad-help{padding:0 16px}.ed .e-title{font-size:24px}}

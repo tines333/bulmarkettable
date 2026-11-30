@@ -2,3 +2,4 @@ dist/
 mockups/
 data/
 .git/
+site/__pycache__/

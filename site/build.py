@@ -1,17 +1,18 @@
 """Build bulmarkettable.nl as static pages: dist/ (bg), dist/en/, dist/nl/.
 Run: py build.py   → output in ../dist
+На сървъра (server.py): SETS_FILE = сетовете от админа (/data/sets.json), DIST = папката за страниците.
 """
-import json, shutil, html, hashlib, urllib.request
+import json, os, shutil, html, hashlib, urllib.request
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-DIST = ROOT.parent / "dist"
+DIST = Path(os.environ.get("DIST") or ROOT.parent / "dist")
 LANGS = {"bg": "", "en": "en/", "nl": "nl/"}
 SITE = "https://bulmarkettable.nl/"
 
 I18N = json.loads((ROOT / "data/i18n.json").read_text(encoding="utf-8"))
-SETS = json.loads((ROOT / "data/sets.json").read_text(encoding="utf-8"))
+SETS = json.loads(Path(os.environ.get("SETS_FILE") or ROOT / "data/sets.json").read_text(encoding="utf-8"))
 e = html.escape
 VER = hashlib.md5(b"".join((ROOT/"assets"/f).read_bytes() for f in ("style.css", "app.js", "sky.js"))).hexdigest()[:8]
 
@@ -23,7 +24,7 @@ DISCOUNT = Decimal("0.05")  # всички сетове: 5% под сбора н
 LIVE_URL = "https://bulmarket24.nl/wp-json/bmt/v1/sets"
 try:
     _req = urllib.request.Request(LIVE_URL, headers={"User-Agent": "Mozilla/5.0 (compatible; bulmarkettable-build)"})
-    LIVE = json.loads(urllib.request.urlopen(_req, timeout=15).read().decode("utf-8"))
+    LIVE = json.loads(urllib.request.urlopen(_req, timeout=8).read().decode("utf-8"))
     print("цени от магазина:", LIVE)
 except Exception as ex:  # сайтът се сглобява и без тях
     LIVE = {}
@@ -168,7 +169,8 @@ def page(lang):
 {tabs(T)}
 <div class="grid">{cards}</div>
 </main>
-<footer>{e(T["footer"])}</footer>
+<footer>{e(T["footer"])}
+  <a class="gear" href="/admin" title="{e(T["settings"])}" aria-label="{e(T["settings"])}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></a></footer>
 <script>window.BMT_I18N={json.dumps(js_t, ensure_ascii=False)};</script>
 <script src="/assets/sky.js?v={VER}" defer></script>
 <script src="/assets/app.js?v={VER}" defer></script>
@@ -184,7 +186,7 @@ def main():
         out = DIST / pre / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page(lang), encoding="utf-8")
-    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
     urls = "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in LANGS.values())
     (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>', encoding="utf-8")
     print("built", DIST)
