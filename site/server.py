@@ -68,6 +68,11 @@ def ensure_data():
                 cur.append(s); changed = True
             elif cur[i].get("placeholder") and not s.get("placeholder"):
                 cur[i] = s; changed = True
+            elif s.get("rev", 0) > cur[i].get("rev", 0):
+                # сетът е сменен в git нарочно (вдигнат "rev") – замества този от админа; старото остава в history/
+                shutil.copy(SETS_FILE, HIST / f'{time.strftime("%Y-%m-%d_%H-%M-%S")}_git-rev-{s["id"]}.json')
+                cur[i] = s; changed = True
+                log(f'sets.json: „{s["id"]}“ заменен от git (rev {s["rev"]})')
     if fill_src(cur) or changed:
         save_json(SETS_FILE, cur)
 

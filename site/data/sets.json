@@ -3,10 +3,10 @@
     "id": "piperki",
     "type": "single",
     "product_id": 17894,
-    "price": 14.2,
+    "price": 28.4,
     "img": "assets/img/piperki.jpg",
     "minutes": 60,
-    "meals": 2,
+    "meals": 4,
     "portions": 3,
     "weather": [
       "cold",
@@ -20,9 +20,9 @@
       "nl": "Gevulde paprika's met rijst uit de oven"
     },
     "intro": {
-      "bg": "Постно ястие, което мирише на неделен обяд - сочно, ароматно и още по-вкусно на следващия ден.",
-      "en": "A meat-free dish that smells like Sunday lunch - juicy, fragrant and even better the next day.",
-      "nl": "Een vleesloos gerecht dat ruikt naar zondagse lunch - sappig, geurig en de volgende dag nog lekkerder."
+      "bg": "Постно ястие, което мирише на неделен обяд - сочно, ароматно и още по-вкусно на следващия ден. Сетът стига за 2 тави; количествата в стъпките са за една.",
+      "en": "A meat-free dish that smells like Sunday lunch - juicy, fragrant and even better the next day. The box makes 2 trays; the amounts in the steps are for one.",
+      "nl": "Een vleesloos gerecht dat ruikt naar zondagse lunch - sappig, geurig en de volgende dag nog lekkerder. De box is genoeg voor 2 ovenschalen; de hoeveelheden in de stappen zijn voor één."
     },
     "includes": [
       {
@@ -32,6 +32,22 @@
         "bg": "Червен пипер",
         "en": "Red peppers",
         "nl": "Rode paprika's"
+      },
+      {
+        "pid": 9066,
+        "qty": "1 kg",
+        "price": 4.65,
+        "bg": "Червен пипер",
+        "en": "Red peppers",
+        "nl": "Rode paprika's"
+      },
+      {
+        "pid": 1374,
+        "qty": "1 kg",
+        "price": 1.5,
+        "bg": "Лук",
+        "en": "Onions",
+        "nl": "Uien"
       },
       {
         "pid": 1374,
@@ -50,6 +66,22 @@
         "nl": "Aardappelen"
       },
       {
+        "pid": 1429,
+        "qty": "1 kg",
+        "price": 1.7,
+        "bg": "Картофи",
+        "en": "Potatoes",
+        "nl": "Aardappelen"
+      },
+      {
+        "pid": 3461,
+        "qty": "1 kg",
+        "price": 4.45,
+        "bg": "Розови домати",
+        "en": "Pink tomatoes",
+        "nl": "Roze tomaten"
+      },
+      {
         "pid": 3461,
         "qty": "1 kg",
         "price": 4.45,
@@ -64,6 +96,22 @@
         "bg": "Ориз Фамилекс",
         "en": "Familex rice",
         "nl": "Familex rijst"
+      },
+      {
+        "pid": 17504,
+        "qty": "500 g",
+        "price": 1.5,
+        "bg": "Ориз Фамилекс",
+        "en": "Familex rice",
+        "nl": "Familex rijst"
+      },
+      {
+        "pid": 3258,
+        "qty": "10 g",
+        "price": 0.4,
+        "bg": "Магданоз сушен",
+        "en": "Dried parsley",
+        "nl": "Gedroogde peterselie"
       },
       {
         "pid": 3258,
@@ -81,24 +129,24 @@
         "nl": "Zout"
       },
       {
-        "bg": "Олио - около 100 мл",
-        "en": "Oil - about 100 ml",
-        "nl": "Olie - ongeveer 100 ml"
+        "bg": "Олио - около 200 мл",
+        "en": "Oil - about 200 ml",
+        "nl": "Olie - ongeveer 200 ml"
       },
       {
-        "bg": "1-2 моркова",
-        "en": "1-2 carrots",
-        "nl": "1-2 wortels"
+        "bg": "2-4 моркова",
+        "en": "2-4 carrots",
+        "nl": "2-4 wortels"
       },
       {
-        "bg": "2-3 яйца (за заливка, по желание)",
-        "en": "2-3 eggs (for the topping, optional)",
-        "nl": "2-3 eieren (voor de topping, optioneel)"
+        "bg": "4-6 яйца (за заливка, по желание)",
+        "en": "4-6 eggs (for the topping, optional)",
+        "nl": "4-6 eieren (voor de topping, optioneel)"
       },
       {
-        "bg": "1 ч.ч. прясно или кисело мляко (по желание)",
-        "en": "1 cup of milk or yoghurt (optional)",
-        "nl": "1 kopje melk of yoghurt (optioneel)"
+        "bg": "2 ч.ч. прясно или кисело мляко (по желание)",
+        "en": "2 cups of milk or yoghurt (optional)",
+        "nl": "2 kopjes melk of yoghurt (optioneel)"
       }
     ],
     "steps": {
@@ -129,7 +177,8 @@
         "Leg ze in een ovenschaal, giet water tot halverwege en bak ze in een matige oven ongeveer 45-50 minuten.",
         "Optioneel: giet 2-3 losgeklopte eieren met een kopje melk over de gebakken paprika's en bak nog 10 minuten."
       ]
-    }
+    },
+    "rev": 1
   },
   {
     "id": "chorba-bob-leshta",
