@@ -72,7 +72,17 @@
     "view_cart": "Виж кошницата",
     "cart_error": "Кошницата не се зареди. Опитай пак.",
     "remove": "Премахни",
-    "cart_sync": "Същата кошница виждаш и в bulmarket24.nl."
+    "cart_sync": "Същата кошница виждаш и в bulmarket24.nl.",
+    "agent_hi": "Здравей! Аз съм Сиси.",
+    "agent_cta": "Питай ме за сетовете",
+    "agent_title": "Сиси",
+    "agent_sub": "консултант на BulMarket Table",
+    "agent_ph": "Напиши въпрос…",
+    "agent_send": "Изпрати",
+    "agent_greet": "Здравей! Аз съм Сиси от BulMarket. Питай ме за сетовете, рецептите, поръчката или доставката.",
+    "agent_err": "На този въпрос най-точен отговор ще получите, ако се обадите в магазина на телефон {phone}.",
+    "agent_open": "Чат със Сиси",
+    "agent_close": "Затвори"
   },
   "en": {
     "html_lang": "en",
@@ -147,7 +157,17 @@
     "view_cart": "View basket",
     "cart_error": "The basket did not load. Please try again.",
     "remove": "Remove",
-    "cart_sync": "You see the same basket at bulmarket24.nl."
+    "cart_sync": "You see the same basket at bulmarket24.nl.",
+    "agent_hi": "Hi! I'm Sisi.",
+    "agent_cta": "Ask me about the boxes",
+    "agent_title": "Sisi",
+    "agent_sub": "BulMarket Table assistant",
+    "agent_ph": "Type your question…",
+    "agent_send": "Send",
+    "agent_greet": "Hi! I'm Sisi from BulMarket. Ask me about the boxes, the recipes, ordering or delivery.",
+    "agent_err": "You'll get the most accurate answer to this if you call the shop on {phone}.",
+    "agent_open": "Chat with Sisi",
+    "agent_close": "Close"
   },
   "nl": {
     "html_lang": "nl",
@@ -222,6 +242,16 @@
     "view_cart": "Bekijk winkelmand",
     "cart_error": "De winkelmand is niet geladen. Probeer het opnieuw.",
     "remove": "Verwijderen",
-    "cart_sync": "Je ziet dezelfde winkelmand op bulmarket24.nl."
+    "cart_sync": "Je ziet dezelfde winkelmand op bulmarket24.nl.",
+    "agent_hi": "Hoi! Ik ben Sisi.",
+    "agent_cta": "Vraag me over de boxen",
+    "agent_title": "Sisi",
+    "agent_sub": "assistent van BulMarket Table",
+    "agent_ph": "Typ je vraag…",
+    "agent_send": "Verstuur",
+    "agent_greet": "Hoi! Ik ben Sisi van BulMarket. Vraag me over de boxen, de recepten, bestellen of bezorging.",
+    "agent_err": "Het beste antwoord hierop krijg je als je de winkel belt op {phone}.",
+    "agent_open": "Chat met Sisi",
+    "agent_close": "Sluiten"
   }
 }

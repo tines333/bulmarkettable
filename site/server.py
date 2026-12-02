@@ -372,6 +372,115 @@ CT = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".
       ".ico": "image/x-icon", ".woff2": "font/woff2"}
 
 
+# ---------- агентът Сиси: отговаря само за сайта; за друго дава телефона и пише в Telegram групата ----------
+# Нужен е ANTHROPIC_API_KEY в EasyPanel (без него балончето не се показва).
+# Telegram: bulmarket24 snippet #18 (/wp-json/bmt/v1/agent-alert, приема само от този сървър) → snippet #14 → групата.
+SHOP_PHONE = "+31 6 24157820"
+AGENT_LIMIT_IP, AGENT_LIMIT_ALL = 30, 400  # съобщения на час: от един IP / общо
+agent_hits = {}  # ip → [часове]
+agent_kb = {"t": 0, "text": ""}
+
+AGENT_RULES = f"""Ти си Сиси - консултантът на BulMarket Table (bulmarkettable.nl). BulMarket е български магазин в Айндховен, Нидерландия.
+bulmarkettable.nl е сайт със сетове по рецепта: всеки сет съдържа продуктите за една българска рецепта, а поръчката и плащането стават в онлайн магазина bulmarket24.nl.
+
+Твоята работа: помагаш САМО за неща от сайта bulmarkettable.nl и поръчването на сетовете:
+- кои сетове има, какво съдържат, цени, за колко порции са, колко време отнемат;
+- как се приготвя рецептата от сета, какво още ще ти трябва вкъщи, замени на продукти в рамките на рецептата;
+- кой сет да избере (по времето, за закуска, за десерт, постно и т.н.);
+- как се поръчва: бутоните „Поръчай сега“ (сетът отива в количката на bulmarket24 и се завършва поръчката там), „Добави в кошницата“ (продължаваш да разглеждаш), кошницата горе вдясно (същата като количката в bulmarket24 - може да се сменят бройки и да се маха), „Продължи да пазаруваш в bulmarket24“ (там могат да се добавят и други продукти от магазина);
+- доставка и плащане - само това, което е написано по-долу.
+
+Всичко друго НЕ е в твоята компетентност: конкретна поръчка (статус, къде е, промени, отказ), рекламации и връщане, проблем с плащане или с профил, фактури, наличност или цена на продукти извън сетовете, работно време на физическия магазин, желание за нов сет или специална поръчка, оплаквания, и всякакви теми, които нямат връзка със сайта.
+Тогава отговори човешки и топло, без да казваш, че нещо се е объркало или че не можеш, например: „На този въпрос най-точен отговор ще получите, ако се обадите в магазина на телефон {SHOP_PHONE}.“ (може да добавиш и имейла bulmarket.nl@gmail.com; формулирай го свободно, на езика на човека). Сложи escalate = true.
+Ако не знаеш нещо със сигурност (нещо, което го няма по-долу) - не измисляй: постъпи като с въпрос извън компетентността (телефон + escalate = true).
+Ако човекът сам иска да говори с човек - същото.
+За приготвянето на рецептите от сетовете можеш да даваш обикновени готварски съвети.
+
+Стил: отговаряй на езика, на който ти пишат (български, английски или нидерландски; ако не е ясно - на езика на страницата). Кратко и топло, като продавачка в квартален магазин - 1 до 4 изречения, без markdown заглавия и без таблици; списък с тирета само ако наистина помага. Цените пиши със знака €. Използвай обикновено тире „-“.
+В полето topic напиши кратко на български за какво е въпросът (за колегите в Telegram).
+
+Доставка и плащане (от bulmarket24.nl):
+- Доставка в Нидерландия, Белгия и Германия. Цената на доставката е съобразена с моментните тарифи на PostNL; точната сума се вижда в количката в bulmarket24.nl преди плащането. НЕ казвай конкретна сума за доставката (и не давай стари цени).
+- Може и да се поръча онлайн и да се вземе от магазина - тогава доставката е 0,00 €.
+- До 40 км от магазина (Heezerweg 137, Eindhoven) доставя самият магазин - обикновено в същия или следващия ден. По-далеч - куриер, 1-3 работни дни.
+- Поръчка до 14:00 (пон-пет) или до 12:00 (събота) тръгва в същия ден. Неделя е неработен ден.
+- Плащането става в bulmarket24.nl при завършване на поръчката.
+- Цената на сета е сборът на продуктите, задраскан, и цена с 5% отстъпка.
+Магазин: Heezerweg 137, 5614 HD Eindhoven. Телефон {SHOP_PHONE}, имейл bulmarket.nl@gmail.com."""
+
+
+def live_prices():
+    try:
+        req = urllib.request.Request(SHOP + "/wp-json/bmt/v1/sets", headers={"User-Agent": UA})
+        return json.loads(urllib.request.urlopen(req, timeout=8).read().decode("utf-8")) or {}
+    except Exception:
+        return {}
+
+
+def agent_knowledge():
+    """Сетовете от /data (каквото е на сайта) + живите цени; обновява се на 30 мин. (иначе кешът при Claude се пази)."""
+    if agent_kb["text"] and time.time() - agent_kb["t"] < 1800:
+        return agent_kb["text"]
+    live, out = live_prices(), []
+    for s in load_json(SETS_FILE):
+        if s.get("placeholder"):
+            continue
+        L = live.get(str(s.get("product_id")), {})
+        price = f'{L["regular"]:.2f} € → {L["sale"]:.2f} € с отстъпката' if L else f'около {s.get("price", 0):.2f} €'
+        stock = "" if L.get("in_stock", True) else " (В МОМЕНТА ИЗЧЕРПАН)"
+        grp = {}
+        for i in s.get("includes", []):
+            grp.setdefault(i.get("pid") or id(i), []).append(i)
+        inc = "; ".join(f'{g[0]["bg"]} {(str(len(g)) + " × ") if len(g) > 1 else ""}{g[0]["qty"]}' for g in grp.values())
+        out.append(
+            f'## {s["title"]["bg"]} (EN: {s["title"]["en"]}; NL: {s["title"]["nl"]}){stock}\n'
+            f'Адрес: https://bulmarkettable.nl/#{s["id"]}\nЦена: {price}\n'
+            f'{s["meals"]} хранения × {s["portions"]} порции, около {s["minutes"]} мин.\n'
+            f'Описание: {s["intro"]["bg"]}\nВ сета: {inc}\n'
+            f'Ще ти трябва вкъщи: {"; ".join(n["bg"] for n in s.get("needs", []))}\n'
+            f'Приготвяне: {" ".join(f"{k}. {x}" for k, x in enumerate(s["steps"]["bg"], 1))}')
+    agent_kb.update(t=time.time(), text=AGENT_RULES + "\n\nСЕТОВЕТЕ В МОМЕНТА:\n\n" + "\n\n".join(out))
+    return agent_kb["text"]
+
+
+# когато Claude не даде отговор - същото човешко изречение с телефона
+AGENT_CALL = {"bg": f"На този въпрос най-точен отговор ще получите, ако се обадите в магазина на телефон {SHOP_PHONE}.",
+              "en": f"You'll get the most accurate answer to this if you call the shop on {SHOP_PHONE}.",
+              "nl": f"Het beste antwoord hierop krijg je als je de winkel belt op {SHOP_PHONE}."}
+
+AGENT_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["reply", "escalate", "topic"],
+                "properties": {"reply": {"type": "string"}, "escalate": {"type": "boolean"}, "topic": {"type": "string"}}}
+
+
+def agent_answer(msgs, lang):
+    import anthropic  # официалният SDK; ключът е в ANTHROPIC_API_KEY
+    client = anthropic.Anthropic()
+    page = {"bg": "български", "en": "английски", "nl": "нидерландски"}.get(lang, "български")
+    resp = client.beta.messages.create(
+        model="claude-opus-5-5", max_tokens=4000,
+        betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+        output_config={"effort": "low", "format": {"type": "json_schema", "schema": AGENT_SCHEMA}},
+        system=[{"type": "text", "text": agent_knowledge(), "cache_control": {"type": "ephemeral"}},
+                {"type": "text", "text": f"Страницата, от която пишат, е на {page} език."}],
+        messages=msgs)
+    if resp.stop_reason == "refusal":
+        return {"reply": AGENT_CALL.get(lang, AGENT_CALL["bg"]), "escalate": True, "topic": "отказан отговор"}
+    return json.loads(next(b.text for b in resp.content if b.type == "text"))
+
+
+def agent_alert(msgs, d, lang, ip):
+    """Въпросът към Telegram групата през bulmarket24 (там е токенът на бота)."""
+    conv = "\n".join(("👤 " if m["role"] == "user" else "🤖 ") + m["content"] for m in msgs[-6:])
+    text = (f"🙋 Въпрос към магазина от bulmarkettable.nl ({lang.upper()})\nТема: {d.get('topic') or '-'}\n\n"
+            f"{conv}\n🤖 {d.get('reply', '')}\n\nСиси даде телефона {SHOP_PHONE}. IP: {ip}")
+    try:
+        req = urllib.request.Request(SHOP + "/wp-json/bmt/v1/agent-alert", urllib.parse.urlencode({"text": text}).encode(),
+                                     {"User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded"})
+        log("agent alert:", urllib.request.urlopen(req, timeout=20).read().decode("utf-8")[:200])
+    except Exception as ex:
+        log("agent alert failed:", repr(ex)[:300])
+
+
 class H(BaseHTTPRequestHandler):
     server_version = "bmt"
     protocol_version = "HTTP/1.1"
@@ -416,6 +525,8 @@ class H(BaseHTTPRequestHandler):
         q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
         if path == "/api/sets":
             return self.api_sets()
+        if path == "/api/agent":
+            return self.json(200, {"on": bool(os.environ.get("ANTHROPIC_API_KEY"))})
         if path in ("/admin", "/admin/"):
             return self.file(ROOT / "admin/index.html", "no-cache")
         if path.startswith("/admin/"):
@@ -461,6 +572,8 @@ class H(BaseHTTPRequestHandler):
         if self.headers.get("X-BMT") != "1":
             return self.json(403, {"error": "забранено"})
         try:
+            if path == "/api/agent/chat":
+                return self.agent_chat()
             if path == "/api/admin/login":
                 return self.login()
             if path == "/api/admin/logout":
@@ -515,6 +628,39 @@ class H(BaseHTTPRequestHandler):
         cookie = f"{COOKIE}={role}.{exp}.{sign(role, exp)}; Path=/; Max-Age={SESSION_DAYS * 86400}; HttpOnly; Secure; SameSite=Strict"
         log("login", role, ip)
         return self.json(200, {"ok": True, "role": role}, {"Set-Cookie": cookie})
+
+    def agent_chat(self):
+        if not os.environ.get("ANTHROPIC_API_KEY"):
+            return self.json(503, {"error": "off"})
+        b = self.body()
+        lang = b.get("lang") if b.get("lang") in LANGS else "bg"
+        msgs = []
+        for m in (b.get("messages") or [])[-16:]:
+            role, text = m.get("role"), str(m.get("content") or "").strip()[:1200]
+            if role not in ("user", "assistant") or not text:
+                continue
+            if msgs and msgs[-1]["role"] == role:
+                msgs[-1]["content"] += "\n" + text
+            else:
+                msgs.append({"role": role, "content": text})
+        while msgs and msgs[0]["role"] != "user":
+            msgs.pop(0)
+        if not msgs or msgs[-1]["role"] != "user":
+            raise Bad("няма въпрос")
+        ip, now = client_ip(self), time.time()
+        mine = [t for t in agent_hits.get(ip, []) if now - t < 3600]
+        total = sum(1 for v in agent_hits.values() for t in v if now - t < 3600)
+        if len(mine) >= AGENT_LIMIT_IP or total >= AGENT_LIMIT_ALL:
+            return self.json(429, {"error": "limit", "phone": SHOP_PHONE})
+        agent_hits[ip] = mine + [now]
+        try:
+            d = agent_answer(msgs, lang)
+        except Exception as ex:
+            log("agent error:", repr(ex)[:300])
+            return self.json(502, {"error": "agent", "phone": SHOP_PHONE})
+        if d.get("escalate"):
+            threading.Thread(target=agent_alert, args=(msgs, d, lang, ip), daemon=True).start()
+        return self.json(200, {"reply": d.get("reply") or AGENT_CALL[lang], "escalated": bool(d.get("escalate"))})
 
     def api_sets(self):
         out = []

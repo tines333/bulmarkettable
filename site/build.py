@@ -14,7 +14,7 @@ SITE = "https://bulmarkettable.nl/"
 I18N = json.loads((ROOT / "data/i18n.json").read_text(encoding="utf-8"))
 SETS = json.loads(Path(os.environ.get("SETS_FILE") or ROOT / "data/sets.json").read_text(encoding="utf-8"))
 e = html.escape
-VER = hashlib.md5(b"".join((ROOT/"assets"/f).read_bytes() for f in ("style.css", "app.js", "sky.js", "cart.js"))).hexdigest()[:8]
+VER = hashlib.md5(b"".join((ROOT/"assets"/f).read_bytes() for f in ("style.css", "app.js", "sky.js", "cart.js", "agent.js"))).hexdigest()[:8]
 
 
 DISCOUNT = Decimal("0.05")  # всички сетове: 5% под сбора на продуктите поотделно
@@ -149,7 +149,8 @@ def page(lang):
     langs = "".join(f'<a href="/{p}" class="{"on" if l == lang else ""}" hreflang="{l}">{l.upper()}</a>' for l, p in LANGS.items())
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{p}">' for l, p in LANGS.items())
     js_t = {k: T[k] for k in ("wx_now", "wx_error", "wx", "feel", "days", "today", "shop_base", "rail_empty", "html_lang", "out_of_stock", "order", "add_cart", "cart_title", "cart_empty", "cart_total", "cart_order",
-                                  "cart_back_bmt", "cart_back_shop", "added", "view_cart", "cart_error", "remove", "cart_sync")}
+                                  "cart_back_bmt", "cart_back_shop", "added", "view_cart", "cart_error", "remove", "cart_sync",
+                                  "agent_title", "agent_sub", "agent_ph", "agent_send", "agent_greet", "agent_err", "agent_close")}
     js_t["set_names"] = {str(x["product_id"]): x["title"][lang] for x in real if x.get("product_id")}
     shop_home = T["shop_base"]
     return f'''<!doctype html>
@@ -179,7 +180,9 @@ def page(lang):
 <div class="stage">
   <div class="sets">{sections}</div>
   <aside class="rail"><h3>{e(T["more_sets"])}</h3><div class="minis">{minis}</div><p class="rail-empty" hidden>{e(T["rail_empty"])}</p>
-    <a class="btn sm all" href="#all-sets">{e(T["see_all"])}</a></aside>
+    <a class="btn sm all" href="#all-sets">{e(T["see_all"])}</a>
+    <button class="sisi" type="button" hidden aria-label="{e(T["agent_open"])}"><span class="sisi-say"><b>{e(T["agent_hi"])}</b> {e(T["agent_cta"])}</span>
+      <img src="/assets/img/sisi.webp" alt="" width="230" height="500" loading="lazy"></button></aside>
 </div>
 <div class="sec" id="all-sets"><h2>{e(T["all_sets"])}</h2><span class="kicker">{e(T["all_sets_note"])}</span></div>
 {tabs(T)}
@@ -191,6 +194,8 @@ def page(lang):
 <script src="/assets/sky.js?v={VER}" defer></script>
 <script src="/assets/app.js?v={VER}" defer></script>
 <script src="/assets/cart.js?v={VER}" defer></script>
+<button class="sisi-fab" type="button" hidden aria-label="{e(T["agent_open"])}" title="{e(T["agent_open"])}"><img src="/assets/img/sisi-face.png" alt="" width="60" height="60"></button>
+<script src="/assets/agent.js?v={VER}" defer></script>
 </body>
 </html>'''
 

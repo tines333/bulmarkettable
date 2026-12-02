@@ -157,3 +157,36 @@ body.noscroll{overflow:hidden}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--green);color:#f3eadb;border-radius:999px;padding:10px 12px 10px 20px;display:flex;gap:14px;align-items:center;font-size:14px;z-index:19;transition:transform .25s;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 .toast.on{transform:translate(-50%,0)}
 .toast button{border:0;border-radius:999px;background:#f3eadb;color:var(--green);font:600 13px Inter,sans-serif;padding:7px 14px;cursor:pointer}
+/* Сиси - консултантът (assets/agent.js) */
+.sisi{position:relative;border:0;background:none;padding:0;margin-top:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:left}
+.sisi[hidden]{display:none}
+.sisi img{width:100%;max-width:210px;height:auto;filter:drop-shadow(0 6px 10px rgba(59,42,30,.18));transition:transform .25s}
+.sisi:hover img{transform:translateY(-3px)}
+.sisi-say{align-self:stretch;position:relative;background:var(--paper);border:1px solid var(--line2);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.45;color:var(--text2);margin-bottom:10px}
+.sisi-say b{display:block;color:var(--wine);font:600 15px Lora,serif}
+.sisi-say:after{content:"";position:absolute;left:46%;bottom:-8px;width:14px;height:14px;background:var(--paper);border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);transform:rotate(45deg)}
+.sisi-fab{position:fixed;right:18px;bottom:18px;z-index:18;width:64px;height:64px;border-radius:50%;border:3px solid #fff;padding:0;overflow:hidden;cursor:pointer;background:#e7dcc8;box-shadow:0 6px 18px rgba(0,0,0,.22);transition:transform .2s,opacity .2s}
+.sisi-fab img{width:100%;height:100%;display:block}
+.sisi-fab:hover{transform:scale(1.06)}
+.sisi-fab[hidden],body.chat-on .sisi-fab{display:none}
+.sisi-fab.away{opacity:0;pointer-events:none;transform:scale(.6)}
+.chat{position:fixed;right:18px;bottom:18px;z-index:22;width:min(380px,calc(100% - 24px));height:min(560px,calc(100% - 36px));background:var(--cream);border:1px solid var(--line2);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}
+.chat[hidden]{display:none}
+.chat-h{display:flex;gap:10px;align-items:center;padding:12px 14px;background:var(--green);color:#f3eadb}
+.chat-h img{border-radius:50%;background:#e7dcc8;border:2px solid #f3eadb}
+.chat-h div{flex:1;display:flex;flex-direction:column}
+.chat-h b{font:600 17px Lora,serif}.chat-h small{font-size:12px;opacity:.8}
+.chat-x{border:0;background:none;color:#f3eadb;font-size:28px;line-height:1;cursor:pointer}
+.chat-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:85%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+.msg.her{align-self:flex-start;background:var(--paper);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.me{align-self:flex-end;background:var(--green);color:#f3eadb;border-bottom-right-radius:4px}
+.msg a{color:var(--wine);font-weight:600}
+.msg.typing{color:var(--muted);animation:blink 1s infinite}
+.msg.err{border-color:var(--wine)}
+@keyframes blink{50%{opacity:.4}}
+.chat-f{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--paper)}
+.chat-f textarea{flex:1;resize:none;border:1px solid var(--line2);border-radius:12px;padding:9px 12px;font:14px Inter,sans-serif;color:var(--brown);background:#fff;max-height:120px}
+.chat-f .btn{padding:9px 16px;align-self:flex-end}
+@media(max-width:980px){.sisi{display:none}}
+@media(max-width:600px){.chat{right:0;bottom:0;width:100%;height:100%;border-radius:0;border:0}}
