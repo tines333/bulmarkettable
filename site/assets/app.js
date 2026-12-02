@@ -25,6 +25,7 @@ fetch('https://bulmarket24.nl/wp-json/bmt/v1/sets').then(r=>r.json()).then(L=>{
       if(!c.in_stock){a.setAttribute('aria-disabled','true');a.removeAttribute('href');a.textContent=T.out_of_stock}
       else if(a.getAttribute('aria-disabled')){a.removeAttribute('aria-disabled');a.textContent=T.order;a.href=`${T.shop_base}?add-to-cart=${pid}&quantity=${qtyOf(a)}`}
     });
+    $$(`button.addcart[data-pid="${pid}"]`).forEach(b=>b.hidden=!c.in_stock);
   });
 }).catch(()=>{});
 

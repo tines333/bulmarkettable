@@ -14,7 +14,7 @@ SITE = "https://bulmarkettable.nl/"
 I18N = json.loads((ROOT / "data/i18n.json").read_text(encoding="utf-8"))
 SETS = json.loads(Path(os.environ.get("SETS_FILE") or ROOT / "data/sets.json").read_text(encoding="utf-8"))
 e = html.escape
-VER = hashlib.md5(b"".join((ROOT/"assets"/f).read_bytes() for f in ("style.css", "app.js", "sky.js"))).hexdigest()[:8]
+VER = hashlib.md5(b"".join((ROOT/"assets"/f).read_bytes() for f in ("style.css", "app.js", "sky.js", "cart.js"))).hexdigest()[:8]
 
 
 DISCOUNT = Decimal("0.05")  # всички сетове: 5% под сбора на продуктите поотделно
@@ -70,6 +70,15 @@ def order_btn(s, T, cls="order"):
     return f'<a class="btn {cls}" aria-disabled="true">{e(T["soon"])}</a>'
 
 
+def add_btn(s, T):
+    """„Добави в кошницата“ - количката е общата с bulmarket24 (assets/cart.js); скрит, ако сетът е изчерпан"""
+    if not s.get("product_id"):
+        return ""
+    live = LIVE.get(str(s.get("product_id")))
+    hid = " hidden" if live and not live.get("in_stock", True) else ""
+    return f'<button class="btn addcart" type="button" data-pid="{s["product_id"]}"{hid}>{e(T["add_cart"])}</button>'
+
+
 def photo(s, T, cls="ph"):
     if s.get("img"):
         return f'<div class="{cls}" style="background-image:url(/{s["img"]})" role="img" aria-label="{e(s["title"][T["html_lang"]])}"></div>'
@@ -96,7 +105,8 @@ def set_section(s, T, lang, first):
       <div class="facts"><span>🍽 {e(facts)}</span><span>⏱ {e(T["minutes"].format(n=s["minutes"]))}</span></div>
       <div class="buy"><span class="prices">{price_html(s, lang)}</span>
         <span class="qty"><button data-d="-1" aria-label="-">−</button><span>1</span><button data-d="1" aria-label="+">+</button></span>
-        {order_btn(s, T)}</div>
+        {order_btn(s, T)}{add_btn(s, T)}</div>
+      <a class="more-shop" href="{e(T["shop_base"])}">{e(T["shop_more"])}</a>
     </div>
   </div>
   <div class="cols">
@@ -138,7 +148,9 @@ def page(lang):
     minis = "".join(mini(s, T, lang) for s in SETS)
     langs = "".join(f'<a href="/{p}" class="{"on" if l == lang else ""}" hreflang="{l}">{l.upper()}</a>' for l, p in LANGS.items())
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{p}">' for l, p in LANGS.items())
-    js_t = {k: T[k] for k in ("wx_now", "wx_error", "wx", "feel", "days", "today", "shop_base", "rail_empty", "html_lang", "out_of_stock", "order")}
+    js_t = {k: T[k] for k in ("wx_now", "wx_error", "wx", "feel", "days", "today", "shop_base", "rail_empty", "html_lang", "out_of_stock", "order", "add_cart", "cart_title", "cart_empty", "cart_total", "cart_order",
+                                  "cart_back_bmt", "cart_back_shop", "added", "view_cart", "cart_error", "remove", "cart_sync")}
+    js_t["set_names"] = {str(x["product_id"]): x["title"][lang] for x in real if x.get("product_id")}
     shop_home = T["shop_base"]
     return f'''<!doctype html>
 <html lang="{T["html_lang"]}">
@@ -156,7 +168,8 @@ def page(lang):
 </head>
 <body>
 <header class="wrap top"><a class="logo" href="/{pre}">BulMarket Table</a>
-  <div class="topr"><nav class="lang">{langs}</nav><a class="btn wine sm" href="{shop_home}">{e(T["to_shop"])}</a></div></header>
+  <div class="topr"><nav class="lang">{langs}</nav><a class="btn wine sm" href="{shop_home}">{e(T["to_shop"])}</a>
+    <button class="cartbtn" type="button" aria-label="{e(T["cart"])}" title="{e(T["cart"])}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 9h18l-1.8 10.2a1.5 1.5 0 0 1-1.5 1.3H6.3a1.5 1.5 0 0 1-1.5-1.3zM8 9l3-6M16 9l-3-6"/></svg><span class="cnt" hidden>0</span></button></div></header>
 <div class="wx"><div class="wrap">
   <div class="wxl" style="min-width:280px"><h1>{e(T["wx_title"])}</h1><div class="wxnow"><span id="wxIcon"></span> <span id="wxNow">{e(T["wx_loading"])}</span></div><div class="wxcity">{e(T["city"])}</div></div>
   <div class="fc" id="fc"></div>
@@ -177,6 +190,7 @@ def page(lang):
 <script>window.BMT_I18N={json.dumps(js_t, ensure_ascii=False)};</script>
 <script src="/assets/sky.js?v={VER}" defer></script>
 <script src="/assets/app.js?v={VER}" defer></script>
+<script src="/assets/cart.js?v={VER}" defer></script>
 </body>
 </html>'''
 

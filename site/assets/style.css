@@ -117,3 +117,43 @@ canvas.sky{pointer-events:none;display:block}
  main>.tabs:first-child{padding-top:16px}
  .fc{flex:none;margin-left:0}
 }
+/* кошница (assets/cart.js) - общата количка с bulmarket24 */
+.btn.addcart{background:var(--paper);color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green)}
+.btn.addcart[hidden]{display:none}
+.btn:disabled,.btn.busy{opacity:.6;cursor:wait}
+.more-shop{display:inline-block;margin-top:12px;font-size:14px;color:var(--wine);text-decoration:none}
+.more-shop:hover{text-decoration:underline}
+.cartbtn{position:relative;border:0;background:none;color:var(--wine);cursor:pointer;padding:6px;display:inline-flex}
+.cartbtn .cnt{position:absolute;top:-2px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--wine);color:#fff;font:600 11px/18px Inter,sans-serif;text-align:center}
+.cartbtn .cnt[hidden]{display:none}
+body.noscroll{overflow:hidden}
+.cart-wrap[hidden]{display:none}
+.cart-bg{position:fixed;inset:0;background:rgba(59,42,30,.35);z-index:20}
+.cart{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--cream);z-index:21;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+.cart-h{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.cart-h h3{margin:0;font-size:21px}
+.cart-x{border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:var(--brown)}
+.cart-list{flex:1;overflow-y:auto;padding:8px 20px}
+.cart-list.busy{opacity:.5;pointer-events:none}
+.cart-msg{padding:24px 0;color:var(--muted)}
+.ci{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci-img{flex:0 0 60px;height:60px;border-radius:8px;background:#e7dcc8 center/cover}
+.ci-b{flex:1;min-width:0}
+.ci-n{display:block;font:600 14px/1.35 Lora,serif;text-decoration:none;margin-bottom:8px}
+.ci-r{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ci-r .qty button{padding:4px 11px}
+.ci-r b{font:600 15px Lora,serif}
+.ci-x{border:0;background:none;font-size:20px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 4px}
+.ci-x:hover{color:var(--wine)}
+.cart-f{padding:16px 20px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+.cart-tot{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--text2)}
+.cart-tot[hidden]{display:none}
+.cart-tot b{font:600 20px Lora,serif;color:var(--brown)}
+.cart-f .btn{text-align:center}
+.cart-back{background:var(--paper);color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green)}
+.cart-shop{text-align:center;font-size:14px;color:var(--wine);text-decoration:none}
+.cart-shop:hover{text-decoration:underline}
+.cart-note{font-size:12px;color:var(--muted);text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--green);color:#f3eadb;border-radius:999px;padding:10px 12px 10px 20px;display:flex;gap:14px;align-items:center;font-size:14px;z-index:19;transition:transform .25s;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.toast.on{transform:translate(-50%,0)}
+.toast button{border:0;border-radius:999px;background:#f3eadb;color:var(--green);font:600 13px Inter,sans-serif;padding:7px 14px;cursor:pointer}
