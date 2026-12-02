@@ -3,10 +3,10 @@
     "id": "piperki",
     "type": "single",
     "product_id": 17894,
-    "price": 28.4,
+    "price": 14.2,
     "img": "assets/img/piperki.jpg",
     "minutes": 60,
-    "meals": 4,
+    "meals": 2,
     "portions": 3,
     "weather": [
       "cold",
@@ -20,9 +20,9 @@
       "nl": "Gevulde paprika's met rijst uit de oven"
     },
     "intro": {
-      "bg": "Постно ястие, което мирише на неделен обяд - сочно, ароматно и още по-вкусно на следващия ден. Сетът стига за 2 тави; количествата в стъпките са за една.",
-      "en": "A meat-free dish that smells like Sunday lunch - juicy, fragrant and even better the next day. The box makes 2 trays; the amounts in the steps are for one.",
-      "nl": "Een vleesloos gerecht dat ruikt naar zondagse lunch - sappig, geurig en de volgende dag nog lekkerder. De box is genoeg voor 2 ovenschalen; de hoeveelheden in de stappen zijn voor één."
+      "bg": "Постно ястие, което мирише на неделен обяд - сочно, ароматно и още по-вкусно на следващия ден.",
+      "en": "A meat-free dish that smells like Sunday lunch - juicy, fragrant and even better the next day.",
+      "nl": "Een vleesloos gerecht dat ruikt naar zondagse lunch - sappig, geurig en de volgende dag nog lekkerder."
     },
     "includes": [
       {
@@ -34,36 +34,12 @@
         "nl": "Rode paprika's"
       },
       {
-        "pid": 9066,
-        "qty": "1 kg",
-        "price": 4.65,
-        "bg": "Червен пипер",
-        "en": "Red peppers",
-        "nl": "Rode paprika's"
-      },
-      {
         "pid": 1374,
         "qty": "1 kg",
         "price": 1.5,
         "bg": "Лук",
         "en": "Onions",
         "nl": "Uien"
-      },
-      {
-        "pid": 1374,
-        "qty": "1 kg",
-        "price": 1.5,
-        "bg": "Лук",
-        "en": "Onions",
-        "nl": "Uien"
-      },
-      {
-        "pid": 1429,
-        "qty": "1 kg",
-        "price": 1.7,
-        "bg": "Картофи",
-        "en": "Potatoes",
-        "nl": "Aardappelen"
       },
       {
         "pid": 1429,
@@ -82,36 +58,12 @@
         "nl": "Roze tomaten"
       },
       {
-        "pid": 3461,
-        "qty": "1 kg",
-        "price": 4.45,
-        "bg": "Розови домати",
-        "en": "Pink tomatoes",
-        "nl": "Roze tomaten"
-      },
-      {
         "pid": 17504,
         "qty": "500 g",
         "price": 1.5,
         "bg": "Ориз Фамилекс",
         "en": "Familex rice",
         "nl": "Familex rijst"
-      },
-      {
-        "pid": 17504,
-        "qty": "500 g",
-        "price": 1.5,
-        "bg": "Ориз Фамилекс",
-        "en": "Familex rice",
-        "nl": "Familex rijst"
-      },
-      {
-        "pid": 3258,
-        "qty": "10 g",
-        "price": 0.4,
-        "bg": "Магданоз сушен",
-        "en": "Dried parsley",
-        "nl": "Gedroogde peterselie"
       },
       {
         "pid": 3258,
@@ -129,24 +81,24 @@
         "nl": "Zout"
       },
       {
-        "bg": "Олио - около 200 мл",
-        "en": "Oil - about 200 ml",
-        "nl": "Olie - ongeveer 200 ml"
+        "bg": "Олио - около 100 мл",
+        "en": "Oil - about 100 ml",
+        "nl": "Olie - ongeveer 100 ml"
       },
       {
-        "bg": "2-4 моркова",
-        "en": "2-4 carrots",
-        "nl": "2-4 wortels"
+        "bg": "1-2 моркова",
+        "en": "1-2 carrots",
+        "nl": "1-2 wortels"
       },
       {
-        "bg": "4-6 яйца (за заливка, по желание)",
-        "en": "4-6 eggs (for the topping, optional)",
-        "nl": "4-6 eieren (voor de topping, optioneel)"
+        "bg": "2-3 яйца (за заливка, по желание)",
+        "en": "2-3 eggs (for the topping, optional)",
+        "nl": "2-3 eieren (voor de topping, optioneel)"
       },
       {
-        "bg": "2 ч.ч. прясно или кисело мляко (по желание)",
-        "en": "2 cups of milk or yoghurt (optional)",
-        "nl": "2 kopjes melk of yoghurt (optioneel)"
+        "bg": "1 ч.ч. прясно или кисело мляко (по желание)",
+        "en": "1 cup of milk or yoghurt (optional)",
+        "nl": "1 kopje melk of yoghurt (optioneel)"
       }
     ],
     "steps": {
@@ -178,16 +130,16 @@
         "Optioneel: giet 2-3 losgeklopte eieren met een kopje melk over de gebakken paprika's en bak nog 10 minuten."
       ]
     },
-    "rev": 1
+    "rev": 2
   },
   {
     "id": "chorba-bob-leshta",
     "type": "single",
     "product_id": 17900,
-    "price": 21.55,
+    "price": 9.85,
     "img": "assets/img/chorba-bob-leshta.jpg",
     "minutes": 100,
-    "meals": 4,
+    "meals": 2,
     "portions": 3,
     "weather": [
       "cold",
@@ -200,23 +152,23 @@
       "nl": "Kloostersoep met bonen, linzen en olijven"
     },
     "intro": {
-      "bg": "Гъста постна чорба от манастирската кухня - боб, леща и маслини в една тенджера. Сетът стига за 2 тенджери по 6 порции; количествата в стъпките са за една. Бобът се накисва от вечерта.",
-      "en": "A thick meat-free soup from the monastery kitchen - beans, lentils and olives in one pot. The box makes 2 pots of 6 servings; the amounts in the steps are for one. Soak the beans the night before.",
-      "nl": "Een stevige vleesloze soep uit de kloosterkeuken - bonen, linzen en olijven in één pan. De box is genoeg voor 2 pannen van 6 porties; de hoeveelheden in de stappen zijn voor één. Week de bonen de avond ervoor."
+      "bg": "Гъста постна чорба от манастирската кухня - боб, леща и маслини в една тенджера. Засища като основно ястие. Бобът се накисва от вечерта.",
+      "en": "A thick meat-free soup from the monastery kitchen - beans, lentils and olives in one pot. Filling enough for a main course. Soak the beans the night before.",
+      "nl": "Een stevige vleesloze soep uit de kloosterkeuken - bonen, linzen en olijven in één pan. Vullend genoeg als hoofdgerecht. Week de bonen de avond ervoor."
     },
     "includes": [
       {
-        "pid": 4649,
-        "qty": "1 kg",
-        "price": 4.6,
+        "pid": 4674,
+        "qty": "500 g",
+        "price": 2.25,
         "bg": "Зрял боб Добруджанка",
         "en": "Dobrudzhanka white beans",
         "nl": "Witte bonen Dobrudzhanka"
       },
       {
-        "pid": 4437,
-        "qty": "1 kg",
-        "price": 4.25,
+        "pid": 4587,
+        "qty": "500 g",
+        "price": 2.2,
         "bg": "Леща",
         "en": "Lentils",
         "nl": "Linzen"
@@ -230,22 +182,6 @@
         "nl": "Uslu-olijven"
       },
       {
-        "pid": 15857,
-        "qty": "200 g",
-        "price": 1.8,
-        "bg": "Маслини „Услу“",
-        "en": "Uslu olives",
-        "nl": "Uslu-olijven"
-      },
-      {
-        "pid": 1374,
-        "qty": "1 kg",
-        "price": 1.5,
-        "bg": "Лук",
-        "en": "Onions",
-        "nl": "Uien"
-      },
-      {
         "pid": 1374,
         "qty": "1 kg",
         "price": 1.5,
@@ -260,30 +196,6 @@
         "bg": "Картофи",
         "en": "Potatoes",
         "nl": "Aardappelen"
-      },
-      {
-        "pid": 1429,
-        "qty": "1 kg",
-        "price": 1.7,
-        "bg": "Картофи",
-        "en": "Potatoes",
-        "nl": "Aardappelen"
-      },
-      {
-        "pid": 15948,
-        "qty": "100 g",
-        "price": 1.9,
-        "bg": "Сушени зеленчуци",
-        "en": "Dried vegetables",
-        "nl": "Gedroogde groenten"
-      },
-      {
-        "pid": 3258,
-        "qty": "10 g",
-        "price": 0.4,
-        "bg": "Магданоз сушен",
-        "en": "Dried parsley",
-        "nl": "Gedroogde peterselie"
       },
       {
         "pid": 3258,
@@ -301,29 +213,29 @@
         "nl": "Zout"
       },
       {
-        "bg": "Олио - 6-8 с.л.",
-        "en": "Oil - 6-8 tbsp",
-        "nl": "Olie - 6-8 el"
+        "bg": "Олио - 3-4 с.л.",
+        "en": "Oil - 3-4 tbsp",
+        "nl": "Olie - 3-4 el"
       },
       {
-        "bg": "2 моркова",
-        "en": "2 carrots",
-        "nl": "2 wortels"
+        "bg": "1 морков",
+        "en": "1 carrot",
+        "nl": "1 wortel"
       },
       {
-        "bg": "2 стръка праз",
-        "en": "2 leeks",
-        "nl": "2 preien"
+        "bg": "1 стрък праз",
+        "en": "1 leek",
+        "nl": "1 prei"
       },
       {
-        "bg": "1 глава чесън",
-        "en": "1 head of garlic",
-        "nl": "1 bol knoflook"
+        "bg": "1/2 глава чесън",
+        "en": "1/2 head of garlic",
+        "nl": "1/2 bol knoflook"
       },
       {
-        "bg": "4 стръка пресен босилек (по желание)",
-        "en": "4 sprigs of fresh basil (optional)",
-        "nl": "4 takjes verse basilicum (optioneel)"
+        "bg": "2 стръка пресен босилек (по желание)",
+        "en": "2 sprigs of fresh basil (optional)",
+        "nl": "2 takjes verse basilicum (optioneel)"
       },
       {
         "bg": "Малко оцет за поднасяне",
@@ -335,28 +247,29 @@
       "bg": [
         "Вечерта накисни 1 кафена чаша боб (около 100 г) в студена вода.",
         "На другия ден изплакни боба, кипни го в прясна вода и я изхвърли. Налей нова вода и го свари до омекване.",
-        "Нарежи на ситно 2 картофа, 1 морков, 1 глава лук и 1 стрък праз. Сложи ги в тенджера с 1 чаена чаша леща (около 200 г), 1-2 с.л. сушени зеленчуци и 3-4 с.л. олио, залей със студена вода (около 2 л) и вари, докато всичко омекне.",
-        "Добави сварения боб и половин глава ситно нарязан чесън.",
-        "Посоли, сложи 1 кафена чаша маслини (около половин буркан), магданоза и 2 стръка босилек и остави да поври още 3-5 минути.",
+        "Нарежи на ситно 2 картофа, моркова, 1 глава лук и праза. Сложи ги в тенджера с 1 чаена чаша леща (около 200 г) и олиото, залей със студена вода (около 2 л) и вари, докато всичко омекне.",
+        "Добави сварения боб и ситно нарязания чесън.",
+        "Посоли, сложи 1 кафена чаша маслини (около половината от буркана), магданоза и босилека и остави да поври още 3-5 минути.",
         "Поднеси топла, с малко оцет и счукан чесън по вкус."
       ],
       "en": [
         "In the evening, soak 1 small cup of beans (about 100 g) in cold water.",
         "The next day rinse the beans, bring them to the boil in fresh water and discard it. Add new water and cook the beans until soft.",
-        "Finely chop 2 potatoes, 1 carrot, 1 onion and 1 leek. Put them in a pot with 1 cup of lentils (about 200 g), 1-2 tbsp dried vegetables and 3-4 tbsp oil, cover with cold water (about 2 l) and cook until everything is soft.",
-        "Add the cooked beans and half a head of finely chopped garlic.",
-        "Season with salt, add 1 small cup of olives (about half a jar), the parsley and 2 sprigs of basil and let it simmer for another 3-5 minutes.",
+        "Finely chop 2 potatoes, the carrot, 1 onion and the leek. Put them in a pot with 1 cup of lentils (about 200 g) and the oil, cover with cold water (about 2 l) and cook until everything is soft.",
+        "Add the cooked beans and the finely chopped garlic.",
+        "Season with salt, add 1 small cup of olives (about half the jar), the parsley and the basil and let it simmer for another 3-5 minutes.",
         "Serve warm, with a little vinegar and crushed garlic to taste."
       ],
       "nl": [
         "Week 's avonds 1 klein kopje bonen (ongeveer 100 g) in koud water.",
         "Spoel de bonen de volgende dag af, breng ze in vers water aan de kook en giet dat af. Voeg nieuw water toe en kook de bonen zacht.",
-        "Snijd 2 aardappelen, 1 wortel, 1 ui en 1 prei fijn. Doe ze in een pan met 1 kopje linzen (ongeveer 200 g), 1-2 el gedroogde groenten en 3-4 el olie, giet er koud water op (ongeveer 2 l) en kook tot alles zacht is.",
-        "Voeg de gekookte bonen en een halve bol fijngesneden knoflook toe.",
-        "Breng op smaak met zout, voeg 1 klein kopje olijven (ongeveer een halve pot), de peterselie en 2 takjes basilicum toe en laat nog 3-5 minuten sudderen.",
+        "Snijd 2 aardappelen, de wortel, 1 ui en de prei fijn. Doe ze in een pan met 1 kopje linzen (ongeveer 200 g) en de olie, giet er koud water op (ongeveer 2 l) en kook tot alles zacht is.",
+        "Voeg de gekookte bonen en de fijngesneden knoflook toe.",
+        "Breng op smaak met zout, voeg 1 klein kopje olijven (ongeveer de helft van de pot), de peterselie en de basilicum toe en laat nog 3-5 minuten sudderen.",
         "Serveer warm, met een beetje azijn en geplette knoflook naar smaak."
       ]
-    }
+    },
+    "rev": 1
   },
   {
     "id": "week3",
