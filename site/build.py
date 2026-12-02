@@ -78,7 +78,11 @@ def photo(s, T, cls="ph"):
 
 def set_section(s, T, lang, first):
     facts = T["meals"].format(m=s["meals"], p=s["portions"])
-    inc = "".join(f'<li>{e(i[lang])} <small>{e(i["qty"])}</small></li>' for i in s["includes"])
+    # един и същ продукт няколко пъти в „includes“ (за по-голям сет) се показва на един ред: „2 × 1 kg“
+    grp = {}
+    for i in s["includes"]:
+        grp.setdefault(i.get("pid") or id(i), []).append(i)
+    inc = "".join(f'<li>{e(g[0][lang])} <small>{e((f"{len(g)} × " if len(g) > 1 else "") + g[0]["qty"])}</small></li>' for g in grp.values())
     needs = "".join(f"<li>{e(n[lang])}</li>" for n in s["needs"])
     steps = "".join(f"<li>{e(x)}</li>" for x in s["steps"][lang])
     return f'''
