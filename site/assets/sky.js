@@ -25,34 +25,77 @@ function textRects(root){
 }
 function boxRects(root,sel){const o=[];root.querySelectorAll(sel).forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.height)o.push(r)});return o}
 
-/* ---------- облак: всеки е различен (меки кълбета, светъл връх, по-тъмна и плоска основа) ---------- */
-function cloudSprite(w,h,tone){
-  const c=document.createElement('canvas');c.width=Math.ceil(w*DPR);c.height=Math.ceil(h*DPR);
-  const g=c.getContext('2d');g.scale(DPR,DPR);
-  const base=h*R(.66,.74),n=22+(w/8|0);
+/* ---------- облак: реалистичен купест облак ----------
+   Всеки е различен: купол с връх на случайно място, „кули“ и дребни бучки по горния ръб, по-плосък или по-висок.
+   Рисува се като мека маса (кълбета без ръб) → светло горе, сиво-синкаво към основата → обем (светлина горе вляво,
+   сянка долу вдясно на всяко кълбо). Основата избледнява меко. Платното е по размера на облака + поле,
+   така че нищо не се реже. Връща {img, w, h} – реалния размер. */
+function cloudSprite(w,tone){
   const light=tone==='light';
-  for(let i=0;i<n;i++){
-    const t=Math.pow(Math.random(),.9),x=w*(.1+.8*t),edge=1-Math.abs(t-.5)*2;
-    const r=h*(.12+.22*edge*Math.random()+.07*Math.random()+.05);
-    const y=base-r*R(.25,1.05)*(.45+edge*.75);
-    const gr=g.createRadialGradient(x-r*.3,y-r*.4,r*.05,x,y,r);
-    if(light){gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.55,'rgba(250,251,252,.85)');gr.addColorStop(.8,'rgba(244,247,249,.4)');gr.addColorStop(1,'rgba(240,244,246,0)')}
-    else{gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(.45,'rgba(232,236,240,.6)');gr.addColorStop(1,'rgba(214,221,228,0)')}
-    g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();
+  const flat=w>90&&Math.random()<.3;                // по-плосък (слоест) или по-висок (купест)
+  const H0=w*(flat?R(.3,.38):R(.5,.72));          // височина на облака
+  const puffs=[];
+  // силует = купол с връх на случайно място; горният ръб е от кълбета с различен размер
+  const peak=R(.35,.65),sk=R(.6,1);
+  const prof=t=>Math.pow(Math.max(0,Math.sin(Math.PI*Math.pow(Math.min(1,Math.max(0,t)),Math.log(.5)/Math.log(peak)))),sk);
+  const base=H0*.86;                                  // основата – почти права, леко неравна
+  const k=Math.max(4,Math.round(w/(H0*.3)));
+  for(let i=0;i<k;i++){ // долен ред: към краищата кълбетата са по-малки (без „заоблени капачки“)
+    const t=(i+.5)/k,end=Math.min(1,Math.min(t,1-t)*4.2),r=w/k*R(.85,1.15)*(.45+.55*end);
+    puffs.push({x:w*(.1+.8*t)+R(-.15,.15)*r,y:base-r*R(.45,.7),r,b:1});
   }
-  // сянка отдолу
-  g.globalCompositeOperation='source-atop';
-  const sh=g.createLinearGradient(0,base-h*.55,0,base+h*.05);
-  sh.addColorStop(0,'rgba(255,255,255,0)');
-  sh.addColorStop(.65,light?'rgba(150,165,175,.16)':'rgba(120,135,150,.3)');
-  sh.addColorStop(1,light?'rgba(120,138,148,.3)':'rgba(95,110,125,.5)');
-  g.fillStyle=sh;g.fillRect(0,0,w,h);
-  // мека плоска основа
+  // „кули“ по купола: няколко нива – големи в средата, малки по ръба
+  const nt=Math.round(k*R(1.3,1.9));
+  for(let i=0;i<nt;i++){
+    const t=R(.1,.9),h=prof(t);if(h<.1)continue;
+    const r=H0*R(.22,.38)*(.4+.8*h);
+    puffs.push({x:w*t,y:base-(base-H0*.12)*h*R(.8,1)+r*.35,r});
+  }
+  for(let i=0;i<Math.round(k*R(1,1.8));i++){ // дребни бучки отгоре
+    const t=R(.12,.88),h=prof(t),r=H0*R(.09,.18)*(.6+h);
+    puffs.push({x:w*t,y:base-(base-H0*.12)*h+r*R(.3,.9),r});
+  }
+  // граници → размер на платното (с поле за мекия ръб) – нищо не се реже
+  let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;
+  for(const p of puffs){x1=Math.min(x1,p.x-p.r);y1=Math.min(y1,p.y-p.r);x2=Math.max(x2,p.x+p.r);y2=Math.max(y2,p.y+p.r)}
+  y2=Math.min(y2,base+H0*.12);
+  const pad=Math.ceil(2+w*.01),cw=x2-x1+pad*2,ch=y2-y1+pad*2,ox=pad-x1,oy=pad-y1;
+  const c=document.createElement('canvas');c.width=Math.ceil(cw*DPR);c.height=Math.ceil(ch*DPR);
+  const g=c.getContext('2d');g.scale(DPR,DPR);
+  // 1) плътност: меки кълбета (плътни в средата, пухкав ръб)
+  for(const p of puffs){
+    const x=p.x+ox,y=p.y+oy,gr=g.createRadialGradient(x,y,0,x,y,p.r);
+    gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.72,'rgba(0,0,0,1)');gr.addColorStop(.9,'rgba(0,0,0,.6)');gr.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=gr;g.beginPath();g.arc(x,y,p.r,0,TAU);g.fill();
+  }
+  // основата избледнява надолу (без права линия)
   g.globalCompositeOperation='destination-out';
-  const fb=g.createLinearGradient(0,base-h*.04,0,base+h*.16);
-  fb.addColorStop(0,'rgba(0,0,0,0)');fb.addColorStop(1,'rgba(0,0,0,1)');
-  g.fillStyle=fb;g.fillRect(0,base-h*.04,w,h);
-  return c;
+  let gr=g.createLinearGradient(0,oy+base-H0*.08,0,oy+base+H0*.1);
+  gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,1)');
+  g.fillStyle=gr;g.fillRect(0,0,cw,ch);
+  // 2) цвят: светло горе, сиво-синкаво към основата
+  g.globalCompositeOperation='source-in';
+  gr=g.createLinearGradient(0,oy+y1,0,oy+base);
+  if(light){gr.addColorStop(0,'#ffffff');gr.addColorStop(.5,'#f3f6f9');gr.addColorStop(1,'#bfcad6')}
+  else{gr.addColorStop(0,'#f4f6f8');gr.addColorStop(.5,'#dde3e9');gr.addColorStop(1,'#a3b0be')}
+  g.fillStyle=gr;g.fillRect(0,0,cw,ch);
+  // 3) обем: всяко кълбо от горния ред – сянка долу вдясно и светлина горе вляво
+  g.globalCompositeOperation='source-atop';
+  for(const p of puffs){
+    if(p.b)continue;
+    const x=p.x+ox,y=p.y+oy;
+    let s=g.createRadialGradient(x+p.r*.25,y+p.r*.55,0,x+p.r*.25,y+p.r*.55,p.r*.95);
+    s.addColorStop(0,light?'rgba(150,165,182,.28)':'rgba(110,125,142,.32)');s.addColorStop(1,'rgba(150,165,182,0)');
+    g.fillStyle=s;g.fillRect(0,0,cw,ch);
+  }
+  for(const p of puffs){
+    if(p.b)continue;
+    const x=p.x+ox,y=p.y+oy;
+    let s=g.createRadialGradient(x-p.r*.25,y-p.r*.35,0,x-p.r*.25,y-p.r*.35,p.r*.8);
+    s.addColorStop(0,'rgba(255,255,255,.95)');s.addColorStop(.6,'rgba(255,255,255,.35)');s.addColorStop(1,'rgba(255,255,255,0)');
+    g.fillStyle=s;g.fillRect(0,0,cw,ch);
+  }
+  return{img:c,w:cw,h:ch};
 }
 function moonSprite(r){ // сърп с мек ръб и леки „морета“
   const S=Math.ceil(r*2*DPR),c=document.createElement('canvas');c.width=c.height=S;
@@ -103,30 +146,41 @@ function Layer(o){
     L.obs=o.obstacles().map(({r,hard})=>({x1:r.left-ox,y1:r.top-oy,x2:r.right-ox,y2:r.bottom-oy,hard}));
     const world=o.fixed?{W:document.documentElement.scrollWidth,H:o.pageH()}:{W,H};
     L.world=world;
-    const P=20,O=L.obs.map(b=>({x1:b.x1-P,y1:b.y1-P,x2:b.x2+P,y2:b.y2+P}));
+    const pad=P=>L.obs.map(b=>({x1:b.x1-P,y1:b.y1-P,x2:b.x2+P,y2:b.y2+P}));
+    const O=pad(40),OS=pad(12); // облаците – далеч от текста (иначе маската ги „реже“); слънцето е меко – може по-близо
     const placed=[];
     const hit=(x1,y1,x2,y2,A)=>A.some(b=>x1<b.x2&&x2>b.x1&&y1<b.y2&&y2>b.y1);
-    const spot=(w,h,y0,y1,x0=0,x1=world.W)=>{
+    const spot=(w,h,y0,y1,x0=0,x1=world.W,A=O)=>{
       for(let i=0;i<600;i++){
         const x=x0+Math.random()*Math.max(1,x1-x0-w),y=y0+Math.random()*Math.max(0,y1-y0);
-        if(!hit(x,y,x+w,y+h,O)&&!hit(x-10,y-10,x+w+10,y+h+10,placed)){placed.push({x1:x,y1:y,x2:x+w,y2:y+h});return[x,y]}
+        if(!hit(x,y,x+w,y+h,A)&&!hit(x-10,y-10,x+w+10,y+h+10,placed)){placed.push({x1:x,y1:y,x2:x+w,y2:y+h});return[x,y]}
       }
       return null;
     };
     L.sun=L.moon=null;L.stars=[];L.clouds=[];L.fogs=[];
     const many=['cloudy','fog','rain','snow','storm'].includes(k);
     if(o.sky&&(k==='clear'||k==='partly')){
-      for(const r of [46,38,30,24,18]){const p=spot(r*4.4,r*4.4,-r*2.2,world.H-r*2.2);if(p){L.sun={x:p[0]+r*2.2,y:p[1]+r*2.2,r};break}}
+      for(const r of [46,38,30,24,18]){const p=spot(r*2.6,r*2.6,0,world.H-r*2.6,0,world.W,OS);if(p){placed.pop();/* облак може да мине пред слънцето; мекото сияние може да стигне до текста */L.sun={x:p[0]+r*1.3,y:p[1]+r*1.3,r};break}}
     }
     if(o.sky&&k==='night'){
       for(const r of [22,17,13]){const p=spot(r*3,r*3,-r,world.H-r*2);if(p){L.moon={x:p[0]+r*1.5,y:p[1]+r*1.5,r,img:moonSprite(r)};break}}
       for(let i=0;i<world.W*world.H/1800&&L.stars.length<140;i++){const p=spot(4,4,0,world.H-4);if(p){placed.pop();L.stars.push({x:p[0]+2,y:p[1]+2,r:R(.4,1.3),ph:R(0,TAU),sp:R(.6,2)})}}
     }
-    const nCl=k==='partly'?(o.fixed?3:4):k==='clear'||k==='night'?0:many?(o.fixed?Math.min(10,Math.round(world.W*world.H/200000)):7):0;
-    for(let i=0;i<nCl;i++){
-      for(const w of o.fixed?[R(220,320),200,170,140,110]:[R(72,104),84,68,56]){
-        const h=w*R(.5,.62),p=spot(w,h,-h*.25,world.H-h*.75);
-        if(p){L.clouds.push({x:p[0],y:p[1],w,h,img:cloudSprite(w,h,o.tone),a:o.tone==='light'?R(.94,1):R(.55,.8)*(k==='rain'||k==='storm'?1.1:1),ph:R(0,TAU),sp:R(.03,.07)});break}
+    const nCl=k==='partly'?(o.fixed?3:4):k==='clear'||k==='night'?0:many?(o.fixed?Math.min(10,Math.round(world.W*world.H/200000)):5):0;
+    // различни размери – от голям до съвсем малък; първо се нареждат големите. Облакът е винаги цял в лентата.
+    const big=o.fixed?320:Math.min(170,world.H*1.05);
+    const sizes=[1,.72,.52,.38,.28,.22,.18,.15,.13,.11].slice(0,nCl).map(m=>big*m*R(.88,1.08)); // всеки с различен размер
+    sizes.sort((a,b)=>b-a);
+    for(const s0 of sizes){
+      for(let s=s0;s>=big*.16;s*=.86){ // ако не се побира – по-малък (началните размери са различни, затова и крайните остават различни)
+        const cl=cloudSprite(s,o.tone),M=4,MX=14;
+        const p=spot(cl.w,cl.h,M,world.H-cl.h-M,MX,world.W-MX);
+        if(p){
+          const far=s/big;  // малките са „по-далеч“ – по-прозрачни и по-бавни
+          L.clouds.push({x:p[0],y:p[1],w:cl.w,h:cl.h,img:cl.img,
+            a:(o.tone==='light'?R(.86,1)*(.8+.2*far):R(.55,.8))*(k==='rain'||k==='storm'?1.1:1),ph:R(0,TAU),sp:R(.02,.05)*(.6+far*.6),am:3+far*7});
+          break;
+        }
       }
     }
     if(k==='fog'){const fs=fogSprite(o.tone==='light'?'235,240,240':'170,180,185');for(let i=0;i<(o.fixed?6:4);i++)L.fogs.push({img:fs,x:R(-200,W),y:R(0,H),w:R(380,700),h:R(90,170),v:R(6,16)*(Math.random()<.5?-1:1),a:R(.18,.32)})}
@@ -195,7 +249,7 @@ function Layer(o){
     for(const f of L.fogs){f.x+=f.v*dt;if(f.x>W+50)f.x=-f.w;if(f.x<-f.w-50)f.x=W;g.globalAlpha=f.a;g.drawImage(f.img,f.x,f.y-f.h/2,f.w,f.h)}
     // облаци
     for(const c of L.clouds){
-      const x=c.x-sx+Math.sin(t*c.sp+c.ph)*8,y=c.y-sy;
+      const x=c.x-sx+Math.sin(t*c.sp+c.ph)*c.am,y=c.y-sy;
       if(y>H||y+c.h<0)continue;
       g.globalAlpha=Math.min(1,c.a);g.drawImage(c.img,x,y,c.w,c.h);
     }
