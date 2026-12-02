@@ -79,7 +79,7 @@
     "agent_sub": "консултант на BulMarket Table",
     "agent_ph": "Напиши въпрос…",
     "agent_send": "Изпрати",
-    "agent_greet": "Здравей! Аз съм Сиси от BulMarket. Питай ме за сетовете, рецептите, поръчката или доставката.",
+    "agent_greet": "Здравей! Аз съм Сиси от BulMarket. Питай ме нещо, с което да съм ти полезна за продуктите, рецептите, поръчката или доставката.",
     "agent_err": "На този въпрос най-точен отговор ще получите, ако се обадите в магазина на телефон {phone}.",
     "agent_open": "Чат със Сиси",
     "agent_close": "Затвори"
@@ -164,7 +164,7 @@
     "agent_sub": "BulMarket Table assistant",
     "agent_ph": "Type your question…",
     "agent_send": "Send",
-    "agent_greet": "Hi! I'm Sisi from BulMarket. Ask me about the boxes, the recipes, ordering or delivery.",
+    "agent_greet": "Hi! I'm Sisi from BulMarket. Ask me anything I can help you with about the products, the recipes, ordering or delivery.",
     "agent_err": "You'll get the most accurate answer to this if you call the shop on {phone}.",
     "agent_open": "Chat with Sisi",
     "agent_close": "Close"
@@ -249,7 +249,7 @@
     "agent_sub": "assistent van BulMarket Table",
     "agent_ph": "Typ je vraag…",
     "agent_send": "Verstuur",
-    "agent_greet": "Hoi! Ik ben Sisi van BulMarket. Vraag me over de boxen, de recepten, bestellen of bezorging.",
+    "agent_greet": "Hoi! Ik ben Sisi van BulMarket. Vraag me gerust iets waarmee ik je kan helpen over de producten, de recepten, bestellen of bezorging.",
     "agent_err": "Het beste antwoord hierop krijg je als je de winkel belt op {phone}.",
     "agent_open": "Chat met Sisi",
     "agent_close": "Sluiten"
