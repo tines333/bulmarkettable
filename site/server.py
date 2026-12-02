@@ -73,6 +73,10 @@ def ensure_data():
                 shutil.copy(SETS_FILE, HIST / f'{time.strftime("%Y-%m-%d_%H-%M-%S")}_git-rev-{s["id"]}.json')
                 cur[i] = s; changed = True
                 log(f'sets.json: „{s["id"]}“ заменен от git (rev {s["rev"]})')
+        # „Очаквайте скоро“ винаги най-отзад (иначе новите сетове остават след тях и не излизат в „Още сетове“)
+        order = sorted(cur, key=lambda s: bool(s.get("placeholder")))
+        if [s["id"] for s in order] != [s["id"] for s in cur]:
+            cur = order; changed = True
     if fill_src(cur) or changed:
         save_json(SETS_FILE, cur)
 
