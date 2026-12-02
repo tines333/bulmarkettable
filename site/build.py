@@ -181,7 +181,7 @@ def page(lang):
   <div class="sets">{sections}</div>
   <aside class="rail"><h3>{e(T["more_sets"])}</h3><div class="minis">{minis}</div><p class="rail-empty" hidden>{e(T["rail_empty"])}</p>
     <a class="btn sm all" href="#all-sets">{e(T["see_all"])}</a>
-    <button class="sisi" type="button" hidden aria-label="{e(T["agent_open"])}"><span class="sisi-say"><b>{e(T["agent_hi"])}</b> {e(T["agent_cta"])}</span>
+    <button class="sisi" type="button" hidden aria-label="{e(T["agent_open"])}"><span class="sisi-say"><b>{e(T["agent_hi"]).replace(chr(10), "<br>")}</b>{e(T["agent_cta"])}</span>
       <img src="/assets/img/sisi.webp" alt="" width="230" height="500" loading="lazy"></button></aside>
 </div>
 <div class="sec" id="all-sets"><h2>{e(T["all_sets"])}</h2><span class="kicker">{e(T["all_sets_note"])}</span></div>
