@@ -272,6 +272,124 @@
     "rev": 1
   },
   {
+    "id": "biskvitena-torta",
+    "type": "single",
+    "product_id": 17904,
+    "price": 10.35,
+    "img": "assets/img/biskvitena-torta.jpg",
+    "minutes": 35,
+    "meals": 2,
+    "portions": 4,
+    "weather": [
+      "warm"
+    ],
+    "recipe_url": "https://bulmarket24.nl/retsepti/biskvitena-torta-s-maskarpone-i-zakvasena-smetana/",
+    "title": {
+      "bg": "Българска домашна бисквитена торта",
+      "en": "Bulgarian homemade biscuit cake",
+      "nl": "Bulgaarse zelfgemaakte koekjestaart"
+    },
+    "intro": {
+      "bg": "Класическата бисквитена торта от детството - бисквити, домашен млечен крем и настърган шоколад отгоре. Без фурна. Прави се вечерта и сутринта е готова.",
+      "en": "The classic biscuit cake from childhood - biscuits, homemade milk custard and grated chocolate on top. No oven needed. Make it in the evening and it is ready by morning.",
+      "nl": "De klassieke koekjestaart uit de kindertijd - koekjes, zelfgemaakte melkpudding en geraspte chocolade erop. Geen oven nodig. 's Avonds maken, 's ochtends klaar."
+    },
+    "includes": [
+      {
+        "pid": 17653,
+        "qty": "250 g",
+        "price": 2.5,
+        "bg": "Бисквити за торта Роден край",
+        "en": "Roden Krai cake biscuits",
+        "nl": "Taartkoekjes Roden Krai"
+      },
+      {
+        "pid": 9667,
+        "qty": "1 l",
+        "price": 2.6,
+        "bg": "Прясно мляко Боженци 3,5%",
+        "en": "Bozhentsi fresh milk 3.5%",
+        "nl": "Verse melk Bozhentsi 3,5%"
+      },
+      {
+        "pid": 10792,
+        "qty": "60 g",
+        "price": 0.35,
+        "bg": "Царевично нишесте Радиком",
+        "en": "Radikom corn starch",
+        "nl": "Maïszetmeel Radikom"
+      },
+      {
+        "pid": 10792,
+        "qty": "60 g",
+        "price": 0.35,
+        "bg": "Царевично нишесте Радиком",
+        "en": "Radikom corn starch",
+        "nl": "Maïszetmeel Radikom"
+      },
+      {
+        "pid": 6466,
+        "qty": "1 kg",
+        "price": 2.0,
+        "bg": "Захар Сладея",
+        "en": "Sladeya sugar",
+        "nl": "Suiker Sladeya"
+      },
+      {
+        "pid": 6266,
+        "qty": "80 g",
+        "price": 2.55,
+        "bg": "Млечен шоколад Своге",
+        "en": "Svoge milk chocolate",
+        "nl": "Melkchocolade Svoge"
+      }
+    ],
+    "needs": [
+      {
+        "bg": "1/2 ч.ч. студена вода (за нишестето)",
+        "en": "1/2 cup cold water (for the starch)",
+        "nl": "1/2 kopje koud water (voor het zetmeel)"
+      },
+      {
+        "bg": "тава или форма около 20 × 30 см",
+        "en": "a dish or tin of about 20 × 30 cm",
+        "nl": "een schaal of vorm van ongeveer 20 × 30 cm"
+      },
+      {
+        "bg": "по желание: ванилия",
+        "en": "optional: vanilla",
+        "nl": "naar wens: vanille"
+      }
+    ],
+    "steps": {
+      "bg": [
+        "Нареди в тавата един плътен ред бисквити.",
+        "Загрей млякото до хладко и разбъркай в него около 100 г захар (или на вкус).",
+        "Разбъркай нишестето (около 100 г) в студената вода до гладка смес без бучки и я изсипи в млякото.",
+        "Вари на слаб огън при постоянно бъркане, докато кремът се сгъсти и започне да бълбука.",
+        "Залей бисквитите с половината горещ крем, нареди втори ред бисквити и ги залей с останалия крем.",
+        "Когато изстине, настържи шоколада отгоре и остави тортата в хладилника за една нощ."
+      ],
+      "en": [
+        "Line the dish with one tight layer of biscuits.",
+        "Warm the milk until lukewarm and stir in about 100 g of sugar (or to taste).",
+        "Stir the starch (about 100 g) into the cold water until smooth with no lumps and pour it into the milk.",
+        "Cook over low heat, stirring all the time, until the custard thickens and starts to bubble.",
+        "Pour half of the hot custard over the biscuits, add a second layer of biscuits and cover with the rest of the custard.",
+        "Once cool, grate the chocolate over the top and leave the cake in the fridge overnight."
+      ],
+      "nl": [
+        "Leg een dichte laag koekjes in de schaal.",
+        "Verwarm de melk tot lauw en roer er ongeveer 100 g suiker door (of naar smaak).",
+        "Roer het zetmeel (ongeveer 100 g) glad in het koude water, zonder klontjes, en giet het bij de melk.",
+        "Kook op laag vuur en blijf roeren tot de pudding dik wordt en begint te borrelen.",
+        "Giet de helft van de hete pudding over de koekjes, leg er een tweede laag koekjes op en bedek met de rest van de pudding.",
+        "Laat afkoelen, rasp de chocolade erover en zet de taart een nacht in de koelkast."
+      ]
+    },
+    "rev": 1
+  },
+  {
     "id": "week3",
     "type": "week3",
     "placeholder": true,
