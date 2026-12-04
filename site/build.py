@@ -145,7 +145,8 @@ def page(lang):
     real = [s for s in SETS if not s.get("placeholder")]
     sections = "".join(set_section(s, T, lang, i == 0) for i, s in enumerate(real))
     cards = "".join(card(s, T, lang) for s in SETS)
-    minis = "".join(mini(s, T, lang) for s in SETS)
+    # „Още сетове“: най-новите сетове първи (последните в sets.json), „Очаквайте скоро“ най-отзад
+    minis = "".join(mini(s, T, lang) for s in real[::-1] + [s for s in SETS if s.get("placeholder")])
     langs = "".join(f'<a href="/{p}" class="{"on" if l == lang else ""}" hreflang="{l}">{l.upper()}</a>' for l, p in LANGS.items())
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{p}">' for l, p in LANGS.items())
     js_t = {k: T[k] for k in ("wx_now", "wx_error", "wx", "feel", "days", "today", "shop_base", "rail_empty", "html_lang", "out_of_stock", "order", "add_cart", "cart_title", "cart_empty", "cart_total", "cart_order",
