@@ -505,6 +505,124 @@
     "rev": 1
   },
   {
+    "id": "lyutika-chushki-domati",
+    "type": "single",
+    "product_id": 17938,
+    "price": 17.9,
+    "img": "assets/img/lutika-chushki-domati.jpg",
+    "minutes": 45,
+    "meals": 2,
+    "portions": 2,
+    "weather": [
+      "warm",
+      "cool"
+    ],
+    "title": {
+      "bg": "Лютика от чушки и домати",
+      "en": "Lyutika - roasted pepper and tomato relish",
+      "nl": "Lyutika - salsa van geroosterde paprika en tomaat"
+    },
+    "intro": {
+      "bg": "Лютика по манастирски - печени чушки, счукани в хаванче с лук, домати и малко люто. Поднася се като салата към боб, картофи или просто с хляб.",
+      "en": "Monastery-style lyutika - roasted peppers crushed in a mortar with onion, tomatoes and a little heat. Serve it as a salad with beans, potatoes or simply with bread.",
+      "nl": "Lyutika op kloosterwijze - geroosterde paprika's gestampt in een vijzel met ui, tomaat en een beetje pit. Serveer als salade bij bonen, aardappelen of gewoon met brood."
+    },
+    "includes": [
+      {
+        "pid": 9066,
+        "qty": "1 kg",
+        "price": 4.65,
+        "bg": "Червен пипер",
+        "en": "Red peppers",
+        "nl": "Rode paprika's"
+      },
+      {
+        "pid": 9066,
+        "qty": "1 kg",
+        "price": 4.65,
+        "bg": "Червен пипер",
+        "en": "Red peppers",
+        "nl": "Rode paprika's"
+      },
+      {
+        "pid": 3461,
+        "qty": "1 kg",
+        "price": 4.45,
+        "bg": "Розови домати",
+        "en": "Pink tomatoes",
+        "nl": "Roze tomaten"
+      },
+      {
+        "pid": 1374,
+        "qty": "1 kg",
+        "price": 1.5,
+        "bg": "Лук",
+        "en": "Onions",
+        "nl": "Uien"
+      },
+      {
+        "pid": 10911,
+        "qty": "340 g",
+        "price": 2.25,
+        "bg": "Феферони люти чушки От зимника",
+        "en": "Ot zimnika pickled hot peppers",
+        "nl": "Ingelegde hete pepers Ot zimnika"
+      },
+      {
+        "pid": 3258,
+        "qty": "10 g",
+        "price": 0.4,
+        "bg": "Магданоз сушен Радиком",
+        "en": "Radikom dried parsley",
+        "nl": "Gedroogde peterselie Radikom"
+      }
+    ],
+    "needs": [
+      {
+        "bg": "Сол",
+        "en": "Salt",
+        "nl": "Zout"
+      },
+      {
+        "bg": "Олио - 5 с.л.",
+        "en": "Sunflower oil - 5 tbsp",
+        "nl": "Zonnebloemolie - 5 el"
+      },
+      {
+        "bg": "Оцет - 1-2 с.л., на вкус",
+        "en": "Vinegar - 1-2 tbsp, to taste",
+        "nl": "Azijn - 1-2 el, naar smaak"
+      }
+    ],
+    "steps": {
+      "bg": [
+        "Изпечи 15 от чушките (на скара, във фурна или на котлон), остави ги 10 минути под капак, обели ги и ги почисти от семките.",
+        "Нарежи на ситно 2 глави лук, посоли леко и ги счукай в дървено хаванче (или намачкай с дървена лъжица).",
+        "Добави нарязаните на ситно чушки и чукай, докато стане гъсто пюре.",
+        "Обели 2 домата, нарежи ги на едро и ги счукай заедно с пюрето, докато се надробят.",
+        "Отцеди 5-6 феферони, махни дръжките и семките и ги нарежи на дребно. Добави ги заедно с магданоза и олиото.",
+        "Посоли и сложи оцет на вкус - фефероните са мариновани, затова опитай, преди да добавиш. Разбъркай добре."
+      ],
+      "en": [
+        "Roast 15 of the peppers (on a grill, in the oven or on the hob), leave them covered for 10 minutes, then peel and deseed them.",
+        "Finely chop 2 onions, salt lightly and crush them in a wooden mortar (or mash with a wooden spoon).",
+        "Add the finely chopped peppers and pound until you have a thick purée.",
+        "Peel 2 tomatoes, chop them coarsely and crush them into the purée until broken down.",
+        "Drain 5-6 pickled hot peppers, remove stems and seeds and chop finely. Add them with the parsley and the oil.",
+        "Season with salt and vinegar to taste - the hot peppers are pickled, so taste before adding. Mix well."
+      ],
+      "nl": [
+        "Rooster 15 van de paprika's (op de grill, in de oven of op het fornuis), laat ze 10 minuten afgedekt staan, pel ze en verwijder de zaadjes.",
+        "Snijd 2 uien fijn, zout licht en stamp ze in een houten vijzel (of prak ze met een houten lepel).",
+        "Voeg de fijngesneden paprika's toe en stamp tot een dikke puree.",
+        "Pel 2 tomaten, snijd ze grof en stamp ze door de puree tot ze uit elkaar vallen.",
+        "Laat 5-6 ingelegde hete pepers uitlekken, verwijder steeltjes en zaadjes en snijd ze fijn. Voeg ze toe met de peterselie en de olie.",
+        "Breng op smaak met zout en azijn - de pepers zijn ingelegd, dus proef eerst. Meng goed."
+      ]
+    },
+    "rev": 1
+  },
+  {
     "id": "week3",
     "type": "week3",
     "placeholder": true,
