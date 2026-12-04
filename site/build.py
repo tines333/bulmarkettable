@@ -14,7 +14,9 @@ SITE = "https://bulmarkettable.nl/"
 I18N = json.loads((ROOT / "data/i18n.json").read_text(encoding="utf-8"))
 SETS = json.loads(Path(os.environ.get("SETS_FILE") or ROOT / "data/sets.json").read_text(encoding="utf-8"))
 e = html.escape
-VER = hashlib.md5(b"".join((ROOT/"assets"/f).read_bytes() for f in ("style.css", "app.js", "sky.js", "cart.js", "agent.js"))).hexdigest()[:8]
+VER = hashlib.md5(b"".join((ROOT/"assets"/f).read_bytes() for f in ("style.css", "app.js", "sky.js", "cart.js", "agent.js", "gotovi.js"))).hexdigest()[:8]
+# „Ако не ви се готви“ - готови ястия (консерви и буркани), продукти от bulmarket24
+GOTOVI = json.loads((ROOT / "data/gotovi.json").read_text(encoding="utf-8"))
 
 
 DISCOUNT = Decimal("0.05")  # всички сетове: 5% под сбора на продуктите поотделно
@@ -29,6 +31,20 @@ try:
 except Exception as ex:  # сайтът се сглобява и без тях
     LIVE = {}
     print("цените от магазина не се заредиха:", ex)
+
+
+# Цена и наличност на готовите ястия - публичният Store API на магазина (черновите не се връщат -> скрити)
+STORE_URL = "https://bulmarket24.nl/wp-json/wc/store/v1/products?per_page=100&include="
+try:
+    _ids = ",".join(str(i["pid"]) for i in GOTOVI["items"] if i.get("pid"))
+    if not _ids:
+        raise ValueError("няма продукти")
+    _req = urllib.request.Request(STORE_URL + _ids, headers={"User-Agent": "Mozilla/5.0 (compatible; bulmarkettable-build)"})
+    STORE = {p["id"]: p for p in json.loads(urllib.request.urlopen(_req, timeout=10).read().decode("utf-8"))}
+    print("готови ястия в магазина:", len(STORE))
+except Exception as ex:
+    STORE = None
+    print("готовите ястия от магазина не се заредиха:", ex)
 
 
 def prices(s):
@@ -134,9 +150,124 @@ def mini(s, T, lang):
     return f'<a class="mini" data-id="{s["id"]}" data-type="{s["type"]}" href="#{s["id"]}">{ph}<span><b>{e(s["title"][lang])}</b><small class="prices">{price_html(s, lang, "p")}</small></span></a>'
 
 
-def tabs(T):
-    return (f'<div class="tabs"><button class="on" data-f="all">{e(T["tab_all"])}</button><button data-f="single">{e(T["tab_single"])}</button>'
-            f'<button data-f="week3">{e(T["tab_week3"])}</button><button data-f="week4">{e(T["tab_week4"])}</button></div>')
+def tabs(T, pre, here="sets"):
+    """Филтрите на сетовете + зеленият таб „Ако не ви се готви“ (води към /gotovi/).
+    На страницата с готовите ястия филтрите са линкове към началната (?f=…)."""
+    f = [("all", T["tab_all"]), ("single", T["tab_single"]), ("week3", T["tab_week3"]), ("week4", T["tab_week4"])]
+    if here == "sets":
+        on = ' class="on"'
+        b = "".join(f'<button{on if k == "all" else ""} data-f="{k}">{e(t)}</button>' for k, t in f)
+        g = f'<a class="go" href="/{pre}gotovi/">{e(T["tab_gotovi"])}</a>'
+    else:
+        b = "".join(f'<a href="/{pre}{"" if k == "all" else "?f=" + k}">{e(t)}</a>' for k, t in f)
+        g = f'<a class="go on" href="/{pre}gotovi/" aria-current="page">{e(T["tab_gotovi"])}</a>'
+    return f'<div class="tabs">{b}{g}</div>'
+
+
+def head(T, title, desc, path, og_img):
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{p}{path}">' for l, p in LANGS.items())
+    return f'''<!doctype html>
+<html lang="{T["html_lang"]}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{SITE}{LANGS[T["html_lang"]]}{path}">{alts}
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{SITE}{og_img}">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v={VER}">
+</head>'''
+
+
+def topbar(T, lang, path=""):
+    pre = LANGS[lang]
+    langs = "".join(f'<a href="/{p}{path}" class="{"on" if l == lang else ""}" hreflang="{l}">{l.upper()}</a>' for l, p in LANGS.items())
+    return f'''<header class="wrap top"><a class="logo" href="/{pre}">BulMarket Table</a>
+  <div class="topr"><nav class="lang">{langs}</nav><a class="btn wine sm" href="{T["shop_base"]}">{e(T["to_shop"])}</a>
+    <button class="cartbtn" type="button" aria-label="{e(T["cart"])}" title="{e(T["cart"])}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 9h18l-1.8 10.2a1.5 1.5 0 0 1-1.5 1.3H6.3a1.5 1.5 0 0 1-1.5-1.3zM8 9l3-6M16 9l-3-6"/></svg><span class="cnt" hidden>0</span></button></div></header>'''
+
+
+GEAR = '''<a class="gear" href="/admin" title="{t}" aria-label="{t}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></a>'''
+
+
+def js_texts(T, lang):
+    js_t = {k: T[k] for k in ("wx_now", "wx_error", "wx", "feel", "days", "today", "shop_base", "rail_empty", "html_lang", "out_of_stock", "order", "add_cart", "cart_title", "cart_empty", "cart_total", "cart_order",
+                                  "cart_back_bmt", "cart_back_shop", "added", "view_cart", "cart_error", "remove", "cart_sync",
+                                  "agent_title", "agent_sub", "agent_ph", "agent_send", "agent_greet", "agent_err", "agent_close")}
+    real = [s for s in SETS if not s.get("placeholder")]
+    js_t["set_names"] = {str(x["product_id"]): x["title"][lang] for x in real if x.get("product_id")}
+    # имената на готовите ястия в кошницата - на езика на страницата
+    js_t["set_names"].update({str(i["pid"]): f'{i["brand"][lang]} - {i["title"][lang]} {i["weight"][lang]}' for i in GOTOVI["items"] if i.get("pid")})
+    return js_t
+
+
+def store_price(p, lang):
+    """(редовна или None, цена) от Store API"""
+    pr = p["prices"]; d = 10 ** pr.get("currency_minor_unit", 2)
+    price, reg = int(pr["price"]) / d, int(pr["regular_price"]) / d
+    return (reg if reg > price else None), price
+
+
+def gotovi_card(i, T, lang):
+    pid = i.get("pid")
+    sp = STORE.get(pid) if STORE is not None and pid else None
+    hide = " hidden" if STORE is not None and not sp and not os.environ.get("GOTOVI_ALL") else ""  # GOTOVI_ALL=1 - локален преглед
+    title = i["title"][lang]
+    pics = [i["img"]] + i["photos"]
+    thumbs = "".join(f'<button type="button" class="{"on" if n == 0 else ""}" data-src="/{p}" aria-label="{e(T["gotovi_photo"])} {n + 1}"><img src="/{p}" alt="" loading="lazy" width="64" height="64"></button>' for n, p in enumerate(pics))
+    price, add = "", ""
+    if sp:
+        was, now = store_price(sp, lang)
+        price = (f'<span class="was">{money(was, lang)}</span>' if was else "") + f'<span class="price">{money(now, lang)}</span>'
+    out = sp is not None and not sp.get("is_in_stock", True)
+    add = (f'<button class="btn addcart" type="button" data-pid="{pid}"{" hidden" if out else ""}>{e(T["add_cart"])}</button>'
+           f'<span class="oos"{"" if out else " hidden"}>{e(T["out_of_stock"])}</span>')
+    link = sp["permalink"] if sp else T["shop_base"]
+    return f'''<article class="gt" id="{i["key"]}" data-pid="{pid or ""}" data-grp="{i["group"]}"{hide}>
+  <div class="gt-ph"><img class="gt-main" src="/{i["img"]}" alt="{e(title)}" loading="lazy" width="900" height="900"></div>
+  <div class="gt-b">
+    <div class="gt-brand">{e(i["brand"][lang])} · {e(i["weight"][lang])}</div>
+    <h3>{e(title)}</h3>
+    <p>{e(i["text"][lang])}</p>
+    <div class="gt-th">{thumbs}</div>
+    <div class="buy"><span class="prices" data-gp="{pid or ""}">{price}</span>
+      <span class="qty"><button data-d="-1" aria-label="-">−</button><span>1</span><button data-d="1" aria-label="+">+</button></span></div>
+    <div class="gt-btns">{add}<button class="btn opencart" type="button">{e(T["view_cart"])}</button></div>
+    <a class="more-shop" href="{e(link)}">{e(T["gotovi_more"])} →</a>
+  </div>
+</article>'''
+
+
+def gotovi_page(lang):
+    T = I18N[lang]
+    pre = LANGS[lang]
+    chips = f'<button class="on" data-g="all">{e(T["gotovi_all"])}</button>' + "".join(
+        f'<button data-g="{k}">{e(g[lang])}</button>' for k, g in GOTOVI["groups"].items())
+    secs = ""
+    for k, g in GOTOVI["groups"].items():
+        cards = "".join(gotovi_card(i, T, lang) for i in GOTOVI["items"] if i["group"] == k)
+        secs += f'<section class="gsec" data-grp="{k}"><h2>{e(g[lang])}</h2><div class="glist">{cards}</div></section>'
+    return f'''{head(T, T["gotovi_meta_title"], T["gotovi_meta_desc"], "gotovi/", GOTOVI["items"][0]["img"])}
+<body class="gotovi">
+{topbar(T, lang, "gotovi/")}
+<div class="wx gband"><div class="wrap"><div><h1>{e(T["gotovi_title"])}</h1><p>{e(T["gotovi_intro"])}</p></div></div></div>
+<main class="wrap">
+{tabs(T, pre, "gotovi")}
+<div class="tabs gchips">{chips}</div>
+{secs}
+</main>
+<footer>{e(T["footer"])}
+  {GEAR.format(t=e(T["settings"]))}</footer>
+<script>window.BMT_I18N={json.dumps(js_texts(T, lang), ensure_ascii=False)};</script>
+<script src="/assets/gotovi.js?v={VER}" defer></script>
+<script src="/assets/cart.js?v={VER}" defer></script>
+<button class="sisi-fab" type="button" hidden aria-label="{e(T["agent_open"])}" title="{e(T["agent_open"])}"><img src="/assets/img/sisi-face.png" alt="" width="60" height="60"></button>
+<script src="/assets/agent.js?v={VER}" defer></script>
+</body>
+</html>'''
 
 
 def page(lang):
@@ -147,37 +278,15 @@ def page(lang):
     cards = "".join(card(s, T, lang) for s in SETS)
     # „Още сетове“: най-новите сетове първи (последните в sets.json), „Очаквайте скоро“ най-отзад
     minis = "".join(mini(s, T, lang) for s in real[::-1] + [s for s in SETS if s.get("placeholder")])
-    langs = "".join(f'<a href="/{p}" class="{"on" if l == lang else ""}" hreflang="{l}">{l.upper()}</a>' for l, p in LANGS.items())
-    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{p}">' for l, p in LANGS.items())
-    js_t = {k: T[k] for k in ("wx_now", "wx_error", "wx", "feel", "days", "today", "shop_base", "rail_empty", "html_lang", "out_of_stock", "order", "add_cart", "cart_title", "cart_empty", "cart_total", "cart_order",
-                                  "cart_back_bmt", "cart_back_shop", "added", "view_cart", "cart_error", "remove", "cart_sync",
-                                  "agent_title", "agent_sub", "agent_ph", "agent_send", "agent_greet", "agent_err", "agent_close")}
-    js_t["set_names"] = {str(x["product_id"]): x["title"][lang] for x in real if x.get("product_id")}
-    shop_home = T["shop_base"]
-    return f'''<!doctype html>
-<html lang="{T["html_lang"]}">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(T["meta_title"])}</title>
-<meta name="description" content="{e(T["meta_desc"])}">
-<link rel="canonical" href="{SITE}{pre}">{alts}
-<meta property="og:title" content="{e(T["meta_title"])}"><meta property="og:description" content="{e(T["meta_desc"])}">
-<meta property="og:image" content="{SITE}{real[0]["img"]}">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v={VER}">
-</head>
+    return f'''{head(T, T["meta_title"], T["meta_desc"], "", real[0]["img"])}
 <body>
-<header class="wrap top"><a class="logo" href="/{pre}">BulMarket Table</a>
-  <div class="topr"><nav class="lang">{langs}</nav><a class="btn wine sm" href="{shop_home}">{e(T["to_shop"])}</a>
-    <button class="cartbtn" type="button" aria-label="{e(T["cart"])}" title="{e(T["cart"])}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 9h18l-1.8 10.2a1.5 1.5 0 0 1-1.5 1.3H6.3a1.5 1.5 0 0 1-1.5-1.3zM8 9l3-6M16 9l-3-6"/></svg><span class="cnt" hidden>0</span></button></div></header>
+{topbar(T, lang)}
 <div class="wx"><div class="wrap">
   <div class="wxl" style="min-width:280px"><h1>{e(T["wx_title"])}</h1><div class="wxnow"><span id="wxIcon"></span> <span id="wxNow">{e(T["wx_loading"])}</span></div><div class="wxcity">{e(T["city"])}</div></div>
   <div class="fc" id="fc"></div>
 </div></div>
 <main class="wrap">
-{tabs(T)}
+{tabs(T, pre)}
 <div class="stage">
   <div class="sets">{sections}</div>
   <aside class="rail"><h3>{e(T["more_sets"])}</h3><div class="minis">{minis}</div><p class="rail-empty" hidden>{e(T["rail_empty"])}</p>
@@ -186,12 +295,12 @@ def page(lang):
       <img src="/assets/img/sisi.webp" alt="" width="230" height="500" loading="lazy"></button></aside>
 </div>
 <div class="sec" id="all-sets"><h2>{e(T["all_sets"])}</h2><span class="kicker">{e(T["all_sets_note"])}</span></div>
-{tabs(T)}
+{tabs(T, pre)}
 <div class="grid">{cards}</div>
 </main>
 <footer>{e(T["footer"])}
-  <a class="gear" href="/admin" title="{e(T["settings"])}" aria-label="{e(T["settings"])}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></a></footer>
-<script>window.BMT_I18N={json.dumps(js_t, ensure_ascii=False)};</script>
+  {GEAR.format(t=e(T["settings"]))}</footer>
+<script>window.BMT_I18N={json.dumps(js_texts(T, lang), ensure_ascii=False)};</script>
 <script src="/assets/sky.js?v={VER}" defer></script>
 <script src="/assets/app.js?v={VER}" defer></script>
 <script src="/assets/cart.js?v={VER}" defer></script>
@@ -209,8 +318,11 @@ def main():
         out = DIST / pre / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page(lang), encoding="utf-8")
+        g = DIST / pre / "gotovi" / "index.html"
+        g.parent.mkdir(parents=True, exist_ok=True)
+        g.write_text(gotovi_page(lang), encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
-    urls = "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in LANGS.values())
+    urls = "".join(f"<url><loc>{SITE}{p}{x}</loc></url>" for p in LANGS.values() for x in ("", "gotovi/"))
     (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>', encoding="utf-8")
     print("built", DIST)
 

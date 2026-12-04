@@ -1,0 +1,1200 @@
+{
+ "groups": {
+  "meat": {
+   "bg": "Ястия с месо",
+   "en": "Dishes with meat",
+   "nl": "Gerechten met vlees"
+  },
+  "lent": {
+   "bg": "Постни ястия",
+   "en": "Meat-free dishes",
+   "nl": "Vleesloze gerechten"
+  },
+  "soup": {
+   "bg": "Супи",
+   "en": "Soups",
+   "nl": "Soepen"
+  },
+  "meze": {
+   "bg": "Пастети и мезета",
+   "en": "Pâtés and starters",
+   "nl": "Paté en hapjes"
+  },
+  "sweet": {
+   "bg": "За десерт",
+   "en": "For dessert",
+   "nl": "Als dessert"
+  }
+ },
+ "items": [
+  {
+   "key": "marayda-pile-s-grah",
+   "group": "meat",
+   "pid": 17982,
+   "brand": {
+    "bg": "Марайда",
+    "en": "Marayda",
+    "nl": "Marayda"
+   },
+   "weight": {
+    "bg": "410 г",
+    "en": "410 g",
+    "nl": "410 g"
+   },
+   "title": {
+    "bg": "Пиле с грах",
+    "en": "Chicken with peas",
+    "nl": "Kip met erwten"
+   },
+   "text": {
+    "bg": "Пилешко с грах в гъст доматен сос - затоплете и хапнете с филия хляб.",
+    "en": "Chicken with green peas in a thick tomato sauce - heat up and enjoy with bread.",
+    "nl": "Kip met doperwten in dikke tomatensaus - opwarmen en eten met een snee brood."
+   },
+   "img": "assets/img/gotovi/marayda-pile-s-grah.webp",
+   "photos": [
+    "assets/img/gotovi/marayda-pile-s-grah-1.webp",
+    "assets/img/gotovi/marayda-pile-s-grah-2.webp",
+    "assets/img/gotovi/marayda-pile-s-grah-3.webp"
+   ]
+  },
+  {
+   "key": "marayda-pile-yahniya",
+   "group": "meat",
+   "pid": 17987,
+   "brand": {
+    "bg": "Марайда",
+    "en": "Marayda",
+    "nl": "Marayda"
+   },
+   "weight": {
+    "bg": "410 г",
+    "en": "410 g",
+    "nl": "410 g"
+   },
+   "title": {
+    "bg": "Пиле яхния",
+    "en": "Chicken stew",
+    "nl": "Kippenstoofpot"
+   },
+   "text": {
+    "bg": "Пилешка яхния с много лук и дафинов лист, като в кухнята на мама.",
+    "en": "Chicken stew with plenty of onion and bay leaf, just like mum's.",
+    "nl": "Kippenstoofpot met veel ui en laurier, net als bij mama."
+   },
+   "img": "assets/img/gotovi/marayda-pile-yahniya.webp",
+   "photos": [
+    "assets/img/gotovi/marayda-pile-yahniya-1.webp",
+    "assets/img/gotovi/marayda-pile-yahniya-2.webp",
+    "assets/img/gotovi/marayda-pile-yahniya-3.webp"
+   ]
+  },
+  {
+   "key": "marayda-pile-frikase",
+   "group": "meat",
+   "pid": 17991,
+   "brand": {
+    "bg": "Марайда",
+    "en": "Marayda",
+    "nl": "Marayda"
+   },
+   "weight": {
+    "bg": "410 г",
+    "en": "410 g",
+    "nl": "410 g"
+   },
+   "title": {
+    "bg": "Пиле фрикасе",
+    "en": "Chicken fricassee",
+    "nl": "Kipfricassee"
+   },
+   "text": {
+    "bg": "Пиле в нежен бял сос - добавете малко ориз и вечерята е готова.",
+    "en": "Chicken in a mild white sauce - add some rice and dinner is ready.",
+    "nl": "Kip in een zachte witte saus - met wat rijst is het avondeten klaar."
+   },
+   "img": "assets/img/gotovi/marayda-pile-frikase.webp",
+   "photos": [
+    "assets/img/gotovi/marayda-pile-frikase-1.webp",
+    "assets/img/gotovi/marayda-pile-frikase-2.webp"
+   ]
+  },
+  {
+   "key": "marayda-pile-sas-zele",
+   "group": "meat",
+   "pid": 17996,
+   "brand": {
+    "bg": "Марайда",
+    "en": "Marayda",
+    "nl": "Marayda"
+   },
+   "weight": {
+    "bg": "410 г",
+    "en": "410 g",
+    "nl": "410 g"
+   },
+   "title": {
+    "bg": "Пиле със зеле",
+    "en": "Chicken with cabbage",
+    "nl": "Kip met kool"
+   },
+   "text": {
+    "bg": "Пиле, задушено със зеле, червен пипер и чубрица - зимно ястие, което стопля.",
+    "en": "Chicken braised with cabbage, paprika and savory - a warming winter dish.",
+    "nl": "Kip gestoofd met kool, paprika en bonenkruid - verwarmend wintereten."
+   },
+   "img": "assets/img/gotovi/marayda-pile-sas-zele.webp",
+   "photos": [
+    "assets/img/gotovi/marayda-pile-sas-zele-1.webp",
+    "assets/img/gotovi/marayda-pile-sas-zele-2.webp",
+    "assets/img/gotovi/marayda-pile-sas-zele-3.webp"
+   ]
+  },
+  {
+   "key": "marayda-pileshko-s-oriz",
+   "group": "meat",
+   "pid": 18001,
+   "brand": {
+    "bg": "Марайда",
+    "en": "Marayda",
+    "nl": "Marayda"
+   },
+   "weight": {
+    "bg": "410 г",
+    "en": "410 g",
+    "nl": "410 g"
+   },
+   "title": {
+    "bg": "Пилешко месо с ориз",
+    "en": "Chicken with rice",
+    "nl": "Kip met rijst"
+   },
+   "text": {
+    "bg": "Пилешко с ориз, моркови и магданоз - като от фурната, без чакането.",
+    "en": "Chicken with rice, carrots and parsley - like from the oven, without the wait.",
+    "nl": "Kip met rijst, wortel en peterselie - als uit de oven, zonder wachten."
+   },
+   "img": "assets/img/gotovi/marayda-pileshko-s-oriz.webp",
+   "photos": [
+    "assets/img/gotovi/marayda-pileshko-s-oriz-1.webp",
+    "assets/img/gotovi/marayda-pileshko-s-oriz-2.webp",
+    "assets/img/gotovi/marayda-pileshko-s-oriz-3.webp"
+   ]
+  },
+  {
+   "key": "marayda-pileshko-s-kartofi",
+   "group": "meat",
+   "pid": 13437,
+   "brand": {
+    "bg": "Марайда",
+    "en": "Marayda",
+    "nl": "Marayda"
+   },
+   "weight": {
+    "bg": "410 г",
+    "en": "410 g",
+    "nl": "410 g"
+   },
+   "title": {
+    "bg": "Пилешко месо с картофи",
+    "en": "Chicken with potatoes",
+    "nl": "Kip met aardappelen"
+   },
+   "text": {
+    "bg": "Пилешко с картофи и моркови в доматен сос - сито и бързо.",
+    "en": "Chicken with potatoes and carrots in tomato sauce - filling and quick.",
+    "nl": "Kip met aardappelen en wortel in tomatensaus - vullend en snel."
+   },
+   "img": "assets/img/gotovi/marayda-pileshko-s-kartofi.webp",
+   "photos": [
+    "assets/img/gotovi/marayda-pileshko-s-kartofi-1.webp",
+    "assets/img/gotovi/marayda-pileshko-s-kartofi-2.webp",
+    "assets/img/gotovi/marayda-pileshko-s-kartofi-3.webp"
+   ]
+  },
+  {
+   "key": "marayda-pileshko-ot-but",
+   "group": "meat",
+   "pid": 13483,
+   "brand": {
+    "bg": "Марайда",
+    "en": "Marayda",
+    "nl": "Marayda"
+   },
+   "weight": {
+    "bg": "300 г",
+    "en": "300 g",
+    "nl": "300 g"
+   },
+   "title": {
+    "bg": "Пилешко от бут в собствен сос",
+    "en": "Chicken thigh meat in own sauce",
+    "nl": "Kippendijvlees in eigen saus"
+   },
+   "text": {
+    "bg": "Крехко месо от бут - за сандвич, салата или с картофено пюре.",
+    "en": "Tender thigh meat - for a sandwich, a salad or with mashed potatoes.",
+    "nl": "Mals dijvlees - voor een broodje, salade of met aardappelpuree."
+   },
+   "img": "assets/img/gotovi/marayda-pileshko-ot-but.webp",
+   "photos": [
+    "assets/img/gotovi/marayda-pileshko-ot-but-1.webp",
+    "assets/img/gotovi/marayda-pileshko-ot-but-2.webp",
+    "assets/img/gotovi/marayda-pileshko-ot-but-3.webp"
+   ]
+  },
+  {
+   "key": "trakiysko-pueshko-meso",
+   "group": "meat",
+   "pid": 17954,
+   "brand": {
+    "bg": "Тракийско",
+    "en": "Trakiysko",
+    "nl": "Trakiysko"
+   },
+   "weight": {
+    "bg": "580 г",
+    "en": "580 g",
+    "nl": "580 g"
+   },
+   "title": {
+    "bg": "Пуешко месо в собствен сос",
+    "en": "Turkey meat in own sauce",
+    "nl": "Kalkoenvlees in eigen saus"
+   },
+   "text": {
+    "bg": "Пуешко, сготвено бавно в буркан - само месо, сол и подправки.",
+    "en": "Turkey slow-cooked in a jar - just meat, salt and spices.",
+    "nl": "Langzaam gegaarde kalkoen in een pot - alleen vlees, zout en kruiden."
+   },
+   "img": "assets/img/gotovi/trakiysko-pueshko-meso.webp",
+   "photos": [
+    "assets/img/gotovi/trakiysko-pueshko-meso-1.webp",
+    "assets/img/gotovi/trakiysko-pueshko-meso-2.webp",
+    "assets/img/gotovi/trakiysko-pueshko-meso-3.webp"
+   ]
+  },
+  {
+   "key": "marayda-sarmi-zelevi-s-meso-i-oriz",
+   "group": "meat",
+   "pid": 18006,
+   "brand": {
+    "bg": "Марайда",
+    "en": "Marayda",
+    "nl": "Marayda"
+   },
+   "weight": {
+    "bg": "410 г",
+    "en": "410 g",
+    "nl": "410 g"
+   },
+   "title": {
+    "bg": "Сарми зелеви с месо и ориз",
+    "en": "Cabbage rolls with meat and rice",
+    "nl": "Koolrolletjes met vlees en rijst"
+   },
+   "text": {
+    "bg": "Зелеви сарми с кайма и ориз - с лъжица кисело мляко отгоре.",
+    "en": "Cabbage rolls with minced meat and rice - top with a spoon of yogurt.",
+    "nl": "Koolrolletjes met gehakt en rijst - lekker met een lepel yoghurt."
+   },
+   "img": "assets/img/gotovi/marayda-sarmi-zelevi-s-meso-i-oriz.webp",
+   "photos": [
+    "assets/img/gotovi/marayda-sarmi-zelevi-s-meso-i-oriz-1.webp",
+    "assets/img/gotovi/marayda-sarmi-zelevi-s-meso-i-oriz-2.webp",
+    "assets/img/gotovi/marayda-sarmi-zelevi-s-meso-i-oriz-3.webp"
+   ]
+  },
+  {
+   "key": "marayda-paleni-piperki-s-meso-i-oriz",
+   "group": "meat",
+   "pid": 18011,
+   "brand": {
+    "bg": "Марайда",
+    "en": "Marayda",
+    "nl": "Marayda"
+   },
+   "weight": {
+    "bg": "410 г",
+    "en": "410 g",
+    "nl": "410 g"
+   },
+   "title": {
+    "bg": "Пълнени пиперки с месо и ориз",
+    "en": "Stuffed peppers with meat and rice",
+    "nl": "Gevulde paprika's met vlees en rijst"
+   },
+   "text": {
+    "bg": "Пиперки, пълнени с кайма и ориз, в гъст бял сос.",
+    "en": "Peppers stuffed with minced meat and rice in a creamy sauce.",
+    "nl": "Paprika's gevuld met gehakt en rijst in een romige saus."
+   },
+   "img": "assets/img/gotovi/marayda-paleni-piperki-s-meso-i-oriz.webp",
+   "photos": [
+    "assets/img/gotovi/marayda-paleni-piperki-s-meso-i-oriz-1.webp",
+    "assets/img/gotovi/marayda-paleni-piperki-s-meso-i-oriz-2.webp",
+    "assets/img/gotovi/marayda-paleni-piperki-s-meso-i-oriz-3.webp"
+   ]
+  },
+  {
+   "key": "marayda-govezhdo-s-grah",
+   "group": "meat",
+   "pid": 18020,
+   "brand": {
+    "bg": "Марайда",
+    "en": "Marayda",
+    "nl": "Marayda"
+   },
+   "weight": {
+    "bg": "410 г",
+    "en": "410 g",
+    "nl": "410 g"
+   },
+   "title": {
+    "bg": "Говеждо месо с грах",
+    "en": "Beef with peas",
+    "nl": "Rundvlees met erwten"
+   },
+   "text": {
+    "bg": "Говеждо с грах и картофи в доматен сос - солидно ястие за солиден апетит.",
+    "en": "Beef with peas and potatoes in tomato sauce - a hearty meal.",
+    "nl": "Rundvlees met erwten en aardappel in tomatensaus - stevige kost."
+   },
+   "img": "assets/img/gotovi/marayda-govezhdo-s-grah.webp",
+   "photos": [
+    "assets/img/gotovi/marayda-govezhdo-s-grah-1.webp",
+    "assets/img/gotovi/marayda-govezhdo-s-grah-2.webp",
+    "assets/img/gotovi/marayda-govezhdo-s-grah-3.webp"
+   ]
+  },
+  {
+   "key": "marayda-govezhdo-s-bob",
+   "group": "meat",
+   "pid": 18025,
+   "brand": {
+    "bg": "Марайда",
+    "en": "Marayda",
+    "nl": "Marayda"
+   },
+   "weight": {
+    "bg": "410 г",
+    "en": "410 g",
+    "nl": "410 g"
+   },
+   "title": {
+    "bg": "Говеждо месо с боб",
+    "en": "Beef with beans",
+    "nl": "Rundvlees met bonen"
+   },
+   "text": {
+    "bg": "Говеждо и зрял фасул в гъст червен сос - ядене за студен ден.",
+    "en": "Beef and white beans in a thick red sauce - food for a cold day.",
+    "nl": "Rundvlees en witte bonen in dikke rode saus - eten voor een koude dag."
+   },
+   "img": "assets/img/gotovi/marayda-govezhdo-s-bob.webp",
+   "photos": [
+    "assets/img/gotovi/marayda-govezhdo-s-bob-1.webp",
+    "assets/img/gotovi/marayda-govezhdo-s-bob-2.webp",
+    "assets/img/gotovi/marayda-govezhdo-s-bob-3.webp"
+   ]
+  },
+  {
+   "key": "marayda-govezhdo-s-kartofi",
+   "group": "meat",
+   "pid": 13416,
+   "brand": {
+    "bg": "Марайда",
+    "en": "Marayda",
+    "nl": "Marayda"
+   },
+   "weight": {
+    "bg": "410 г",
+    "en": "410 g",
+    "nl": "410 g"
+   },
+   "title": {
+    "bg": "Говеждо месо с картофи",
+    "en": "Beef with potatoes",
+    "nl": "Rundvlees met aardappelen"
+   },
+   "text": {
+    "bg": "Говеждо с картофи и моркови - като задушено в тенджерата на баба.",
+    "en": "Beef with potatoes and carrots - like grandma's pot roast.",
+    "nl": "Rundvlees met aardappel en wortel - zoals oma's stoofpot."
+   },
+   "img": "assets/img/gotovi/marayda-govezhdo-s-kartofi.webp",
+   "photos": [
+    "assets/img/gotovi/marayda-govezhdo-s-kartofi-1.webp",
+    "assets/img/gotovi/marayda-govezhdo-s-kartofi-2.webp",
+    "assets/img/gotovi/marayda-govezhdo-s-kartofi-3.webp"
+   ]
+  },
+  {
+   "key": "marayda-govezhdo-tas-kebap",
+   "group": "meat",
+   "pid": 18043,
+   "brand": {
+    "bg": "Марайда",
+    "en": "Marayda",
+    "nl": "Marayda"
+   },
+   "weight": {
+    "bg": "410 г",
+    "en": "410 g",
+    "nl": "410 g"
+   },
+   "title": {
+    "bg": "Говеждо тас кебап",
+    "en": "Spicy beef tas kebab",
+    "nl": "Pittige rundvlees tas kebab"
+   },
+   "text": {
+    "bg": "Говеждо в пикантен доматен сос - с картофено пюре или много хляб.",
+    "en": "Beef in a spicy tomato sauce - with mashed potatoes or plenty of bread.",
+    "nl": "Rundvlees in pittige tomatensaus - met puree of veel brood."
+   },
+   "img": "assets/img/gotovi/marayda-govezhdo-tas-kebap.webp",
+   "photos": [
+    "assets/img/gotovi/marayda-govezhdo-tas-kebap-1.webp",
+    "assets/img/gotovi/marayda-govezhdo-tas-kebap-2.webp",
+    "assets/img/gotovi/marayda-govezhdo-tas-kebap-3.webp"
+   ]
+  },
+  {
+   "key": "marayda-svinsko-s-kartofi",
+   "group": "meat",
+   "pid": 18029,
+   "brand": {
+    "bg": "Марайда",
+    "en": "Marayda",
+    "nl": "Marayda"
+   },
+   "weight": {
+    "bg": "410 г",
+    "en": "410 g",
+    "nl": "410 g"
+   },
+   "title": {
+    "bg": "Свинско месо с картофи",
+    "en": "Pork with potatoes",
+    "nl": "Varkensvlees met aardappelen"
+   },
+   "text": {
+    "bg": "Свинско с картофи - ястието, за което никого не се налага да убеждавате.",
+    "en": "Pork with potatoes - the dish nobody needs convincing about.",
+    "nl": "Varkensvlees met aardappelen - daar hoeft niemand van overtuigd te worden."
+   },
+   "img": "assets/img/gotovi/marayda-svinsko-s-kartofi.webp",
+   "photos": [
+    "assets/img/gotovi/marayda-svinsko-s-kartofi-1.webp",
+    "assets/img/gotovi/marayda-svinsko-s-kartofi-2.webp"
+   ]
+  },
+  {
+   "key": "marayda-svinsko-s-bob",
+   "group": "meat",
+   "pid": 18033,
+   "brand": {
+    "bg": "Марайда",
+    "en": "Marayda",
+    "nl": "Marayda"
+   },
+   "weight": {
+    "bg": "410 г",
+    "en": "410 g",
+    "nl": "410 g"
+   },
+   "title": {
+    "bg": "Свинско месо с боб",
+    "en": "Pork with beans",
+    "nl": "Varkensvlees met bonen"
+   },
+   "text": {
+    "bg": "Свинско с боб - сито и топло, с лютива чушка отстрани.",
+    "en": "Pork with beans - filling and warm, with a hot pepper on the side.",
+    "nl": "Varkensvlees met bonen - vullend en warm, met een pepertje ernaast."
+   },
+   "img": "assets/img/gotovi/marayda-svinsko-s-bob.webp",
+   "photos": [
+    "assets/img/gotovi/marayda-svinsko-s-bob-1.webp",
+    "assets/img/gotovi/marayda-svinsko-s-bob-2.webp"
+   ]
+  },
+  {
+   "key": "marayda-musaka",
+   "group": "meat",
+   "pid": 18038,
+   "brand": {
+    "bg": "Марайда",
+    "en": "Marayda",
+    "nl": "Marayda"
+   },
+   "weight": {
+    "bg": "410 г",
+    "en": "410 g",
+    "nl": "410 g"
+   },
+   "title": {
+    "bg": "Мусака",
+    "en": "Moussaka",
+    "nl": "Moussaka"
+   },
+   "text": {
+    "bg": "Мусака с картофи и кайма - затоплете и сложете кисело мляко отгоре.",
+    "en": "Moussaka with potatoes and minced meat - heat up and add yogurt on top.",
+    "nl": "Moussaka met aardappel en gehakt - opwarmen en yoghurt erop."
+   },
+   "img": "assets/img/gotovi/marayda-musaka.webp",
+   "photos": [
+    "assets/img/gotovi/marayda-musaka-1.webp",
+    "assets/img/gotovi/marayda-musaka-2.webp",
+    "assets/img/gotovi/marayda-musaka-3.webp"
+   ]
+  },
+  {
+   "key": "kompas-svinsko-s-bob",
+   "group": "meat",
+   "pid": 1626,
+   "brand": {
+    "bg": "Компас",
+    "en": "Compass",
+    "nl": "Compass"
+   },
+   "weight": {
+    "bg": "300 г",
+    "en": "300 g",
+    "nl": "300 g"
+   },
+   "title": {
+    "bg": "Свинско с боб",
+    "en": "Pork with beans",
+    "nl": "Varkensvlees met bonen"
+   },
+   "text": {
+    "bg": "Свинско месо и боб в доматен сос - бърз обяд за един.",
+    "en": "Pork and beans in tomato sauce - a quick lunch for one.",
+    "nl": "Varkensvlees en bonen in tomatensaus - snelle lunch voor één."
+   },
+   "img": "assets/img/gotovi/kompas-svinsko-s-bob.webp",
+   "photos": [
+    "assets/img/gotovi/kompas-svinsko-s-bob-1.webp",
+    "assets/img/gotovi/kompas-svinsko-s-bob-2.webp",
+    "assets/img/gotovi/kompas-svinsko-s-bob-3.webp"
+   ]
+  },
+  {
+   "key": "kompas-pile-s-grah",
+   "group": "meat",
+   "pid": 1660,
+   "brand": {
+    "bg": "Компас",
+    "en": "Compass",
+    "nl": "Compass"
+   },
+   "weight": {
+    "bg": "300 г",
+    "en": "300 g",
+    "nl": "300 g"
+   },
+   "title": {
+    "bg": "Пиле с грах",
+    "en": "Chicken with peas",
+    "nl": "Kip met erwten"
+   },
+   "text": {
+    "bg": "Пилешко с грах в лек доматен сос - готово за минути.",
+    "en": "Chicken with peas in a light tomato sauce - ready in minutes.",
+    "nl": "Kip met erwten in lichte tomatensaus - klaar in een paar minuten."
+   },
+   "img": "assets/img/gotovi/kompas-pile-s-grah.webp",
+   "photos": [
+    "assets/img/gotovi/kompas-pile-s-grah-1.webp",
+    "assets/img/gotovi/kompas-pile-s-grah-2.webp",
+    "assets/img/gotovi/kompas-pile-s-grah-3.webp"
+   ]
+  },
+  {
+   "key": "kompas-govezhdo-s-grah",
+   "group": "meat",
+   "pid": 1664,
+   "brand": {
+    "bg": "Компас",
+    "en": "Compass",
+    "nl": "Compass"
+   },
+   "weight": {
+    "bg": "300 г",
+    "en": "300 g",
+    "nl": "300 g"
+   },
+   "title": {
+    "bg": "Говеждо с грах яхния",
+    "en": "Beef and peas stew",
+    "nl": "Rundvlees-erwtenstoofpot"
+   },
+   "text": {
+    "bg": "Говеждо с грах - класическа яхния в удобна консерва.",
+    "en": "Beef with peas - a classic stew in a handy can.",
+    "nl": "Rundvlees met erwten - klassieke stoofpot in een handig blik."
+   },
+   "img": "assets/img/gotovi/kompas-govezhdo-s-grah.webp",
+   "photos": [
+    "assets/img/gotovi/kompas-govezhdo-s-grah-1.webp",
+    "assets/img/gotovi/kompas-govezhdo-s-grah-2.webp"
+   ]
+  },
+  {
+   "key": "kompas-musaka",
+   "group": "meat",
+   "pid": 1646,
+   "brand": {
+    "bg": "Компас",
+    "en": "Compass",
+    "nl": "Compass"
+   },
+   "weight": {
+    "bg": "300 г",
+    "en": "300 g",
+    "nl": "300 g"
+   },
+   "title": {
+    "bg": "Мусака",
+    "en": "Moussaka",
+    "nl": "Moussaka"
+   },
+   "text": {
+    "bg": "Мусака с картофи - порция за един, без фурна.",
+    "en": "Moussaka with potatoes - a portion for one, no oven needed.",
+    "nl": "Moussaka met aardappel - een portie voor één, zonder oven."
+   },
+   "img": "assets/img/gotovi/kompas-musaka.webp",
+   "photos": [
+    "assets/img/gotovi/kompas-musaka-1.webp",
+    "assets/img/gotovi/kompas-musaka-2.webp",
+    "assets/img/gotovi/kompas-musaka-3.webp"
+   ]
+  },
+  {
+   "key": "kompas-kyufteta-s-byal-sos",
+   "group": "meat",
+   "pid": 1667,
+   "brand": {
+    "bg": "Компас",
+    "en": "Compass",
+    "nl": "Compass"
+   },
+   "weight": {
+    "bg": "300 г",
+    "en": "300 g",
+    "nl": "300 g"
+   },
+   "title": {
+    "bg": "Кюфтета с бял сос",
+    "en": "Meatballs in white sauce",
+    "nl": "Gehaktballetjes in witte saus"
+   },
+   "text": {
+    "bg": "Кюфтета в нежен бял сос - любимото на децата.",
+    "en": "Meatballs in a mild white sauce - a children's favourite.",
+    "nl": "Gehaktballetjes in zachte witte saus - favoriet bij kinderen."
+   },
+   "img": "assets/img/gotovi/kompas-kyufteta-s-byal-sos.webp",
+   "photos": [
+    "assets/img/gotovi/kompas-kyufteta-s-byal-sos-1.webp",
+    "assets/img/gotovi/kompas-kyufteta-s-byal-sos-2.webp",
+    "assets/img/gotovi/kompas-kyufteta-s-byal-sos-3.webp"
+   ]
+  },
+  {
+   "key": "kompas-kyufteta-s-grah",
+   "group": "meat",
+   "pid": 1671,
+   "brand": {
+    "bg": "Компас",
+    "en": "Compass",
+    "nl": "Compass"
+   },
+   "weight": {
+    "bg": "300 г",
+    "en": "300 g",
+    "nl": "300 g"
+   },
+   "title": {
+    "bg": "Кюфтета с грах",
+    "en": "Meatballs with peas",
+    "nl": "Gehaktballetjes met erwten"
+   },
+   "text": {
+    "bg": "Кюфтета с грах в доматен сос - домашен вкус за пет минути.",
+    "en": "Meatballs with peas in tomato sauce - home taste in five minutes.",
+    "nl": "Gehaktballetjes met erwten in tomatensaus - huisgemaakt in vijf minuten."
+   },
+   "img": "assets/img/gotovi/kompas-kyufteta-s-grah.webp",
+   "photos": [
+    "assets/img/gotovi/kompas-kyufteta-s-grah-1.webp",
+    "assets/img/gotovi/kompas-kyufteta-s-grah-2.webp",
+    "assets/img/gotovi/kompas-kyufteta-s-grah-3.webp"
+   ]
+  },
+  {
+   "key": "popa-zelevi-sarmi",
+   "group": "lent",
+   "pid": 9677,
+   "brand": {
+    "bg": "Попа",
+    "en": "Popa",
+    "nl": "Popa"
+   },
+   "weight": {
+    "bg": "680 г",
+    "en": "680 g",
+    "nl": "680 g"
+   },
+   "title": {
+    "bg": "Зелеви сарми посни",
+    "en": "Meatless cabbage rolls",
+    "nl": "Vleesloze koolrolletjes"
+   },
+   "text": {
+    "bg": "Постни сарми с ориз в кисели зелеви листа - голям буркан за цялата маса.",
+    "en": "Meatless rice rolls in sour cabbage leaves - a big jar for the whole table.",
+    "nl": "Vleesloze rijstrolletjes in zuurkoolbladeren - grote pot voor de hele tafel."
+   },
+   "img": "assets/img/gotovi/popa-zelevi-sarmi.webp",
+   "photos": [
+    "assets/img/gotovi/popa-zelevi-sarmi-1.webp",
+    "assets/img/gotovi/popa-zelevi-sarmi-2.webp",
+    "assets/img/gotovi/popa-zelevi-sarmi-3.webp"
+   ]
+  },
+  {
+   "key": "marayda-sarmi-zelevi-s-oriz",
+   "group": "lent",
+   "pid": 18015,
+   "brand": {
+    "bg": "Марайда",
+    "en": "Marayda",
+    "nl": "Marayda"
+   },
+   "weight": {
+    "bg": "410 г",
+    "en": "410 g",
+    "nl": "410 g"
+   },
+   "title": {
+    "bg": "Сарми зелеви с ориз",
+    "en": "Cabbage rolls with rice",
+    "nl": "Koolrolletjes met rijst"
+   },
+   "text": {
+    "bg": "Постни зелеви сарми с ориз - хубави и топли, и студени.",
+    "en": "Meatless cabbage rolls with rice - good warm or cold.",
+    "nl": "Vleesloze koolrolletjes met rijst - lekker warm of koud."
+   },
+   "img": "assets/img/gotovi/marayda-sarmi-zelevi-s-oriz.webp",
+   "photos": [
+    "assets/img/gotovi/marayda-sarmi-zelevi-s-oriz-1.webp",
+    "assets/img/gotovi/marayda-sarmi-zelevi-s-oriz-2.webp"
+   ]
+  },
+  {
+   "key": "sofra-stanimashki-sarmichki-zelevi",
+   "group": "lent",
+   "pid": 17973,
+   "brand": {
+    "bg": "Софра",
+    "en": "Sofra",
+    "nl": "Sofra"
+   },
+   "weight": {
+    "bg": "300 г",
+    "en": "300 g",
+    "nl": "300 g"
+   },
+   "title": {
+    "bg": "Станимашки сармички зелеви",
+    "en": "Stanimaka cabbage rolls",
+    "nl": "Stanimaka-koolrolletjes"
+   },
+   "text": {
+    "bg": "Малки постни сармички с ориз и зеле - на една хапка.",
+    "en": "Small meatless rolls with rice and cabbage - one bite each.",
+    "nl": "Kleine vleesloze rolletjes met rijst en kool - in één hap."
+   },
+   "img": "assets/img/gotovi/sofra-stanimashki-sarmichki-zelevi.webp",
+   "photos": [
+    "assets/img/gotovi/sofra-stanimashki-sarmichki-zelevi-1.webp",
+    "assets/img/gotovi/sofra-stanimashki-sarmichki-zelevi-2.webp"
+   ]
+  },
+  {
+   "key": "sofra-stanimashki-sarmichki-lozovi",
+   "group": "lent",
+   "pid": 17977,
+   "brand": {
+    "bg": "Софра",
+    "en": "Sofra",
+    "nl": "Sofra"
+   },
+   "weight": {
+    "bg": "300 г",
+    "en": "300 g",
+    "nl": "300 g"
+   },
+   "title": {
+    "bg": "Станимашки сармички лозови",
+    "en": "Stanimaka vine leaf rolls",
+    "nl": "Stanimaka-wijnbladrolletjes"
+   },
+   "text": {
+    "bg": "Ситни лозови сармички с ориз - студени с лимон или топли с кисело мляко.",
+    "en": "Small vine leaf rolls with rice - cold with lemon or warm with yogurt.",
+    "nl": "Kleine wijnbladrolletjes met rijst - koud met citroen of warm met yoghurt."
+   },
+   "img": "assets/img/gotovi/sofra-stanimashki-sarmichki-lozovi.webp",
+   "photos": [
+    "assets/img/gotovi/sofra-stanimashki-sarmichki-lozovi-1.webp",
+    "assets/img/gotovi/sofra-stanimashki-sarmichki-lozovi-2.webp"
+   ]
+  },
+  {
+   "key": "popa-bob-yahniya",
+   "group": "lent",
+   "pid": 3296,
+   "brand": {
+    "bg": "Попа",
+    "en": "Popa",
+    "nl": "Popa"
+   },
+   "weight": {
+    "bg": "580 г",
+    "en": "580 g",
+    "nl": "580 g"
+   },
+   "title": {
+    "bg": "Боб яхния",
+    "en": "Bean stew",
+    "nl": "Bonenstoofpot"
+   },
+   "text": {
+    "bg": "Боб яхния с джоджен и чубрица - като в петък у баба.",
+    "en": "Bean stew with mint and savory - like Friday lunch at grandma's.",
+    "nl": "Bonenstoofpot met munt en bonenkruid - zoals vrijdag bij oma."
+   },
+   "img": "assets/img/gotovi/popa-bob-yahniya.webp",
+   "photos": [
+    "assets/img/gotovi/popa-bob-yahniya-1.webp",
+    "assets/img/gotovi/popa-bob-yahniya-2.webp",
+    "assets/img/gotovi/popa-bob-yahniya-3.webp"
+   ]
+  },
+  {
+   "key": "kompas-bob-yahniya",
+   "group": "lent",
+   "pid": 1622,
+   "brand": {
+    "bg": "Компас",
+    "en": "Compass",
+    "nl": "Compass"
+   },
+   "weight": {
+    "bg": "300 г",
+    "en": "300 g",
+    "nl": "300 g"
+   },
+   "title": {
+    "bg": "Боб яхния",
+    "en": "Bean stew",
+    "nl": "Bonenstoofpot"
+   },
+   "text": {
+    "bg": "Боб яхния в малка консерва - порция за един.",
+    "en": "Bean stew in a small can - a portion for one.",
+    "nl": "Bonenstoofpot in een klein blik - een portie voor één."
+   },
+   "img": "assets/img/gotovi/kompas-bob-yahniya.webp",
+   "photos": [
+    "assets/img/gotovi/kompas-bob-yahniya-1.webp",
+    "assets/img/gotovi/kompas-bob-yahniya-2.webp",
+    "assets/img/gotovi/kompas-bob-yahniya-3.webp"
+   ]
+  },
+  {
+   "key": "popa-bob-sas-zele",
+   "group": "lent",
+   "pid": 3202,
+   "brand": {
+    "bg": "Попа",
+    "en": "Popa",
+    "nl": "Popa"
+   },
+   "weight": {
+    "bg": "580 г",
+    "en": "580 g",
+    "nl": "580 g"
+   },
+   "title": {
+    "bg": "Боб със зеле",
+    "en": "Beans with sauerkraut",
+    "nl": "Bonen met zuurkool"
+   },
+   "text": {
+    "bg": "Боб с кисело зеле - зимна класика, която се яде с лъжица и хляб.",
+    "en": "Beans with sauerkraut - a winter classic for spoon and bread.",
+    "nl": "Bonen met zuurkool - winterklassieker voor lepel en brood."
+   },
+   "img": "assets/img/gotovi/popa-bob-sas-zele.webp",
+   "photos": [
+    "assets/img/gotovi/popa-bob-sas-zele-1.webp",
+    "assets/img/gotovi/popa-bob-sas-zele-2.webp",
+    "assets/img/gotovi/popa-bob-sas-zele-3.webp"
+   ]
+  },
+  {
+   "key": "sofra-patladzhan-sas-slivi",
+   "group": "lent",
+   "pid": 17969,
+   "brand": {
+    "bg": "Софра",
+    "en": "Sofra",
+    "nl": "Sofra"
+   },
+   "weight": {
+    "bg": "530 г",
+    "en": "530 g",
+    "nl": "530 g"
+   },
+   "title": {
+    "bg": "Патладжан със сливи",
+    "en": "Eggplant with prunes",
+    "nl": "Aubergine met pruimen"
+   },
+   "text": {
+    "bg": "Патладжан със сини сливи в доматена заливка - сладко-кисело постно ястие.",
+    "en": "Eggplant with prunes in tomato sauce - a sweet-and-sour vegan dish.",
+    "nl": "Aubergine met pruimen in tomatensaus - zoetzuur en plantaardig."
+   },
+   "img": "assets/img/gotovi/sofra-patladzhan-sas-slivi.webp",
+   "photos": [
+    "assets/img/gotovi/sofra-patladzhan-sas-slivi-1.webp",
+    "assets/img/gotovi/sofra-patladzhan-sas-slivi-2.webp",
+    "assets/img/gotovi/sofra-patladzhan-sas-slivi-3.webp"
+   ]
+  },
+  {
+   "key": "marayda-shkembe-chorba",
+   "group": "soup",
+   "pid": 13435,
+   "brand": {
+    "bg": "Марайда",
+    "en": "Marayda",
+    "nl": "Marayda"
+   },
+   "weight": {
+    "bg": "410 г",
+    "en": "410 g",
+    "nl": "410 g"
+   },
+   "title": {
+    "bg": "Шкембе чорба",
+    "en": "Tripe soup",
+    "nl": "Pens soep"
+   },
+   "text": {
+    "bg": "Шкембе чорба - с чесън, оцет и люто, както си трябва.",
+    "en": "Tripe soup - with garlic, vinegar and chili, the proper way.",
+    "nl": "Pens soep - met knoflook, azijn en peper, zoals het hoort."
+   },
+   "img": "assets/img/gotovi/marayda-shkembe-chorba.webp",
+   "photos": [
+    "assets/img/gotovi/marayda-shkembe-chorba-1.webp",
+    "assets/img/gotovi/marayda-shkembe-chorba-2.webp",
+    "assets/img/gotovi/marayda-shkembe-chorba-3.webp"
+   ]
+  },
+  {
+   "key": "kompas-shkembe-chorba",
+   "group": "soup",
+   "pid": 1638,
+   "brand": {
+    "bg": "Компас",
+    "en": "Compass",
+    "nl": "Compass"
+   },
+   "weight": {
+    "bg": "300 г",
+    "en": "300 g",
+    "nl": "300 g"
+   },
+   "title": {
+    "bg": "Шкембе чорба",
+    "en": "Tripe soup",
+    "nl": "Pens soep"
+   },
+   "text": {
+    "bg": "Шкембе чорба в малка консерва - лек за студени сутрини.",
+    "en": "Tripe soup in a small can - the cure for cold mornings.",
+    "nl": "Pens soep in een klein blik - medicijn voor koude ochtenden."
+   },
+   "img": "assets/img/gotovi/kompas-shkembe-chorba.webp",
+   "photos": [
+    "assets/img/gotovi/kompas-shkembe-chorba-1.webp",
+    "assets/img/gotovi/kompas-shkembe-chorba-2.webp",
+    "assets/img/gotovi/kompas-shkembe-chorba-3.webp"
+   ]
+  },
+  {
+   "key": "trakiysko-selski-pastet",
+   "group": "meze",
+   "pid": 17944,
+   "brand": {
+    "bg": "Тракийско",
+    "en": "Trakiysko",
+    "nl": "Trakiysko"
+   },
+   "weight": {
+    "bg": "330 г",
+    "en": "330 g",
+    "nl": "330 g"
+   },
+   "title": {
+    "bg": "Селски пастет",
+    "en": "Country pâté",
+    "nl": "Boerenpaté"
+   },
+   "text": {
+    "bg": "Пастет от свинско месо и дроб, без консерванти - на топла филийка.",
+    "en": "Pork and liver pâté without preservatives - on warm toast.",
+    "nl": "Paté van varkensvlees en lever, zonder conserveermiddelen - op warm brood."
+   },
+   "img": "assets/img/gotovi/trakiysko-selski-pastet.webp",
+   "photos": [
+    "assets/img/gotovi/trakiysko-selski-pastet-1.webp",
+    "assets/img/gotovi/trakiysko-selski-pastet-2.webp",
+    "assets/img/gotovi/trakiysko-selski-pastet-3.webp"
+   ]
+  },
+  {
+   "key": "marayda-svinski-ezik",
+   "group": "meze",
+   "pid": 18048,
+   "brand": {
+    "bg": "Марайда",
+    "en": "Marayda",
+    "nl": "Marayda"
+   },
+   "weight": {
+    "bg": "300 г",
+    "en": "300 g",
+    "nl": "300 g"
+   },
+   "title": {
+    "bg": "Свински език в собствен сос",
+    "en": "Pork tongue in own sauce",
+    "nl": "Varkenstong in eigen saus"
+   },
+   "text": {
+    "bg": "Свински език - нарежете го за мезе с горчица и туршия.",
+    "en": "Pork tongue - slice it as a starter with mustard and pickles.",
+    "nl": "Varkenstong - in plakjes als hapje met mosterd en zuur."
+   },
+   "img": "assets/img/gotovi/marayda-svinski-ezik.webp",
+   "photos": [
+    "assets/img/gotovi/marayda-svinski-ezik-1.webp",
+    "assets/img/gotovi/marayda-svinski-ezik-2.webp",
+    "assets/img/gotovi/marayda-svinski-ezik-3.webp"
+   ]
+  },
+  {
+   "key": "oberon-kompot-yagodi",
+   "group": "sweet",
+   "pid": 11506,
+   "brand": {
+    "bg": "Оберон",
+    "en": "Oberon",
+    "nl": "Oberon"
+   },
+   "weight": {
+    "bg": "680 г",
+    "en": "680 g",
+    "nl": "680 g"
+   },
+   "title": {
+    "bg": "Компот от ягоди",
+    "en": "Strawberry compote",
+    "nl": "Aardbeiencompote"
+   },
+   "text": {
+    "bg": "Цели ягоди в сладък сироп - студен десерт направо от буркана.",
+    "en": "Whole strawberries in syrup - a cold dessert straight from the jar.",
+    "nl": "Hele aardbeien op siroop - koud dessert zo uit de pot."
+   },
+   "img": "assets/img/gotovi/oberon-kompot-yagodi.webp",
+   "photos": [
+    "assets/img/gotovi/oberon-kompot-yagodi-1.webp",
+    "assets/img/gotovi/oberon-kompot-yagodi-2.webp",
+    "assets/img/gotovi/oberon-kompot-yagodi-3.webp"
+   ]
+  },
+  {
+   "key": "oberon-kompot-sini-slivi",
+   "group": "sweet",
+   "pid": 18053,
+   "brand": {
+    "bg": "Оберон",
+    "en": "Oberon",
+    "nl": "Oberon"
+   },
+   "weight": {
+    "bg": "680 г",
+    "en": "680 g",
+    "nl": "680 g"
+   },
+   "title": {
+    "bg": "Компот от сини сливи",
+    "en": "Plum compote",
+    "nl": "Pruimencompote"
+   },
+   "text": {
+    "bg": "Сини сливи в сироп - като от зимника на баба.",
+    "en": "Plums in syrup - like from grandma's cellar.",
+    "nl": "Pruimen op siroop - als uit oma's kelder."
+   },
+   "img": "assets/img/gotovi/oberon-kompot-sini-slivi.webp",
+   "photos": [
+    "assets/img/gotovi/oberon-kompot-sini-slivi-1.webp",
+    "assets/img/gotovi/oberon-kompot-sini-slivi-2.webp",
+    "assets/img/gotovi/oberon-kompot-sini-slivi-3.webp"
+   ]
+  },
+  {
+   "key": "popa-kompot-praskovi",
+   "group": "sweet",
+   "pid": 18056,
+   "brand": {
+    "bg": "Попа",
+    "en": "Popa",
+    "nl": "Popa"
+   },
+   "weight": {
+    "bg": "680 г",
+    "en": "680 g",
+    "nl": "680 g"
+   },
+   "title": {
+    "bg": "Компот от праскови",
+    "en": "Peach compote",
+    "nl": "Perzikcompote"
+   },
+   "text": {
+    "bg": "Половинки праскови в сироп - най-лесният десерт на света.",
+    "en": "Peach halves in syrup - the easiest dessert in the world.",
+    "nl": "Halve perziken op siroop - het makkelijkste dessert ter wereld."
+   },
+   "img": "assets/img/gotovi/popa-kompot-praskovi.webp",
+   "photos": [
+    "assets/img/gotovi/popa-kompot-praskovi-1.webp"
+   ]
+  }
+ ]
+}

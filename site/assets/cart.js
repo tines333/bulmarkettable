@@ -46,7 +46,7 @@ const open=()=>{box.hidden=false;document.body.classList.add('noscroll');load().
 const close=()=>{box.hidden=true;document.body.classList.remove('noscroll')};
 box.querySelector('.cart-bg').onclick=close;box.querySelector('.cart-x').onclick=close;box.querySelector('.cart-back').onclick=close;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
-$$('.cartbtn').forEach(b=>b.addEventListener('click',open));
+$$('.cartbtn,.opencart').forEach(b=>b.addEventListener('click',open));
 
 function render(){
   const n=cart?cart.items_count:0;

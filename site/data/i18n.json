@@ -73,7 +73,7 @@
     "cart_error": "Кошницата не се зареди. Опитай пак.",
     "remove": "Премахни",
     "cart_sync": "Същата кошница виждаш и в bulmarket24.nl.",
-    "agent_hi": "Здравей\u00a0!\nАз съм Сиси\u00a0.",
+    "agent_hi": "Здравей !\nАз съм Сиси .",
     "agent_cta": "Питай ме, ако имаш нужда от помощ",
     "agent_title": "Сиси",
     "agent_sub": "консултант на BulMarket Table",
@@ -82,7 +82,15 @@
     "agent_greet": "Здравей! Аз съм Сиси от BulMarket. Питай ме нещо, с което да съм ти полезна за продуктите, рецептите, поръчката или доставката.",
     "agent_err": "На този въпрос най-точен отговор ще получите, ако се обадите в магазина на телефон {phone}.",
     "agent_open": "Чат със Сиси",
-    "agent_close": "Затвори"
+    "agent_close": "Затвори",
+    "tab_gotovi": "Ако не ви се готви",
+    "gotovi_title": "Ако не ви се готви",
+    "gotovi_intro": "Готови ястия в консерви и буркани - отваряте, затопляте и обядът е на масата. Поръчват се заедно със сетовете в една кошница.",
+    "gotovi_meta_title": "Ако не ви се готви - готови ястия | BulMarket Table",
+    "gotovi_meta_desc": "Български готови ястия в консерви и буркани: сарми, боб яхния, мусака, пиле с грах и още. Поръчка в bulmarket24.nl.",
+    "gotovi_all": "Всички",
+    "gotovi_photo": "Снимка на продукта",
+    "gotovi_more": "Виж в магазина"
   },
   "en": {
     "html_lang": "en",
@@ -167,7 +175,15 @@
     "agent_greet": "Hi! I'm Sisi from BulMarket. Ask me anything I can help you with about the products, the recipes, ordering or delivery.",
     "agent_err": "You'll get the most accurate answer to this if you call the shop on {phone}.",
     "agent_open": "Chat with Sisi",
-    "agent_close": "Close"
+    "agent_close": "Close",
+    "tab_gotovi": "No time to cook?",
+    "gotovi_title": "No time to cook?",
+    "gotovi_intro": "Ready Bulgarian meals in cans and jars - open, heat up and lunch is on the table. Order them in the same basket as the recipe boxes.",
+    "gotovi_meta_title": "No time to cook? Ready meals | BulMarket Table",
+    "gotovi_meta_desc": "Bulgarian ready meals in cans and jars: cabbage rolls, bean stew, moussaka, chicken with peas and more. Order at bulmarket24.nl.",
+    "gotovi_all": "All",
+    "gotovi_photo": "Product photo",
+    "gotovi_more": "View in shop"
   },
   "nl": {
     "html_lang": "nl",
@@ -252,6 +268,14 @@
     "agent_greet": "Hoi! Ik ben Sisi van BulMarket. Vraag me gerust iets waarmee ik je kan helpen over de producten, de recepten, bestellen of bezorging.",
     "agent_err": "Het beste antwoord hierop krijg je als je de winkel belt op {phone}.",
     "agent_open": "Chat met Sisi",
-    "agent_close": "Sluiten"
+    "agent_close": "Sluiten",
+    "tab_gotovi": "Geen zin om te koken?",
+    "gotovi_title": "Geen zin om te koken?",
+    "gotovi_intro": "Kant-en-klare Bulgaarse gerechten in blik en pot - openen, opwarmen en het eten staat op tafel. Bestel ze in hetzelfde winkelmandje als de receptboxen.",
+    "gotovi_meta_title": "Geen zin om te koken? Kant-en-klare maaltijden | BulMarket Table",
+    "gotovi_meta_desc": "Bulgaarse kant-en-klare gerechten in blik en pot: koolrolletjes, bonenstoofpot, moussaka, kip met erwten en meer. Bestellen via bulmarket24.nl.",
+    "gotovi_all": "Alle",
+    "gotovi_photo": "Productfoto",
+    "gotovi_more": "Bekijk in de winkel"
   }
 }

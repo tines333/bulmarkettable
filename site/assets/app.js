@@ -94,4 +94,7 @@ $$('.mini:not(.soon)').forEach(a=>a.addEventListener('click',e=>open(e,a.dataset
 $$('.mini.soon').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 if(location.hash&&document.getElementById('set-'+location.hash.slice(1)))showSet(location.hash.slice(1));
 else updRail();
+/* ?f=single / week3 / week4 - идва от табовете на „Ако не ви се готви“ */
+const f0=Q.get('f'),fb=f0&&document.querySelector(`.tabs button[data-f="${f0}"]`);
+if(fb)fb.click();
 })();
