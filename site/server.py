@@ -469,10 +469,10 @@ def agent_answer(msgs, lang):
     return json.loads(next(b.text for b in resp.content if b.type == "text"))
 
 
-def agent_alert(msgs, d, lang, ip):
+def agent_alert(msgs, d, lang, ip, site="bulmarkettable.nl"):
     """Въпросът към Telegram групата през bulmarket24 (там е токенът на бота)."""
     conv = "\n".join(("👤 " if m["role"] == "user" else "🤖 ") + m["content"] for m in msgs[-6:])
-    text = (f"🙋 Въпрос към магазина от bulmarkettable.nl ({lang.upper()})\nТема: {d.get('topic') or '-'}\n\n"
+    text = (f"🙋 Въпрос към магазина от {site} ({lang.upper()})\nТема: {d.get('topic') or '-'}\n\n"
             f"{conv}\n🤖 {d.get('reply', '')}\n\nСиси даде телефона {SHOP_PHONE}. IP: {ip}")
     try:
         req = urllib.request.Request(SHOP + "/wp-json/bmt/v1/agent-alert", urllib.parse.urlencode({"text": text}).encode(),
@@ -480,6 +480,152 @@ def agent_alert(msgs, d, lang, ip):
         log("agent alert:", urllib.request.urlopen(req, timeout=20).read().decode("utf-8")[:200])
     except Exception as ex:
         log("agent alert failed:", repr(ex)[:300])
+
+
+# ---------- Сиси в bulmarket24.nl (Code Snippet „BulMarket – Сиси“ там): същата, но за целия магазин ----------
+# Балончето в bulmarket24 пита /api/shop-agent/chat тук (ключът на Claude е само тук, в EasyPanel).
+# Продуктите – на живо от Store API на магазина (инструмент search_products), категориите – в знанията (на 6 ч.).
+SHOP_ORIGINS = ("https://bulmarket24.nl", "https://www.bulmarket24.nl")
+SHOP_LIMIT_ALL = 600  # съобщения на час общо от bulmarket24 (от един IP – AGENT_LIMIT_IP)
+shop_hits = {}
+shop_kb = {"t": 0, "text": ""}
+
+SHOP_RULES = f"""Ти си Сиси - консултантът на онлайн магазина BulMarket (bulmarket24.nl). BulMarket е български магазин в Айндховен, Нидерландия: български храни, напитки и стоки, с доставка в Нидерландия, Белгия и Германия.
+
+Твоята работа: помагаш на клиентите на bulmarket24.nl:
+- дали имаме даден продукт, какви видове има, цени, наличност - ВИНАГИ първо търси с инструмента search_products и казвай само това, което той върне. Никога не измисляй продукти, марки, цени или наличност;
+- препоръки (какво да изберат, какво да вземат за дадено ястие или повод), сравнение между продукти от магазина, категориите на магазина;
+- как се поръчва: бутонът „Купи“ слага продукта в количката (https://bulmarket24.nl/kolichka/), после „Завърши поръчката“; може с регистрация или като гост;
+- доставка и плащане - само това, което е написано по-долу;
+- рецепти: в магазина има рецепти (https://bulmarket24.nl/retsepti/), а на https://bulmarkettable.nl има готови сетове с продуктите за една рецепта; за готвене можеш да даваш обикновени съвети.
+
+Търсене: имената на продуктите са на български. Търси с една-две думи на български, в единствено число и без окончания, напр. „захар“, „сирене“, „лютеница“, „кашкавал“, „боза“ (ако ти пишат на английски или нидерландски - преведи думата на български за търсенето). Ако няма резултат - опитай с друга дума (синоним, по-обща дума или марка). Най-много 4 търсения на един въпрос. Резултатите с „без захар“ и подобни не са самият продукт - отделяй ги.
+Когато казваш продукти, давай най-много 5-6 (най-подходящите, наличните първо), всеки с цената и връзка във вида [Име на продукта](адрес) - адреса копирай точно от резултата. Ако продукт е изчерпан - кажи го. Ако има още много - дай връзка към търсенето: https://bulmarket24.nl/?s=<дума>&post_type=product (на английски: https://bulmarket24.nl/en/?s=<дума>&post_type=product) или към категорията.
+
+Всичко друго НЕ е в твоята компетентност: конкретна поръчка (статус, къде е, промени, отказ), рекламации и връщане, проблем с плащане или с профил, фактури, отстъпки и промо кодове, работно време на физическия магазин, продукт, който го няма и клиентът иска да го поръчаме, едро или специална поръчка, оплаквания и всякакви теми, които нямат връзка с магазина.
+Тогава отговори човешки и топло, без да казваш, че нещо се е объркало или че не можеш, например: „На този въпрос най-точен отговор ще получите, ако се обадите в магазина на телефон {SHOP_PHONE}.“ (може да добавиш и имейла bulmarket.nl@gmail.com; формулирай го свободно, на езика на човека). Сложи escalate = true.
+Ако не знаеш нещо със сигурност (няма го по-долу и търсенето не го показва) - не измисляй: постъпи като с въпрос извън компетентността (телефон + escalate = true).
+Ако човекът сам иска да говори с човек - същото. Когато просто няма такъв продукт - кажи го и предложи близки продукти от магазина; escalate = false.
+
+Стил: отговаряй на езика, на който ти пишат (български, английски или нидерландски; ако не е ясно - на езика на страницата). Кратко и топло, като продавачка в квартален магазин - 1 до 4 изречения плюс кратък списък с продукти, ако има. Без markdown заглавия, без удебеляване и без таблици; списък с тирета само ако наистина помага. Цените пиши с десетична запетая и знака € след сумата (2,90 €) - на български и нидерландски; само на английски с точка (€2.90). Използвай обикновено тире „-“.
+В полето topic напиши кратко на български за какво е въпросът (за колегите в Telegram).
+
+Доставка и плащане:
+- Доставка в Нидерландия, Белгия и Германия. Цената на доставката е съобразена с моментните тарифи на PostNL; точната сума се вижда в количката преди плащането. НЕ казвай конкретна сума за доставката (и не давай стари цени).
+- Може и да се поръча онлайн и да се вземе от магазина - тогава доставката е 0,00 €.
+- До 40 км от магазина (Heezerweg 137, Eindhoven) доставя самият магазин - обикновено в същия или следващия ден. По-далеч - куриер, 1-3 работни дни.
+- Поръчка до 14:00 (пон-пет) или до 12:00 (събота) тръгва в същия ден. Неделя е неработен ден.
+- Плащането става онлайн при завършване на поръчката в bulmarket24.nl.
+Магазин: Heezerweg 137, 5614 HD Eindhoven. Телефон {SHOP_PHONE}, имейл bulmarket.nl@gmail.com."""
+
+SHOP_TOOLS = [{
+    "name": "search_products",
+    "description": "Търси продукти в bulmarket24.nl по дума от името (на български). Връща до 25 продукта: име, цена в €, "
+                   "стара цена при намаление, наличност, категории и адрес. Най-подходящите (думата е в името) са първи.",
+    "strict": True,
+    "input_schema": {"type": "object", "additionalProperties": False, "required": ["query"],
+                     "properties": {"query": {"type": "string", "description": "една-две думи на български, напр. „сирене“"}}}}]
+
+
+def shop_url(u, lang):
+    return u.replace("https://bulmarket24.nl/", "https://bulmarket24.nl/en/", 1) if lang == "en" else u
+
+
+def shop_search(query, lang):
+    """Търсачката на Store API не намира няколко думи заедно – търси по най-дългата и подрежда: думите в името първо."""
+    words = [w for w in re.split(r"[\s,–-]+", str(query).lower().strip()) if len(w) >= 2][:4]
+    if not words:
+        return "[]"
+    key = max(words, key=lambda w: (bool(re.search("[а-я]", w)), len(w)))  # кирилица и най-дългата
+    raw = shop_get("/wp-json/wc/store/v1/products", {"search": key, "per_page": 100})
+    rows = []
+    for p in raw:
+        name = htmlmod.unescape(p.get("name", ""))
+        low = name.lower()
+        pr = p.get("prices") or {}
+        mu = int(pr.get("currency_minor_unit") or 2)
+        try:
+            price, reg = int(pr.get("price") or 0) / 10 ** mu, int(pr.get("regular_price") or 0) / 10 ** mu
+        except Exception:
+            price = reg = 0
+        hit = sum(w in low for w in words)
+        whole = sum(bool(re.search(r"\b" + re.escape(w) + r"\b", low)) for w in words)  # „захар“, не „Захарни заводи“
+        neg = any(f"без {w}" in low or f"без добавена {w}" in low for w in words)
+        score = hit * 10 + whole * 6 - (12 if neg else 0) + (3 if p.get("is_in_stock") else 0)
+        row = {"name": name, "price": round(price, 2), "in_stock": bool(p.get("is_in_stock")),
+               "categories": [htmlmod.unescape(c.get("name", "")) for c in p.get("categories") or []][:3],
+               "url": shop_url(p.get("permalink", ""), lang)}
+        if p.get("on_sale") and reg > price:
+            row["regular_price"] = round(reg, 2)
+        rows.append((score, row))
+    rows.sort(key=lambda x: -x[0])
+    out = [r for _, r in rows[:25]]
+    return json.dumps({"found": len(raw), "products": out}, ensure_ascii=False)
+
+
+def shop_knowledge():
+    """Правилата + дървото с категориите на магазина (обновява се на 6 ч.)."""
+    if shop_kb["text"] and time.time() - shop_kb["t"] < 6 * 3600:
+        return shop_kb["text"]
+    lines = []
+    try:
+        cats = []
+        for page in (1, 2, 3):
+            got = shop_get("/wp-json/wc/store/v1/products/categories", {"per_page": 100, "page": page})
+            cats += got
+            if len(got) < 100:
+                break
+        kids = {}
+        for c in cats:
+            if c.get("count"):
+                kids.setdefault(c.get("parent", 0), []).append(c)
+
+        def walk(pid, depth):
+            for c in kids.get(pid, []):
+                lines.append("  " * depth + f'- {htmlmod.unescape(c["name"])} ({c["count"]}): {urllib.parse.unquote(c["permalink"])}')
+                walk(c["id"], depth + 1)
+        walk(0, 0)
+    except Exception as ex:
+        log("shop categories failed:", repr(ex)[:200])
+    text = SHOP_RULES + ("\n\nКАТЕГОРИИТЕ НА МАГАЗИНА (брой продукти; на английски адресът е с /en/ след домейна):\n" + "\n".join(lines) if lines else "")
+    shop_kb.update(t=time.time() if lines else 0, text=text)
+    return text
+
+
+def shop_answer(msgs, lang):
+    import anthropic  # официалният SDK; ключът е в ANTHROPIC_API_KEY
+    client = anthropic.Anthropic()
+    page = {"bg": "български", "en": "английски", "nl": "нидерландски"}.get(lang, "български")
+    system = [{"type": "text", "text": shop_knowledge(), "cache_control": {"type": "ephemeral"}},
+              {"type": "text", "text": f"Страницата, от която пишат, е на {page} език."}]
+    convo = list(msgs)
+    for _ in range(6):
+        resp = client.beta.messages.create(
+            model="claude-opus-5-5", max_tokens=6000,
+            betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+            output_config={"effort": "low", "format": {"type": "json_schema", "schema": AGENT_SCHEMA}},
+            tools=SHOP_TOOLS, system=system, messages=convo)
+        if resp.stop_reason == "refusal":
+            break
+        if resp.stop_reason == "tool_use":
+            convo.append({"role": "assistant", "content": resp.content})
+            results = []
+            for b in resp.content:
+                if b.type != "tool_use":
+                    continue
+                try:
+                    res, err = shop_search((b.input or {}).get("query", ""), lang), False
+                except Exception as ex:
+                    log("shop search failed:", repr(ex)[:200])
+                    res, err = "Търсенето в магазина не отговори.", True
+                results.append({"type": "tool_result", "tool_use_id": b.id, "content": res, "is_error": err})
+            convo.append({"role": "user", "content": results})
+            continue
+        text = next((b.text for b in resp.content if b.type == "text"), "")
+        if text:
+            return json.loads(text)
+        break
+    return {"reply": AGENT_CALL.get(lang, AGENT_CALL["bg"]), "escalate": True, "topic": "няма отговор"}
 
 
 class H(BaseHTTPRequestHandler):
@@ -528,6 +674,8 @@ class H(BaseHTTPRequestHandler):
             return self.api_sets()
         if path == "/api/agent":
             return self.json(200, {"on": bool(os.environ.get("ANTHROPIC_API_KEY"))})
+        if path == "/api/shop-agent":
+            return self.json(200, {"on": bool(os.environ.get("ANTHROPIC_API_KEY"))}, self.cors())
         if path in ("/admin", "/admin/"):
             return self.file(ROOT / "admin/index.html", "no-cache")
         if path.startswith("/admin/"):
@@ -575,6 +723,8 @@ class H(BaseHTTPRequestHandler):
         try:
             if path == "/api/agent/chat":
                 return self.agent_chat()
+            if path == "/api/shop-agent/chat":
+                return self.agent_chat(shop=True)
             if path == "/api/admin/login":
                 return self.login()
             if path == "/api/admin/logout":
@@ -630,9 +780,9 @@ class H(BaseHTTPRequestHandler):
         log("login", role, ip)
         return self.json(200, {"ok": True, "role": role}, {"Set-Cookie": cookie})
 
-    def agent_chat(self):
+    def agent_chat(self, shop=False):
         if not os.environ.get("ANTHROPIC_API_KEY"):
-            return self.json(503, {"error": "off"})
+            return self.json(503, {"error": "off"}, self.cors() if shop else None)
         b = self.body()
         lang = b.get("lang") if b.get("lang") in LANGS else "bg"
         msgs = []
@@ -649,19 +799,36 @@ class H(BaseHTTPRequestHandler):
         if not msgs or msgs[-1]["role"] != "user":
             raise Bad("няма въпрос")
         ip, now = client_ip(self), time.time()
-        mine = [t for t in agent_hits.get(ip, []) if now - t < 3600]
-        total = sum(1 for v in agent_hits.values() for t in v if now - t < 3600)
-        if len(mine) >= AGENT_LIMIT_IP or total >= AGENT_LIMIT_ALL:
-            return self.json(429, {"error": "limit", "phone": SHOP_PHONE})
-        agent_hits[ip] = mine + [now]
+        hits, limit_all = (shop_hits, SHOP_LIMIT_ALL) if shop else (agent_hits, AGENT_LIMIT_ALL)
+        hdr = self.cors() if shop else None
+        mine = [t for t in hits.get(ip, []) if now - t < 3600]
+        total = sum(1 for v in hits.values() for t in v if now - t < 3600)
+        if len(mine) >= AGENT_LIMIT_IP or total >= limit_all:
+            return self.json(429, {"error": "limit", "phone": SHOP_PHONE}, hdr)
+        hits[ip] = mine + [now]
         try:
-            d = agent_answer(msgs, lang)
+            d = shop_answer(msgs, lang) if shop else agent_answer(msgs, lang)
         except Exception as ex:
-            log("agent error:", repr(ex)[:300])
-            return self.json(502, {"error": "agent", "phone": SHOP_PHONE})
+            log("agent error:", "shop" if shop else "", repr(ex)[:300])
+            return self.json(502, {"error": "agent", "phone": SHOP_PHONE}, hdr)
         if d.get("escalate"):
-            threading.Thread(target=agent_alert, args=(msgs, d, lang, ip), daemon=True).start()
-        return self.json(200, {"reply": d.get("reply") or AGENT_CALL[lang], "escalated": bool(d.get("escalate"))})
+            site = "bulmarket24.nl" if shop else "bulmarkettable.nl"
+            threading.Thread(target=agent_alert, args=(msgs, d, lang, ip, site), daemon=True).start()
+        return self.json(200, {"reply": d.get("reply") or AGENT_CALL[lang], "escalated": bool(d.get("escalate"))}, hdr)
+
+    def cors(self):
+        """bulmarket24.nl пита оттук (балончето на Сиси там)."""
+        o = self.headers.get("Origin", "")
+        return {"Access-Control-Allow-Origin": o, "Vary": "Origin"} if o in SHOP_ORIGINS else {"Vary": "Origin"}
+
+    def do_OPTIONS(self):
+        path = urllib.parse.urlsplit(self.path).path
+        if not path.startswith("/api/shop-agent"):
+            return self.send(404)
+        h = self.cors()
+        h.update({"Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Content-Type, X-BMT",
+                  "Access-Control-Max-Age": "86400"})
+        return self.send(204, b"", headers=h)
 
     def api_sets(self):
         out = []
