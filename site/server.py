@@ -77,8 +77,23 @@ def ensure_data():
         order = sorted(cur, key=lambda s: bool(s.get("placeholder")))
         if [s["id"] for s in order] != [s["id"] for s in cur]:
             cur = order; changed = True
+    if to_webp(cur):
+        changed = True
     if fill_src(cur) or changed:
         save_json(SETS_FILE, cur)
+
+
+def to_webp(sets):
+    """Снимките на сайта са само WEBP: ако в данните от админа е останал път .jpg/.jpeg/.png,
+    а до него има същата снимка като .webp – пътят се сменя (останалото не се пипа)."""
+    ch = False
+    for s in sets:
+        img = s.get("img") or ""
+        base, ext = os.path.splitext(img)
+        if ext.lower() in (".jpg", ".jpeg", ".png") and (ROOT / (base + ".webp")).exists():
+            s["img"] = base + ".webp"; ch = True
+            log(f'sets.json: „{s.get("id")}“ снимка -> {s["img"]}')
+    return ch
 
 
 def fill_src(sets):

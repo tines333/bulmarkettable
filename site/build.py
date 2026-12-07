@@ -264,7 +264,7 @@ def gotovi_page(lang):
 <script>window.BMT_I18N={json.dumps(js_texts(T, lang), ensure_ascii=False)};</script>
 <script src="/assets/gotovi.js?v={VER}" defer></script>
 <script src="/assets/cart.js?v={VER}" defer></script>
-<button class="sisi-fab" type="button" hidden aria-label="{e(T["agent_open"])}" title="{e(T["agent_open"])}"><img src="/assets/img/sisi-face.png" alt="" width="60" height="60"></button>
+<button class="sisi-fab" type="button" hidden aria-label="{e(T["agent_open"])}" title="{e(T["agent_open"])}"><img src="/assets/img/sisi-face.webp" alt="" width="60" height="60"></button>
 <script src="/assets/agent.js?v={VER}" defer></script>
 </body>
 </html>'''
@@ -304,7 +304,7 @@ def page(lang):
 <script src="/assets/sky.js?v={VER}" defer></script>
 <script src="/assets/app.js?v={VER}" defer></script>
 <script src="/assets/cart.js?v={VER}" defer></script>
-<button class="sisi-fab" type="button" hidden aria-label="{e(T["agent_open"])}" title="{e(T["agent_open"])}"><img src="/assets/img/sisi-face.png" alt="" width="60" height="60"></button>
+<button class="sisi-fab" type="button" hidden aria-label="{e(T["agent_open"])}" title="{e(T["agent_open"])}"><img src="/assets/img/sisi-face.webp" alt="" width="60" height="60"></button>
 <script src="/assets/agent.js?v={VER}" defer></script>
 </body>
 </html>'''

@@ -11,7 +11,7 @@ const fmt=s=>esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g,'<a href="$1">$
 
 const box=document.createElement('div');
 box.className='chat';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-label',T.agent_title);
-box.innerHTML=`<div class="chat-h"><img src="/assets/img/sisi-face.png" alt="" width="40" height="40"><div><b>${T.agent_title}</b><small>${T.agent_sub}</small></div>
+box.innerHTML=`<div class="chat-h"><img src="/assets/img/sisi-face.webp" alt="" width="40" height="40"><div><b>${T.agent_title}</b><small>${T.agent_sub}</small></div>
   <button class="chat-x" type="button" aria-label="${T.agent_close}">×</button></div>
   <div class="chat-log" aria-live="polite"></div>
   <form class="chat-f"><textarea rows="1" maxlength="1000" placeholder="${T.agent_ph}" aria-label="${T.agent_ph}"></textarea><button class="btn" type="submit">${T.agent_send}</button></form>`;
