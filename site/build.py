@@ -95,9 +95,16 @@ def add_btn(s, T):
     return f'<button class="btn addcart" type="button" data-pid="{s["product_id"]}"{hid}>{e(T["add_cart"])}</button>'
 
 
+def pic(path, lang):
+    """Снимка с надпис: до <име>.webp може да има <име>-en.webp и <име>-nl.webp – показва се тази на езика на страницата."""
+    base, ext = os.path.splitext(path)
+    own = f"{base}-{lang}{ext}"
+    return own if lang != "bg" and (ROOT / own).exists() else path
+
+
 def photo(s, T, cls="ph"):
     if s.get("img"):
-        return f'<div class="{cls}" style="background-image:url(/{s["img"]})" role="img" aria-label="{e(s["title"][T["html_lang"]])}"></div>'
+        return f'<div class="{cls}" style="background-image:url(/{pic(s["img"], T["html_lang"])})" role="img" aria-label="{e(s["title"][T["html_lang"]])}"></div>'
     return f'<div class="{cls}">{e(T["photo_soon"])}</div>'
 
 
@@ -216,7 +223,7 @@ def gotovi_card(i, T, lang):
     sp = STORE.get(pid) if STORE is not None and pid else None
     hide = " hidden" if STORE is not None and not sp and not os.environ.get("GOTOVI_ALL") else ""  # GOTOVI_ALL=1 - локален преглед
     title = i["title"][lang]
-    pics = [i["img"]] + i["photos"]
+    pics = [pic(p, lang) for p in [i["img"]] + i["photos"]]
     thumbs = "".join(f'<button type="button" class="{"on" if n == 0 else ""}" data-src="/{p}" aria-label="{e(T["gotovi_photo"])} {n + 1}"><img src="/{p}" alt="" loading="lazy" width="64" height="64"></button>' for n, p in enumerate(pics))
     price, add = "", ""
     if sp:
@@ -227,7 +234,7 @@ def gotovi_card(i, T, lang):
            f'<span class="oos"{"" if out else " hidden"}>{e(T["out_of_stock"])}</span>')
     link = sp["permalink"] if sp else T["shop_base"]
     return f'''<article class="gt" id="{i["key"]}" data-pid="{pid or ""}" data-grp="{i["group"]}"{hide}>
-  <div class="gt-ph"><img class="gt-main" src="/{i["img"]}" alt="{e(title)}" loading="lazy" width="900" height="900"></div>
+  <div class="gt-ph"><img class="gt-main" src="/{pics[0]}" alt="{e(title)}" loading="lazy" width="900" height="900"></div>
   <div class="gt-b">
     <div class="gt-brand">{e(i["brand"][lang])} · {e(i["weight"][lang])}</div>
     <h3>{e(title)}</h3>
@@ -250,7 +257,7 @@ def gotovi_page(lang):
     for k, g in GOTOVI["groups"].items():
         cards = "".join(gotovi_card(i, T, lang) for i in GOTOVI["items"] if i["group"] == k)
         secs += f'<section class="gsec" data-grp="{k}"><h2>{e(g[lang])}</h2><div class="glist">{cards}</div></section>'
-    return f'''{head(T, T["gotovi_meta_title"], T["gotovi_meta_desc"], "gotovi/", GOTOVI["items"][0]["img"])}
+    return f'''{head(T, T["gotovi_meta_title"], T["gotovi_meta_desc"], "gotovi/", pic(GOTOVI["items"][0]["img"], lang))}
 <body class="gotovi">
 {topbar(T, lang, "gotovi/")}
 <div class="wx gband"><div class="wrap"><div><h1>{e(T["gotovi_title"])}</h1><p>{e(T["gotovi_intro"])}</p></div></div></div>
@@ -278,7 +285,7 @@ def page(lang):
     cards = "".join(card(s, T, lang) for s in SETS)
     # „Още сетове“: най-новите сетове първи (последните в sets.json), „Очаквайте скоро“ най-отзад
     minis = "".join(mini(s, T, lang) for s in real[::-1] + [s for s in SETS if s.get("placeholder")])
-    return f'''{head(T, T["meta_title"], T["meta_desc"], "", real[0]["img"])}
+    return f'''{head(T, T["meta_title"], T["meta_desc"], "", pic(real[0]["img"], lang))}
 <body>
 {topbar(T, lang)}
 <div class="wx"><div class="wrap">
