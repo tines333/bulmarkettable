@@ -933,6 +933,137 @@
     "rev": 3
   },
   {
+    "id": "sodena-pitka",
+    "type": "single",
+    "product_id": 18428,
+    "price": 6.25,
+    "img": "assets/img/sodena-pitka.webp",
+    "minutes": 90,
+    "meals": 2,
+    "portions": 4,
+    "weather": [
+      "cold",
+      "cool",
+      "rain"
+    ],
+    "recipe_url": "https://bulmarket24.nl/retsepti/postna-sodena-pitka/",
+    "title": {
+      "bg": "Постна содена питка",
+      "en": "Bulgarian soda bread (sodena pitka)",
+      "nl": "Bulgaars sodabrood (sodena pitka)"
+    },
+    "intro": {
+      "bg": "Питка без мая за Бъдни вечер и за всеки ден - с хрупкава коричка и мека среда, изпечена в глинен съд, с паричка за късмет.",
+      "en": "A yeast-free loaf for Christmas Eve and for every day - with a crisp crust and a soft crumb, baked in a clay pot, with a coin for luck.",
+      "nl": "Een brood zonder gist voor kerstavond en voor elke dag - met een knapperige korst en een zachte kruim, gebakken in een aardewerken pot, met een muntje voor geluk."
+    },
+    "includes": [
+      {
+        "pid": 2348,
+        "qty": "1 kg",
+        "price": 2.05,
+        "bg": "Пшенично брашно София Мел",
+        "en": "Sofia Mel wheat flour",
+        "nl": "Sofia Mel tarwebloem"
+      },
+      {
+        "pid": 8201,
+        "qty": "1.5 l",
+        "price": 1.85,
+        "bg": "Газирана вода Девин",
+        "en": "Devin sparkling water",
+        "nl": "Devin bruisend water"
+      },
+      {
+        "pid": 6441,
+        "qty": "700 ml",
+        "price": 1.8,
+        "bg": "Ябълков оцет Веда",
+        "en": "Veda apple cider vinegar",
+        "nl": "Veda appelazijn"
+      },
+      {
+        "pid": 10918,
+        "qty": "80 g",
+        "price": 0.4,
+        "bg": "Сода бикарбонат",
+        "en": "Bicarbonate of soda",
+        "nl": "Baksoda"
+      },
+      {
+        "pid": 7170,
+        "qty": "10 g",
+        "price": 0.15,
+        "bg": "Бакпулвер",
+        "en": "Baking powder",
+        "nl": "Bakpoeder"
+      }
+    ],
+    "needs": [
+      {
+        "bg": "Олио - 5 с.л.",
+        "en": "Oil - 5 tbsp",
+        "nl": "Olie - 5 el"
+      },
+      {
+        "bg": "Сол - 1 ч.л.",
+        "en": "Salt - 1 tsp",
+        "nl": "Zout - 1 tl"
+      },
+      {
+        "bg": "Захар - 1 ч.л.",
+        "en": "Sugar - 1 tsp",
+        "nl": "Suiker - 1 tl"
+      },
+      {
+        "bg": "Глинен съд с капак или тенджера за фурна",
+        "en": "A clay pot with a lid or an ovenproof casserole",
+        "nl": "Een aardewerken pot met deksel of een ovenvaste pan"
+      },
+      {
+        "bg": "Паричка за късмет (по желание)",
+        "en": "A coin for luck (optional)",
+        "nl": "Een muntje voor geluk (optioneel)"
+      }
+    ],
+    "steps": {
+      "bg": [
+        "Сложи празния глинен съд с капака в студената фурна и я включи на 230 градуса, горен и долен реотан. Така съдът се загрява бавно и не се спуква.",
+        "Смеси 500 г брашно с бакпулвера, 1/2 ч.л. сода, 1 ч.л. сол и 1 ч.л. захар.",
+        "В голяма купа налей 350 мл газирана вода на стайна температура, 5 с.л. олио и 2 с.л. оцет.",
+        "Изсипи сухата смес при течностите и разбъркай с лъжица, докато се събере меко тесто.",
+        "Поръси плота с около 80 г брашно и премеси съвсем кратко. Тестото остава леко лепкаво - не слагай много брашно.",
+        "Скрий паричката, увита в хартия за печене, оформи топка, притисни я леко и я разрежи на кръст с остър нож.",
+        "Намали фурната на 200 градуса, извади внимателно горещия съд, сложи питката и я покрий с капака.",
+        "Печи около 50 минути с капак и още 3-5 минути без капак, докато стане златиста.",
+        "Извади питката на решетка, покрий я с кърпа и изчакай поне половин час, преди да я разчупиш."
+      ],
+      "en": [
+        "Put the empty clay pot with its lid into the cold oven and set it to 230 degrees, top and bottom heat. This way the pot heats slowly and does not crack.",
+        "Mix 500 g of flour with the baking powder, 1/2 tsp of bicarbonate of soda, 1 tsp of salt and 1 tsp of sugar.",
+        "Pour 350 ml of sparkling water at room temperature, 5 tbsp of oil and 2 tbsp of vinegar into a large bowl.",
+        "Add the dry mixture to the liquids and stir with a spoon until it comes together into a soft dough.",
+        "Dust the worktop with about 80 g of flour and knead very briefly. The dough stays slightly sticky - do not add too much flour.",
+        "Hide the coin, wrapped in baking paper, shape a ball, press it lightly and cut a cross on top with a sharp knife.",
+        "Turn the oven down to 200 degrees, carefully take out the hot pot, put the loaf in and cover it with the lid.",
+        "Bake for about 50 minutes with the lid on and another 3-5 minutes without it, until golden.",
+        "Move the loaf to a rack, cover it with a towel and wait at least half an hour before breaking it."
+      ],
+      "nl": [
+        "Zet de lege aardewerken pot met deksel in de koude oven en stel die in op 230 graden, boven- en onderwarmte. Zo wordt de pot langzaam warm en barst hij niet.",
+        "Meng 500 g bloem met het bakpoeder, 1/2 tl baksoda, 1 tl zout en 1 tl suiker.",
+        "Doe 350 ml bruisend water op kamertemperatuur, 5 el olie en 2 el azijn in een grote kom.",
+        "Voeg het droge mengsel toe aan het vocht en roer met een lepel tot een zacht deeg.",
+        "Bestuif het werkblad met ongeveer 80 g bloem en kneed heel kort. Het deeg blijft iets plakkerig - voeg niet te veel bloem toe.",
+        "Verstop het muntje, in bakpapier gewikkeld, vorm een bal, druk die licht plat en snijd er met een scherp mes een kruis in.",
+        "Zet de oven op 200 graden, haal de hete pot er voorzichtig uit, leg het brood erin en doe het deksel erop.",
+        "Bak ongeveer 50 minuten met deksel en nog 3-5 minuten zonder, tot het brood goudbruin is.",
+        "Leg het brood op een rooster, dek het af met een doek en wacht minstens een half uur voor je het breekt."
+      ]
+    },
+    "rev": 1
+  },
+  {
     "id": "week3",
     "type": "week3",
     "placeholder": true,

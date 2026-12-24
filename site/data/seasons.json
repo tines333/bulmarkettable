@@ -2,26 +2,26 @@
   {
     "id": "badni-vecher", "from": "12-24", "to": "12-24",
     "label": {"bg": "Постен сет за Бъдни вечер", "en": "A meat-free box for Bulgarian Christmas Eve", "nl": "Een vleesloze box voor de Bulgaarse kerstavond"},
-    "sets": ["sarmi-kartofi", "raki", "chorba-bob-leshta", "piperki", "lyutika-chushki-domati"]
+    "sets": ["sarmi-kartofi", "sodena-pitka", "raki", "chorba-bob-leshta", "piperki", "lyutika-chushki-domati"]
   },
   {
     "id": "koledni-posti", "from": "11-15", "to": "12-23",
     "label": {"bg": "Постен сет за Коледните пости", "en": "A meat-free box for the Christmas fast", "nl": "Een vleesloze box voor de kerstvasten"},
-    "sets": ["sarmi-kartofi", "raki", "chorba-bob-leshta", "piperki", "lyutika-chushki-domati"]
+    "sets": ["sarmi-kartofi", "sodena-pitka", "raki", "chorba-bob-leshta", "piperki", "lyutika-chushki-domati"]
   },
   {
     "id": "veliki-posti", "easter_from": -48, "easter_to": -1,
     "label": {"bg": "Постен сет за Великите пости", "en": "A meat-free box for Lent", "nl": "Een vleesloze box voor de vastentijd"},
-    "sets": ["chorba-bob-leshta", "sarmi-kartofi", "raki", "piperki", "lyutika-chushki-domati"]
+    "sets": ["chorba-bob-leshta", "sarmi-kartofi", "raki", "piperki", "lyutika-chushki-domati", "sodena-pitka"]
   },
   {
     "id": "petrovi-posti", "easter_from": 57, "to": "06-28",
     "label": {"bg": "Постен сет за Петровите пости", "en": "A meat-free box for the St Peter's fast", "nl": "Een vleesloze box voor de Petrusvasten"},
-    "sets": ["lyutika-chushki-domati", "piperki", "chorba-bob-leshta", "sarmi-kartofi", "raki"]
+    "sets": ["lyutika-chushki-domati", "piperki", "chorba-bob-leshta", "sarmi-kartofi", "raki", "sodena-pitka"]
   },
   {
     "id": "bogorodichni-posti", "from": "08-01", "to": "08-14",
     "label": {"bg": "Постен сет за Богородичните пости", "en": "A meat-free box for the August fast", "nl": "Een vleesloze box voor de augustusvasten"},
-    "sets": ["lyutika-chushki-domati", "piperki", "chorba-bob-leshta", "sarmi-kartofi", "raki"]
+    "sets": ["lyutika-chushki-domati", "piperki", "chorba-bob-leshta", "sarmi-kartofi", "raki", "sodena-pitka"]
   }
 ]
