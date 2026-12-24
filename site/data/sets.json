@@ -623,6 +623,148 @@
     "rev": 1
   },
   {
+    "id": "raki",
+    "type": "single",
+    "product_id": 18396,
+    "price": 15.45,
+    "img": "assets/img/raki.webp",
+    "minutes": 90,
+    "meals": 2,
+    "portions": 3,
+    "weather": [
+      "cold",
+      "cool",
+      "rain"
+    ],
+    "recipe_url": "https://bulmarket24.nl/retsepti/raki-palneni-susheni-chushki/",
+    "title": {
+      "bg": "Раки - сушени чушки с ориз, булгур и кисело зеле",
+      "en": "Raki - dried peppers with rice, bulgur and sauerkraut",
+      "nl": "Raki - gedroogde paprika's met rijst, bulgur en zuurkool"
+    },
+    "intro": {
+      "bg": "Постно ястие за Бъдни вечер и за всеки зимен обяд - сладки сушени чушки, пълни с ориз, булгур, кисело зеле и джоджен, задушени бавно във фурната.",
+      "en": "A meat-free dish for Christmas Eve and any winter lunch - sweet dried peppers filled with rice, bulgur, sauerkraut and mint, slowly braised in the oven.",
+      "nl": "Een vleesloos gerecht voor kerstavond en elke winterse lunch - zoete gedroogde paprika's gevuld met rijst, bulgur, zuurkool en munt, langzaam gegaard in de oven."
+    },
+    "includes": [
+      {
+        "pid": 9602,
+        "qty": "80 g",
+        "price": 5.35,
+        "bg": "Сушени сладки чушки Био НЛ",
+        "en": "Bio NL dried sweet peppers",
+        "nl": "Bio NL gedroogde zoete paprika's"
+      },
+      {
+        "pid": 13470,
+        "qty": "1680 g",
+        "price": 4.05,
+        "bg": "Рязано кисело зеле",
+        "en": "Shredded sauerkraut",
+        "nl": "Gesneden zuurkool"
+      },
+      {
+        "pid": 17504,
+        "qty": "500 g",
+        "price": 1.5,
+        "bg": "Ориз Фамилекс",
+        "en": "Familex rice",
+        "nl": "Familex rijst"
+      },
+      {
+        "pid": 18408,
+        "qty": "500 g",
+        "price": 1.8,
+        "bg": "Булгур ИзИ",
+        "en": "IZZI bulgur",
+        "nl": "IZZI bulgur"
+      },
+      {
+        "pid": 1374,
+        "qty": "1 kg",
+        "price": 1.75,
+        "bg": "Лук",
+        "en": "Onions",
+        "nl": "Uien"
+      },
+      {
+        "pid": 3235,
+        "qty": "10 g",
+        "price": 0.45,
+        "bg": "Джоджен сушен",
+        "en": "Dried mint",
+        "nl": "Gedroogde munt"
+      },
+      {
+        "pid": 3220,
+        "qty": "10 g",
+        "price": 0.55,
+        "bg": "Черен пипер млян",
+        "en": "Ground black pepper",
+        "nl": "Gemalen zwarte peper"
+      }
+    ],
+    "needs": [
+      {
+        "bg": "Сол",
+        "en": "Salt",
+        "nl": "Zout"
+      },
+      {
+        "bg": "Олио - 4 с.л.",
+        "en": "Oil - 4 tbsp",
+        "nl": "Olie - 4 el"
+      },
+      {
+        "bg": "Малко брашно за овалване",
+        "en": "A little flour for dusting",
+        "nl": "Een beetje bloem om te bestuiven"
+      },
+      {
+        "bg": "1 суха люта чушка (по желание)",
+        "en": "1 dried hot pepper (optional)",
+        "nl": "1 gedroogde hete peper (optioneel)"
+      }
+    ],
+    "steps": {
+      "bg": [
+        "Накисни чушките в топла вода за 10-15 минути, за да омекнат. Не изхвърляй водата.",
+        "Нарежи на ситно 2 глави лук и го запържи в олиото.",
+        "Отцеди около 500 г зеле и запази сока. Остави настрана няколко шепи, а останалото нарежи на ситно и го добави при лука.",
+        "Когато зелето се позапържи, сложи 200 г ориз и 100 г булгур и налей 1 чаена чаша вода.",
+        "Подправи с 1 ч.л. джоджен, черен пипер и ситно нарязана люта чушка по желание. Опитай, преди да посолиш - зелето е солено. Свали от котлона, щом водата попие.",
+        "Напълни чушките с плънката и потопи отворите им в брашно.",
+        "Застели дъното на тенджера, подходяща за фурна, с отделеното зеле и нареди чушките отгоре.",
+        "Залей със 150 мл зелев сок и с част от водата от чушките, колкото да ги покрие. Ако остане плънка, сложи я между чушките.",
+        "Похлупи и печи около 1 час на 200 градуса с вентилатор, докато течността попие."
+      ],
+      "en": [
+        "Soak the peppers in warm water for 10-15 minutes to soften. Don't throw the water away.",
+        "Finely chop 2 onions and fry them in the oil.",
+        "Drain about 500 g of sauerkraut and keep the juice. Set a few handfuls aside, finely chop the rest and add it to the onions.",
+        "Once the sauerkraut has fried a little, add 200 g of rice and 100 g of bulgur and pour in 1 cup of water.",
+        "Season with 1 tsp of mint, black pepper and, if you like, a finely chopped hot pepper. Taste before adding salt - the sauerkraut is salty. Take off the heat once the water is absorbed.",
+        "Stuff the peppers with the filling and dip the open ends in flour.",
+        "Line the bottom of an ovenproof pot with the reserved sauerkraut and arrange the peppers on top.",
+        "Pour over 150 ml of sauerkraut juice and some of the pepper water, just enough to cover them. If any filling is left, tuck it between the peppers.",
+        "Cover and bake for about 1 hour at 200 degrees with the fan on, until the liquid is absorbed."
+      ],
+      "nl": [
+        "Week de paprika's 10-15 minuten in warm water tot ze zacht zijn. Gooi het water niet weg.",
+        "Snijd 2 uien fijn en fruit ze in de olie.",
+        "Laat ongeveer 500 g zuurkool uitlekken en bewaar het sap. Houd een paar handen apart, snijd de rest fijn en voeg die toe aan de uien.",
+        "Als de zuurkool even heeft gebakken, voeg je 200 g rijst en 100 g bulgur toe en giet je er 1 kopje water bij.",
+        "Breng op smaak met 1 tl munt, zwarte peper en eventueel een fijngesneden hete peper. Proef voordat je zout toevoegt - zuurkool is al zout. Haal van het vuur zodra het water is opgenomen.",
+        "Vul de paprika's met de vulling en doop de open kant in bloem.",
+        "Bedek de bodem van een ovenvaste pan met de apart gehouden zuurkool en leg de paprika's erop.",
+        "Giet er 150 ml zuurkoolsap en een deel van het weekwater bij, net genoeg om ze te bedekken. Vulling over? Stop die tussen de paprika's.",
+        "Doe het deksel erop en bak ongeveer 1 uur op 200 graden (hetelucht), tot het vocht is opgenomen."
+      ]
+    },
+    "rev": 1
+  },
+  {
     "id": "week3",
     "type": "week3",
     "placeholder": true,
