@@ -768,7 +768,7 @@
     "id": "sarmi-kartofi",
     "type": "single",
     "product_id": 18413,
-    "price": 17.3,
+    "price": 17.55,
     "img": "assets/img/sarmi-kartofi.webp",
     "minutes": 75,
     "meals": 2,
@@ -778,6 +778,7 @@
       "cool",
       "rain"
     ],
+    "recipe_url": "https://bulmarket24.nl/retsepti/postni-sarmi-s-kartofi/",
     "title": {
       "bg": "Постни сърми с картофи",
       "en": "Meat-free cabbage rolls with potatoes (sarmi)",
@@ -838,6 +839,14 @@
         "nl": "Gedroogde dille"
       },
       {
+        "pid": 3233,
+        "qty": "10 g",
+        "price": 0.25,
+        "bg": "Чесън на прах",
+        "en": "Garlic powder",
+        "nl": "Knoflookpoeder"
+      },
+      {
         "pid": 3226,
         "qty": "10 g",
         "price": 0.55,
@@ -871,11 +880,6 @@
         "nl": "2 wortels"
       },
       {
-        "bg": "3 скилидки чесън",
-        "en": "3 cloves of garlic",
-        "nl": "3 teentjes knoflook"
-      },
-      {
         "bg": "1 с.л. захар",
         "en": "1 tbsp sugar",
         "nl": "1 el suiker"
@@ -890,8 +894,8 @@
       "bg": [
         "Изплакни зелевите листа. Ако са много солени, накисни ги за 15-20 минути в студена вода и ги отцеди. Изрежи дебелата жилка.",
         "Обели картофите, нарежи ги на малки кубчета и ги свари до полуготовност. Отцеди ги, преди да са се разкашкали.",
-        "Нарежи на ситно 2 глави лук и чесъна, настържи морковите и запържи всичко в 3 с.л. олио, докато омекне.",
-        "Добави 200 г от печената капия на ивици, 2 ч.л. копър, 1 ч.л. кимион и черен пипер. Ако имаш царевица и индийско орехче, сложи и тях.",
+        "Нарежи на ситно 2 глави лук, настържи морковите и запържи всичко в 3 с.л. олио, докато омекне.",
+        "Добави 200 г от печената капия на ивици, 2 ч.л. копър, 1 ч.л. чесън на прах, 1 ч.л. кимион и черен пипер. Ако имаш царевица и индийско орехче, сложи и тях.",
         "Смеси зеленчуците с картофите и още 2 с.л. олио. Опитай и посоли леко - листата са солени.",
         "Сложи по 2-3 с.л. плънка на всеки лист, завий сърмите и ги нареди в тава една до друга.",
         "Разбъркай доматеното пюре с 500 мл топла вода, захарта, 2 с.л. олио и малко черен пипер и залей сърмите.",
@@ -900,8 +904,8 @@
       "en": [
         "Rinse the cabbage leaves. If they are very salty, soak them in cold water for 15-20 minutes and drain. Trim away the thick rib.",
         "Peel the potatoes, cut them into small cubes and boil until half-cooked. Drain them before they turn mushy.",
-        "Finely chop 2 onions and the garlic, grate the carrots and fry everything in 3 tbsp of oil until soft.",
-        "Add 200 g of the roasted peppers cut into strips, 2 tsp of dill, 1 tsp of cumin and black pepper. Add the sweetcorn and nutmeg too, if using.",
+        "Finely chop 2 onions, grate the carrots and fry everything in 3 tbsp of oil until soft.",
+        "Add 200 g of the roasted peppers cut into strips, 2 tsp of dill, 1 tsp of garlic powder, 1 tsp of cumin and black pepper. Add the sweetcorn and nutmeg too, if using.",
         "Mix the vegetables with the potatoes and another 2 tbsp of oil. Taste and salt lightly - the leaves are salty.",
         "Put 2-3 tbsp of filling on each leaf, roll them up and arrange them side by side in a baking dish.",
         "Mix the tomato purée with 500 ml of warm water, the sugar, 2 tbsp of oil and a little black pepper and pour it over the rolls.",
@@ -910,15 +914,15 @@
       "nl": [
         "Spoel de koolbladeren af. Zijn ze erg zout, week ze dan 15-20 minuten in koud water en laat ze uitlekken. Snijd de dikke nerf weg.",
         "Schil de aardappelen, snijd ze in kleine blokjes en kook ze halfgaar. Giet ze af voordat ze uit elkaar vallen.",
-        "Snijd 2 uien en de knoflook fijn, rasp de wortels en fruit alles zacht in 3 el olie.",
-        "Voeg 200 g van de geroosterde paprika in reepjes toe, met 2 tl dille, 1 tl komijn en zwarte peper. Gebruik je maïs en nootmuskaat, doe die er dan ook bij.",
+        "Snijd 2 uien fijn, rasp de wortels en fruit alles zacht in 3 el olie.",
+        "Voeg 200 g van de geroosterde paprika in reepjes toe, met 2 tl dille, 1 tl knoflookpoeder, 1 tl komijn en zwarte peper. Gebruik je maïs en nootmuskaat, doe die er dan ook bij.",
         "Meng de groenten met de aardappelen en nog 2 el olie. Proef en voeg weinig zout toe - de bladeren zijn al zout.",
         "Leg 2-3 el vulling op elk blad, rol ze op en leg ze naast elkaar in een ovenschaal.",
         "Meng de tomatenpuree met 500 ml warm water, de suiker, 2 el olie en wat zwarte peper en giet dit over de rolletjes.",
         "Bak ongeveer 40 minuten op 200 graden (hetelucht). Serveer warm."
       ]
     },
-    "rev": 1
+    "rev": 2
   },
   {
     "id": "week3",
