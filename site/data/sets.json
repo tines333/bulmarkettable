@@ -1070,6 +1070,150 @@
     "rev": 2
   },
   {
+    "id": "lozovi-sarmi",
+    "type": "single",
+    "product_id": 18438,
+    "price": 9.4,
+    "img": "assets/img/lozovi-sarmi.webp",
+    "minutes": 90,
+    "meals": 2,
+    "portions": 4,
+    "weather": [
+      "cool",
+      "mild",
+      "rain"
+    ],
+    "recipe_url": "https://bulmarket24.nl/retsepti/postni-lozovi-sarmi/",
+    "title": {
+      "bg": "Постни лозови сърми",
+      "en": "Meat-free stuffed vine leaves",
+      "nl": "Gevulde wijnbladeren zonder vlees"
+    },
+    "intro": {
+      "bg": "Лозови листа с ориз, стафиди, орехи и праз, сварени бавно с лимон - постно ястие за Бъдни вечер, което на другия ден е още по-вкусно.",
+      "en": "Vine leaves filled with rice, raisins, walnuts and leek, cooked slowly with lemon - a meat-free dish for Christmas Eve that tastes even better the next day.",
+      "nl": "Wijnbladeren gevuld met rijst, rozijnen, walnoten en prei, langzaam gegaard met citroen - een gerecht zonder vlees voor kerstavond, dat de volgende dag nog lekkerder is."
+    },
+    "includes": [
+      {
+        "pid": 9675,
+        "qty": "680 g",
+        "price": 3.9,
+        "bg": "Лозови листа Попа",
+        "en": "Popa vine leaves",
+        "nl": "Popa wijnbladeren"
+      },
+      {
+        "pid": 7692,
+        "qty": "500 g",
+        "price": 1.6,
+        "bg": "Ориз Бисерен Кръстев",
+        "en": "Krastev Biseren rice",
+        "nl": "Krastev Biseren rijst"
+      },
+      {
+        "pid": 1374,
+        "qty": "1 kg",
+        "price": 1.75,
+        "bg": "Лук",
+        "en": "Onions",
+        "nl": "Uien"
+      },
+      {
+        "pid": 3235,
+        "qty": "10 g",
+        "price": 0.45,
+        "bg": "Джоджен сушен",
+        "en": "Dried mint",
+        "nl": "Gedroogde munt"
+      },
+      {
+        "pid": 4220,
+        "qty": "50 g",
+        "price": 1.15,
+        "bg": "Червен пипер сладък",
+        "en": "Sweet paprika",
+        "nl": "Zoete paprikapoeder"
+      },
+      {
+        "pid": 3220,
+        "qty": "10 g",
+        "price": 0.55,
+        "bg": "Черен пипер млян",
+        "en": "Ground black pepper",
+        "nl": "Gemalen zwarte peper"
+      }
+    ],
+    "needs": [
+      {
+        "bg": "Стафиди - 100 г",
+        "en": "Raisins - 100 g",
+        "nl": "Rozijnen - 100 g"
+      },
+      {
+        "bg": "Орехи - 100 г",
+        "en": "Walnuts - 100 g",
+        "nl": "Walnoten - 100 g"
+      },
+      {
+        "bg": "Праз - 1 стрък (250-300 г)",
+        "en": "Leek - 1 stalk (250-300 g)",
+        "nl": "Prei - 1 stuk (250-300 g)"
+      },
+      {
+        "bg": "Лимон - 1 брой",
+        "en": "Lemon - 1",
+        "nl": "Citroen - 1"
+      },
+      {
+        "bg": "Зехтин или олио - 100 мл",
+        "en": "Olive oil or sunflower oil - 100 ml",
+        "nl": "Olijfolie of zonnebloemolie - 100 ml"
+      },
+      {
+        "bg": "Сол",
+        "en": "Salt",
+        "nl": "Zout"
+      }
+    ],
+    "steps": {
+      "bg": [
+        "Изплакни лозовите листа с топла вода и ги отцеди. Ако са много солени, накисни ги за 10-15 минути. Изрежи твърдите дръжки.",
+        "Нарежи на ситно 1 голяма глава лук и праза. Сложи ги в широка тенджера с 3 с.л. зехтин и щипка сол, добави малко топла вода и ги задуши под капак, докато омекнат.",
+        "Нарежи орехите на едро. Измий 250 г ориз и го отцеди.",
+        "Добави при лука 1-2 с.л. зехтин, ориза, орехите и стафидите. Посоли, сложи черен пипер и запържи за няколко минути на умерен огън.",
+        "Разбъркай с 1 ч.л. червен пипер и 1 с.л. джоджен и веднага налей около 300 мл гореща вода. Остави на тих огън 3-4 минути, докато оризът поеме водата. Опитай на сол и охлади 10 минути.",
+        "Сложи по около 1 с.л. плънка върху грапавата страна на листа, прибери краищата и завий - не много стегнато, защото оризът ще набъбне.",
+        "Намажи дъното на тенджерата с малко зехтин и нареди сърмите плътно една до друга, в 2 реда. Между редовете и отгоре сложи резенчета лимон.",
+        "Налей около 375 мл гореща вода, притисни сърмите с обърната чиния и сложи капака. Готви на много тих огън около 40 минути, докато поемат почти цялата течност.",
+        "Остави ги да се охладят, преди да ги поднесеш. На следващия ден са още по-вкусни."
+      ],
+      "en": [
+        "Rinse the vine leaves in warm water and drain them. If they are very salty, soak them for 10-15 minutes. Cut off the tough stems.",
+        "Finely chop 1 large onion and the leek. Put them in a wide pot with 3 tbsp of oil and a pinch of salt, add a little warm water and cook them with the lid on until soft.",
+        "Roughly chop the walnuts. Rinse 250 g of rice and drain it.",
+        "Add 1-2 tbsp of oil, the rice, the walnuts and the raisins to the onion. Season with salt and black pepper and fry for a few minutes over a medium heat.",
+        "Stir in 1 tsp of paprika and 1 tbsp of mint and pour in about 300 ml of hot water straight away. Leave over a low heat for 3-4 minutes until the rice has taken up the water. Check the salt and let it cool for 10 minutes.",
+        "Put about 1 tbsp of filling on the rough side of each leaf, fold in the sides and roll up - not too tightly, because the rice will swell.",
+        "Grease the bottom of the pot with a little oil and arrange the rolls close together in 2 layers. Put lemon slices between the layers and on top.",
+        "Pour in about 375 ml of hot water, weigh the rolls down with an upturned plate and put the lid on. Cook over a very low heat for about 40 minutes, until almost all the liquid has been taken up.",
+        "Let them cool before serving. They taste even better the next day."
+      ],
+      "nl": [
+        "Spoel de wijnbladeren af met warm water en laat ze uitlekken. Zijn ze erg zout, laat ze dan 10-15 minuten weken. Snijd de harde steeltjes eraf.",
+        "Snijd 1 grote ui en de prei fijn. Doe ze in een brede pan met 3 el olie en een snufje zout, voeg een beetje warm water toe en stoof ze met het deksel erop zacht.",
+        "Hak de walnoten grof. Spoel 250 g rijst af en laat uitlekken.",
+        "Voeg 1-2 el olie, de rijst, de walnoten en de rozijnen toe aan de ui. Breng op smaak met zout en zwarte peper en bak een paar minuten op middelhoog vuur.",
+        "Roer er 1 tl paprikapoeder en 1 el munt door en giet er meteen ongeveer 300 ml heet water bij. Laat 3-4 minuten op laag vuur staan tot de rijst het water heeft opgenomen. Proef op zout en laat 10 minuten afkoelen.",
+        "Leg ongeveer 1 el vulling op de ruwe kant van elk blad, vouw de zijkanten naar binnen en rol op - niet te strak, want de rijst zet uit.",
+        "Vet de bodem van de pan in met een beetje olie en leg de rolletjes dicht tegen elkaar in 2 lagen. Leg schijfjes citroen ertussen en erop.",
+        "Giet er ongeveer 375 ml heet water bij, leg een omgekeerd bord op de rolletjes en doe het deksel erop. Laat ongeveer 40 minuten op heel laag vuur garen, tot bijna al het vocht is opgenomen.",
+        "Laat ze afkoelen voor je ze serveert. De volgende dag zijn ze nog lekkerder."
+      ]
+    },
+    "rev": 1
+  },
+  {
     "id": "week3",
     "type": "week3",
     "placeholder": true,
