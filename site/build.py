@@ -110,6 +110,15 @@ def photo(s, T, cls="ph"):
     return f'<div class="{cls}">{e(T["photo_soon"])}</div>'
 
 
+def need_link(n, lang):
+    """Връзка към продукт в bulmarket24.nl до ред от „Какво ще ти трябва“ (не влиза в сета и в цената)."""
+    k = n.get("link")
+    if not k:
+        return ""
+    url = k["url"] if lang == "bg" else k["url"].replace("/produkt/", "/en/product/")
+    return f' - <a href="{e(url)}" target="_blank" rel="noopener">{e(k[lang])}</a>'
+
+
 def set_section(s, T, lang, first):
     facts = T["meals"].format(m=s["meals"], p=s["portions"])
     # един и същ продукт няколко пъти в „includes“ (за по-голям сет) се показва на един ред: „2 × 1 kg“
@@ -117,7 +126,7 @@ def set_section(s, T, lang, first):
     for i in s["includes"]:
         grp.setdefault(i.get("pid") or id(i), []).append(i)
     inc = "".join(f'<li>{e(g[0][lang])} <small>{e((f"{len(g)} × " if len(g) > 1 else "") + g[0]["qty"])}</small></li>' for g in grp.values())
-    needs = "".join(f"<li>{e(n[lang])}</li>" for n in s["needs"])
+    needs = "".join(f"<li>{e(n[lang])}{need_link(n, lang)}</li>" for n in s["needs"])
     steps = "".join(f"<li>{e(x)}</li>" for x in s["steps"][lang])
     return f'''
 <section class="set{' on' if first else ''}" id="set-{s["id"]}" data-type="{s["type"]}" data-weather="{' '.join(s.get("weather", []))}">

@@ -1018,7 +1018,13 @@
       {
         "bg": "Глинен съд с капак или тенджера за фурна",
         "en": "A clay pot with a lid or an ovenproof casserole",
-        "nl": "Een aardewerken pot met deksel of een ovenvaste pan"
+        "nl": "Een aardewerken pot met deksel of een ovenvaste pan",
+        "link": {
+          "url": "https://bulmarket24.nl/produkt/gyuvech-glinen-2-litara/",
+          "bg": "Глинен гювеч 2,5 литра в BulMarket",
+          "en": "Clay pot, 2.5 litres, at BulMarket",
+          "nl": "Aardewerken pot van 2,5 liter bij BulMarket"
+        }
       },
       {
         "bg": "Паричка за късмет (по желание)",
@@ -1061,7 +1067,7 @@
         "Leg het brood op een rooster, dek het af met een doek en wacht minstens een half uur voor je het breekt."
       ]
     },
-    "rev": 1
+    "rev": 2
   },
   {
     "id": "week3",

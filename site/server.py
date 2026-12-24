@@ -188,6 +188,9 @@ def clean_item(it, need_pid, name):
             out["price"] = 0.0
     elif need_pid:
         raise Bad(name + ": няма избран продукт от магазина")
+    k = it.get("link")  # връзка към продукт в магазина (само „Какво ще ти трябва“) – пази се при запис от админа
+    if isinstance(k, dict) and not need_pid and str(k.get("url", "")).startswith("https://bulmarket24.nl/"):
+        out["link"] = {x: s_(k.get(x, ""), 300, f"{name} (връзка)") for x in ("url", *LANGS)}
     return out
 
 
