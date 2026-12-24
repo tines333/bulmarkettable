@@ -4,7 +4,7 @@
 # Превод BG → EN/NL: с ANTHROPIC_API_KEY – Claude (официалният SDK anthropic), без него – MyMemory.
 FROM python:3.12-alpine
 WORKDIR /app
-RUN pip install --no-cache-dir anthropic
+RUN pip install --no-cache-dir anthropic maxminddb
 COPY site/ /app/
 ENV PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8 DATA_DIR=/data PORT=80
 EXPOSE 80

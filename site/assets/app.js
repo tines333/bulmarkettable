@@ -17,8 +17,10 @@ function feelOf(t){return t<10?'cold':t<18?'cool':'warm'}
 /* ---------- живи цени на сетовете от bulmarket24 (сборът на продуктите и −5%) ---------- */
 const fmt=v=>{const s=(+v).toFixed(2);return (T.html_lang==='en'?s:s.replace('.',','))+' €'};
 const qtyOf=a=>+((a.closest('.buy')||document).querySelector('.qty span')||{textContent:1}).textContent||1;
+const stock={}; // product_id → наличен ли е сетът
 fetch('https://bulmarket24.nl/wp-json/bmt/v1/sets').then(r=>r.json()).then(L=>{
   Object.entries(L||{}).forEach(([pid,c])=>{
+    stock[pid]=c.in_stock;
     $$(`[data-reg="${pid}"]`).forEach(e=>e.textContent=fmt(c.regular));
     $$(`[data-sale="${pid}"]`).forEach(e=>e.textContent=fmt(c.sale));
     $$(`a.order[data-pid="${pid}"]`).forEach(a=>{
@@ -27,10 +29,43 @@ fetch('https://bulmarket24.nl/wp-json/bmt/v1/sets').then(r=>r.json()).then(L=>{
     });
     $$(`button.addcart[data-pid="${pid}"]`).forEach(b=>b.hidden=!c.in_stock);
   });
+  suggest();
 }).catch(()=>{});
 
 /* ---------- сетът, който се показва горе, и колонката „Още сетове“ вдясно ---------- */
 let filter='all', current=($('.set.on')||{id:'set-'}).id.slice(4);
+let feelNow=null, rainNow=false, touched=!!location.hash; // touched: човекът сам е избрал сет – не му го сменяме
+
+/* Период с традиционни ястия (site/data/seasons.json): дати ММ-ДД или дни спрямо православния Великден. Проба: ?d=2027-03-20 */
+const NOW=/^\d{4}-\d\d-\d\d$/.test(Q.get('d')||'')?new Date(Q.get('d')+'T12:00'):new Date();
+function season(d){
+  const y=d.getFullYear(),day=new Date(y,d.getMonth(),d.getDate()).getTime();
+  const D=(19*(y%19)+15)%30,E=(2*(y%4)+4*(y%7)-D+34)%7,n=D+E+114; // юлиански Великден + 13 дни
+  const eas=k=>new Date(y,Math.floor(n/31)-1,n%31+1+13+k).getTime(), md=x=>new Date(y,+x.slice(0,2)-1,+x.slice(3)).getTime();
+  return (T.seasons||[]).find(s=>day>=(s.from?md(s.from):eas(s.easter_from))&&day<=(s.to?md(s.to):eas(s.easter_to)))||null;
+}
+const SEASON=season(NOW), inSeason=id=>SEASON?SEASON.sets.indexOf(id):-1;
+if(SEASON)$$('.set').forEach(s=>{if(inSeason(s.id.slice(4))>=0)s.querySelector('.kicker').textContent=SEASON.label});
+
+const setOf=id=>document.getElementById('set-'+id);
+const inStock=id=>{const a=setOf(id)&&setOf(id).querySelector('a.order');if(!a)return false;const v=stock[a.dataset.pid];return v===undefined?!a.getAttribute('aria-disabled'):v};
+const fits=id=>feelNow&&(setOf(id).dataset.weather||'').split(' ').some(w=>w===feelNow||(rainNow&&w==='rain'));
+/* първо сетовете за периода, после наличните, после тези за времето; накрая досегашният ред */
+function ranked(ids){
+  const key=(id,i)=>{if(!setOf(id))return[2,0,0,i];const s=inSeason(id);return[s>=0?0:1,inStock(id)?0:1,fits(id)?0:1,s>=0?s:i]};
+  return ids.map((id,i)=>[id,key(id,i)]).sort((a,b)=>{for(let k=0;k<4;k++)if(a[1][k]!==b[1][k])return a[1][k]-b[1][k];return 0}).map(x=>x[0]);
+}
+const RAIL=[...$$('.mini')].map(m=>m.dataset.id);
+function suggest(){
+  const box=$('.minis');
+  ranked(RAIL).forEach(id=>box.appendChild(box.querySelector(`.mini[data-id="${id}"]`)));
+  if(!touched){
+    const ids=ranked([...$$('.set')].filter(s=>filter==='all'||s.dataset.type===filter).map(s=>s.id.slice(4)));
+    const id=ids.find(inStock)||ids[0];
+    if(id)showSet(id);
+  }
+  updRail();
+}
 function updRail(){
   let n=0;
   $$('.mini').forEach(m=>{
@@ -45,11 +80,6 @@ function showSet(id,scroll){
   current=id; updRail();
   if(scroll)($('main>.tabs')||el).scrollIntoView({behavior:'smooth',block:'start'});
 }
-function pickByWeather(feel,rain){
-  const sets=[...$$('.set')].filter(s=>filter==='all'||s.dataset.type===filter);
-  const m=sets.find(s=>(s.dataset.weather||'').split(' ').includes(rain?'rain':feel))||sets[0];
-  if(m&&!location.hash)showSet(m.id.slice(4));
-}
 
 function applyWeather(d){
   const c=d.current;
@@ -63,11 +93,29 @@ function applyWeather(d){
     const day=i?T.days[new Date(x+'T12:00').getDay()]:T.today;
     return `<div><div>${day}</div><div class="ic">${wxKey(d.daily.weather_code[i],1)[0]}</div><div><b>${Math.round(d.daily.temperature_2m_max[i])}°</b> / ${Math.round(d.daily.temperature_2m_min[i])}°</div><div style="opacity:.75">💧${d.daily.precipitation_probability_max[i]??0}%</div></div>`;
   }).join('');
-  pickByWeather(feel,k==='rain'||k==='storm');
+  feelNow=feel;rainNow=k==='rain'||k==='storm';suggest();
   if(window.BMTSky)BMTSky.set(k);
 }
-fetch(`https://api.open-meteo.com/v1/forecast?latitude=${DEFAULT.lat}&longitude=${DEFAULT.lon}&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe/Amsterdam`)
+/* Времето е за мястото на посетителя: сървърът го намира по IP (/api/where, в собствена база), иначе Айндховен.
+   С „Точното ми място“ човекът може да разреши GPS – тогава координатите отиват само към прогнозата. */
+const loadWx=p=>fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto`)
 .then(r=>r.json()).then(applyWeather).catch(()=>{$('#wxNow').textContent=T.wx_error});
+let gps=false;
+function useGps(){
+  navigator.geolocation.getCurrentPosition(g=>{
+    gps=true;$('#wxCity').textContent=T.wx_here;$('#wxGps').hidden=true;
+    loadWx({lat:g.coords.latitude.toFixed(2),lon:g.coords.longitude.toFixed(2)});
+  },()=>{$('#wxGps').hidden=true},{maximumAge:18e5,timeout:1e4});
+}
+const ctl=new AbortController();setTimeout(()=>ctl.abort(),2500);
+fetch('/api/where?lang='+T.html_lang,{signal:ctl.signal}).then(r=>r.json()).catch(()=>({})).then(p=>{
+  if(gps)return;
+  if(p.lat!=null){$('#wxCity').textContent=p.city||T.wx_here;loadWx(p)}else loadWx(DEFAULT);
+});
+if(navigator.geolocation){
+  $('#wxGps').hidden=false;$('#wxGps').addEventListener('click',useGps);
+  if(navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(s=>{if(s.state==='granted')useGps()}).catch(()=>{});
+}
 
 $$('.qty').forEach(q=>{
   const n=q.querySelector('span'),a=q.closest('.buy').querySelector('a.order');
@@ -88,12 +136,13 @@ $$('.tabs button').forEach(b=>b.addEventListener('click',()=>{
   updRail();
 }));
 
-const open=(e,id)=>{e.preventDefault();history.replaceState(null,'','#'+id);showSet(id,true)};
+const open=(e,id)=>{e.preventDefault();touched=true;history.replaceState(null,'','#'+id);showSet(id,true)};
 $$('.g a.view').forEach(a=>a.addEventListener('click',e=>open(e,a.dataset.id)));
 $$('.mini:not(.soon)').forEach(a=>a.addEventListener('click',e=>open(e,a.dataset.id)));
 $$('.mini.soon').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
-if(location.hash&&document.getElementById('set-'+location.hash.slice(1)))showSet(location.hash.slice(1));
-else updRail();
+if(location.hash&&setOf(location.hash.slice(1)))showSet(location.hash.slice(1));
+else touched=false;
+suggest();
 /* ?f=single / week3 / week4 - идва от табовете на „Ако не ви се готви“ */
 const f0=Q.get('f'),fb=f0&&document.querySelector(`.tabs button[data-f="${f0}"]`);
 if(fb)fb.click();

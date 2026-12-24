@@ -10,6 +10,8 @@
     "wx_error": "Времето не се зареди",
     "wx_now": "В момента времето отвън е {t} °C, {txt}",
     "city": "Айндховен",
+    "wx_here": "Твоето място",
+    "wx_gps": "Точното ми място",
     "today": "Днес",
     "days": [
       "Нд",
@@ -103,6 +105,8 @@
     "wx_error": "Couldn't load the weather",
     "wx_now": "Right now it's {t} °C outside, {txt}",
     "city": "Eindhoven",
+    "wx_here": "Your location",
+    "wx_gps": "Use my exact location",
     "today": "Today",
     "days": [
       "Sun",
@@ -196,6 +200,8 @@
     "wx_error": "Het weer kon niet worden geladen",
     "wx_now": "Op dit moment is het buiten {t} °C, {txt}",
     "city": "Eindhoven",
+    "wx_here": "Jouw locatie",
+    "wx_gps": "Mijn exacte locatie",
     "today": "Vandaag",
     "days": [
       "Zo",

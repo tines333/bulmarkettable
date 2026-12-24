@@ -10,7 +10,7 @@
 
 Данни: DATA_DIR (/data – том в EasyPanel): sets.json + history/ (копие преди всеки запис).
 """
-import html as htmlmod, hashlib, hmac, json, os, re, shutil, subprocess, sys, tempfile, threading, time
+import gzip, html as htmlmod, hashlib, hmac, ipaddress, json, os, re, shutil, subprocess, sys, tempfile, threading, time
 import urllib.parse, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -381,6 +381,77 @@ def client_ip(h):
             or h.client_address[0])
 
 
+# ---------- къде е посетителят: за времето на началната страница ----------
+# Базата DB-IP City Lite (безплатна, CC BY 4.0 – затова е линкът във футъра) се тегли веднъж месечно в /data/geo.mmdb.
+# IP адресът се търси само тук, на нашия сървър: не се пази и не се праща на никого.
+GEO_FILE = DATA / "geo.mmdb"
+geo = {"db": None, "names": {}}
+
+
+def geo_loop():
+    try:
+        import maxminddb
+    except ImportError:
+        return log("geo: няма maxminddb – времето остава за Айндховен")
+    while True:
+        try:
+            if geo["db"] is None and GEO_FILE.exists():
+                geo["db"] = maxminddb.open_database(str(GEO_FILE), maxminddb.MODE_MMAP)
+            if not GEO_FILE.exists() or time.time() - GEO_FILE.stat().st_mtime > 32 * 86400:
+                now = time.gmtime()
+                months = [(now.tm_year, now.tm_mon), (now.tm_year - (now.tm_mon == 1), now.tm_mon - 1 or 12)]
+                tmp = Path(str(GEO_FILE) + ".tmp")
+                for y, m in months:
+                    try:
+                        req = urllib.request.Request(f"https://download.db-ip.com/free/dbip-city-lite-{y}-{m:02d}.mmdb.gz",
+                                                     headers={"User-Agent": UA})
+                        with urllib.request.urlopen(req, timeout=60) as r, gzip.GzipFile(fileobj=r) as g, open(tmp, "wb") as f:
+                            shutil.copyfileobj(g, f, 1 << 20)
+                        maxminddb.open_database(str(tmp), maxminddb.MODE_MMAP).close()
+                        os.replace(tmp, GEO_FILE)
+                        geo["db"] = maxminddb.open_database(str(GEO_FILE), maxminddb.MODE_MMAP)
+                        log(f"geo: базата за {y}-{m:02d} е заредена")
+                        break
+                    except Exception as ex:
+                        log("geo: не се изтегли", y, m, repr(ex)[:200])
+        except Exception as ex:
+            log("geo error", repr(ex)[:200])
+        time.sleep(12 * 3600 if geo["db"] else 1800)
+
+
+def city_name(city, cc, lat, lon, lang):
+    """Името на града на езика на страницата (Open-Meteo, пази се в паметта); при неуспех – както е в базата."""
+    k = (city, cc, lang)
+    if k not in geo["names"]:
+        if len(geo["names"]) > 5000:
+            geo["names"].clear()
+        try:
+            q = urllib.parse.urlencode({"name": city, "count": 5, "language": lang, "countryCode": cc})
+            req = urllib.request.Request("https://geocoding-api.open-meteo.com/v1/search?" + q, headers={"User-Agent": UA})
+            res = json.loads(urllib.request.urlopen(req, timeout=2).read().decode("utf-8")).get("results") or []
+            near = [r for r in res if abs(r["latitude"] - lat) < .5 and abs(r["longitude"] - lon) < .7]
+            geo["names"][k] = near[0]["name"] if near else city
+        except Exception:
+            return city
+    return geo["names"][k]
+
+
+def where(h, lang):
+    ips = h.headers.get("X-Forwarded-For", "").split(",") + [h.headers.get("X-Real-Ip") or "", h.client_address[0]]
+    for ip in ips:
+        try:
+            if not ipaddress.ip_address(ip.strip()).is_global:
+                continue
+            r = geo["db"].get(ip.strip()) or {}
+            lat, lon = round(r["location"]["latitude"], 2), round(r["location"]["longitude"], 2)
+        except Exception:
+            continue
+        city = re.sub(r"\s*\(.*", "", r.get("city", {}).get("names", {}).get("en", ""))
+        cc = r.get("country", {}).get("iso_code", "")
+        return {"lat": lat, "lon": lon, "city": city_name(city, cc, lat, lon, lang) if city else ""}
+    return {}
+
+
 CT = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "application/javascript; charset=utf-8",
       ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
       ".png": "image/png", ".webp": "image/webp", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml",
@@ -687,6 +758,9 @@ class H(BaseHTTPRequestHandler):
         q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
         if path == "/api/sets":
             return self.api_sets()
+        if path == "/api/where":
+            lang = q.get("lang", ["bg"])[0]
+            return self.json(200, where(self, lang if lang in LANGS else "bg"))
         if path == "/api/agent":
             return self.json(200, {"on": bool(os.environ.get("ANTHROPIC_API_KEY"))})
         if path == "/api/shop-agent":
@@ -892,6 +966,7 @@ def main():
                 log("first build error", ex); time.sleep(10)
     threading.Thread(target=first_build, daemon=True).start()
     threading.Thread(target=rebuild_loop, daemon=True).start()
+    threading.Thread(target=geo_loop, daemon=True).start()
     srv.serve_forever()
 
 

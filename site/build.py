@@ -16,6 +16,8 @@ SETS = json.loads(Path(os.environ.get("SETS_FILE") or ROOT / "data/sets.json").r
 e = html.escape
 VER = hashlib.md5(b"".join((ROOT/"assets"/f).read_bytes() for f in ("style.css", "app.js", "sky.js", "cart.js", "agent.js", "gotovi.js"))).hexdigest()[:8]
 # „Ако не ви се готви“ - готови ястия (консерви и буркани), продукти от bulmarket24
+# Периоди с традиционни ястия (пости, Бъдни вечер): кои сетове се предлагат първи - app.js
+SEASONS = json.loads((ROOT / "data/seasons.json").read_text(encoding="utf-8"))
 GOTOVI = json.loads((ROOT / "data/gotovi.json").read_text(encoding="utf-8"))
 
 
@@ -201,11 +203,12 @@ GEAR = '''<a class="gear" href="/admin" title="{t}" aria-label="{t}"><svg viewBo
 
 
 def js_texts(T, lang):
-    js_t = {k: T[k] for k in ("wx_now", "wx_error", "wx", "feel", "days", "today", "shop_base", "rail_empty", "html_lang", "out_of_stock", "order", "add_cart", "cart_title", "cart_empty", "cart_total", "cart_order",
+    js_t = {k: T[k] for k in ("wx_now", "wx_error", "wx_here", "wx", "feel", "days", "today", "shop_base", "rail_empty", "html_lang", "out_of_stock", "order", "add_cart", "cart_title", "cart_empty", "cart_total", "cart_order",
                                   "cart_back_bmt", "cart_back_shop", "added", "view_cart", "cart_error", "remove", "cart_sync",
                                   "agent_title", "agent_sub", "agent_ph", "agent_send", "agent_greet", "agent_err", "agent_close")}
     real = [s for s in SETS if not s.get("placeholder")]
     js_t["set_names"] = {str(x["product_id"]): x["title"][lang] for x in real if x.get("product_id")}
+    js_t["seasons"] = [dict(x, label=x["label"][lang]) for x in SEASONS]
     # имената на готовите ястия в кошницата - на езика на страницата
     js_t["set_names"].update({str(i["pid"]): f'{i["brand"][lang]} - {i["title"][lang]} {i["weight"][lang]}' for i in GOTOVI["items"] if i.get("pid")})
     return js_t
@@ -289,7 +292,7 @@ def page(lang):
 <body>
 {topbar(T, lang)}
 <div class="wx"><div class="wrap">
-  <div class="wxl" style="min-width:280px"><h1>{e(T["wx_title"])}</h1><div class="wxnow"><span id="wxIcon"></span> <span id="wxNow">{e(T["wx_loading"])}</span></div><div class="wxcity">{e(T["city"])}</div></div>
+  <div class="wxl" style="min-width:280px"><h1>{e(T["wx_title"])}</h1><div class="wxnow"><span id="wxIcon"></span> <span id="wxNow">{e(T["wx_loading"])}</span></div><div class="wxcity">📍 <span id="wxCity">{e(T["city"])}</span> <button type="button" id="wxGps" hidden>{e(T["wx_gps"])}</button></div></div>
   <div class="fc" id="fc"></div>
 </div></div>
 <main class="wrap">
@@ -305,7 +308,7 @@ def page(lang):
 {tabs(T, pre)}
 <div class="grid">{cards}</div>
 </main>
-<footer>{e(T["footer"])}
+<footer>{e(T["footer"])} <a class="geo" href="https://db-ip.com" rel="nofollow noopener">IP Geolocation by DB-IP</a>
   {GEAR.format(t=e(T["settings"]))}</footer>
 <script>window.BMT_I18N={json.dumps(js_texts(T, lang), ensure_ascii=False)};</script>
 <script src="/assets/sky.js?v={VER}" defer></script>
