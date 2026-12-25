@@ -1214,6 +1214,131 @@
     "rev": 1
   },
   {
+    "id": "banitsa",
+    "type": "single",
+    "product_id": 18448,
+    "price": 13.7,
+    "img": "assets/img/banitsa.webp",
+    "minutes": 75,
+    "meals": 2,
+    "portions": 4,
+    "weather": [
+      "cold",
+      "cool",
+      "mild",
+      "rain"
+    ],
+    "recipe_url": "https://bulmarket24.nl/retsepti/nay-balgarskata-banitsa-s-gotovi-kori/",
+    "title": {
+      "bg": "Най-българската баница",
+      "en": "Classic Bulgarian banitsa with cheese",
+      "nl": "Klassieke Bulgaarse banitsa met kaas"
+    },
+    "intro": {
+      "bg": "Вита баница с готови кори, сирене, яйца и кисело мляко - златиста отгоре и мека отвътре, за закуска или за празничната трапеза.",
+      "en": "A coiled banitsa made with ready-made pastry sheets, white cheese, eggs and yoghurt - golden on top and soft inside, for breakfast or for the festive table.",
+      "nl": "Een opgerolde banitsa met kant-en-klare deegvellen, witte kaas, eieren en yoghurt - goudbruin vanboven en zacht vanbinnen, voor het ontbijt of voor de feesttafel."
+    },
+    "includes": [
+      {
+        "pid": 9262,
+        "qty": "400 g",
+        "price": 2.25,
+        "bg": "Кори за баница Тракийски",
+        "en": "Trakiyski banitsa pastry sheets",
+        "nl": "Trakiyski filodeegvellen voor banitsa"
+      },
+      {
+        "pid": 2401,
+        "qty": "250 g",
+        "price": 3.8,
+        "bg": "Краве сирене Дестан",
+        "en": "Destan white brined cow's cheese",
+        "nl": "Destan witte pekelkaas van koemelk"
+      },
+      {
+        "pid": 2344,
+        "qty": "10",
+        "price": 3.45,
+        "bg": "Яйца",
+        "en": "Eggs",
+        "nl": "Eieren"
+      },
+      {
+        "pid": 2596,
+        "qty": "400 g",
+        "price": 1.3,
+        "bg": "Кисело мляко Ситово",
+        "en": "Sitovo yoghurt",
+        "nl": "Sitovo yoghurt"
+      },
+      {
+        "pid": 1908,
+        "qty": "125 g",
+        "price": 2.75,
+        "bg": "Краве масло Чепеларе",
+        "en": "Chepelare butter",
+        "nl": "Chepelare roomboter"
+      },
+      {
+        "pid": 7170,
+        "qty": "10 g",
+        "price": 0.15,
+        "bg": "Бакпулвер",
+        "en": "Baking powder",
+        "nl": "Bakpoeder"
+      }
+    ],
+    "needs": [
+      {
+        "bg": "Олио - 60 мл",
+        "en": "Sunflower oil - 60 ml",
+        "nl": "Zonnebloemolie - 60 ml"
+      },
+      {
+        "bg": "Кръгла тава - 28-30 см",
+        "en": "A round baking tray - 28-30 cm",
+        "nl": "Een ronde bakplaat - 28-30 cm"
+      }
+    ],
+    "steps": {
+      "bg": [
+        "Извади корите от хладилника половин час по-рано, за да не се чупят. Загрей фурната на 180 градуса.",
+        "Разбий 4 яйца, добави 300 г кисело мляко и бакпулвера и разбъркай до гладка смес.",
+        "Натроши сиренето на едри трохи.",
+        "Разтопи 60 г масло и го смеси с 60 мл олио. Намажи тавата с малко от мазнината.",
+        "Вземи две кори една върху друга, напръскай ги с мазнината, разпредели няколко лъжици от яйчената смес и поръси със сирене.",
+        "Навий ги на рехаво руло и го завий на охлюв в средата на тавата.",
+        "Направи така и с останалите кори и ги нареждай около първото руло, докато тавата се запълни.",
+        "Намажи баницата с останалата мазнина и я печи 40-45 минути, докато стане златиста.",
+        "Покрий я с кърпа за 10-15 минути, за да омекне. Поднеси я топла, с айрян или кисело мляко."
+      ],
+      "en": [
+        "Take the pastry sheets out of the fridge half an hour ahead so they do not break. Heat the oven to 180 degrees.",
+        "Beat 4 eggs, add 300 g of yoghurt and the baking powder and stir until smooth.",
+        "Crumble the cheese into large crumbs.",
+        "Melt 60 g of butter and mix it with 60 ml of oil. Grease the tray with a little of it.",
+        "Take two sheets, one on top of the other, sprinkle them with the butter and oil, spread a few spoonfuls of the egg mixture over them and scatter some cheese on top.",
+        "Roll them up loosely and coil the roll into a spiral in the middle of the tray.",
+        "Do the same with the remaining sheets and lay them around the first roll until the tray is full.",
+        "Brush the banitsa with the remaining butter and oil and bake for 40-45 minutes, until golden.",
+        "Cover it with a towel for 10-15 minutes so it softens. Serve warm, with ayran or yoghurt."
+      ],
+      "nl": [
+        "Haal de deegvellen een half uur van tevoren uit de koelkast, zodat ze niet breken. Verwarm de oven voor op 180 graden.",
+        "Klop 4 eieren los, voeg 300 g yoghurt en het bakpoeder toe en roer tot een glad mengsel.",
+        "Verkruimel de kaas in grove stukjes.",
+        "Smelt 60 g boter en meng die met 60 ml olie. Vet de bakplaat in met een beetje van dit mengsel.",
+        "Neem twee vellen op elkaar, besprenkel ze met het botermengsel, verdeel er een paar lepels van het eimengsel over en strooi er wat kaas op.",
+        "Rol ze losjes op en leg de rol als een slakkenhuis in het midden van de bakplaat.",
+        "Doe hetzelfde met de andere vellen en leg ze om de eerste rol heen tot de bakplaat vol is.",
+        "Bestrijk de banitsa met de rest van het botermengsel en bak hem 40-45 minuten, tot hij goudbruin is.",
+        "Dek hem 10-15 minuten af met een doek, zodat hij zachter wordt. Serveer warm, met ayran of yoghurt."
+      ]
+    },
+    "rev": 1
+  },
+  {
     "id": "week3",
     "type": "week3",
     "placeholder": true,
