@@ -1,5 +1,15 @@
 [
   {
+    "id": "praznici", "from": "12-25", "to": "12-31",
+    "label": {"bg": "Сет за празниците", "en": "A box for the holidays", "nl": "Een box voor de feestdagen"},
+    "sets": ["banitsa"]
+  },
+  {
+    "id": "nova-godina", "from": "01-01", "to": "01-01",
+    "label": {"bg": "Сет за празниците", "en": "A box for the holidays", "nl": "Een box voor de feestdagen"},
+    "sets": ["banitsa"]
+  },
+  {
     "id": "badni-vecher", "from": "12-24", "to": "12-24",
     "label": {"bg": "Постен сет за Бъдни вечер", "en": "A meat-free box for Bulgarian Christmas Eve", "nl": "Een vleesloze box voor de Bulgaarse kerstavond"},
     "sets": ["sarmi-kartofi", "sodena-pitka", "lozovi-sarmi", "raki", "chorba-bob-leshta", "piperki", "lyutika-chushki-domati"]
