@@ -119,8 +119,13 @@ def need_link(n, lang):
     return f' - <a href="{e(url)}" target="_blank" rel="noopener">{e(k[lang])}</a>'
 
 
+def tk(s, T, key):
+    """Надпис според вида на сета: „kind“: "meze" (без готвене) ползва <ключ>_meze от i18n.json."""
+    return T.get(f'{key}_{s.get("kind", "")}', T[key])
+
+
 def set_section(s, T, lang, first):
-    facts = T["meals"].format(m=s["meals"], p=s["portions"])
+    facts = tk(s, T, "meals").format(m=s["meals"], p=s["portions"])
     # един и същ продукт няколко пъти в „includes“ (за по-голям сет) се показва на един ред: „2 × 1 kg“
     grp = {}
     for i in s["includes"]:
@@ -145,8 +150,8 @@ def set_section(s, T, lang, first):
   </div>
   <div class="cols">
     <div class="box"><h3>{e(T["includes"])}</h3><ul class="k">{inc}</ul></div>
-    <div class="box"><h3>{e(T["needs"])}</h3><ul class="n">{needs}</ul></div>
-    <div class="box"><h3>{e(T["steps"])}</h3><ol class="s">{steps}</ol></div>
+    <div class="box"><h3>{e(tk(s, T, "needs"))}</h3><ul class="n">{needs}</ul></div>
+    <div class="box"><h3>{e(tk(s, T, "steps"))}</h3><ol class="s">{steps}</ol></div>
   </div>
 </section>'''
 
@@ -155,7 +160,7 @@ def card(s, T, lang):
     if s.get("placeholder"):
         meta, price, btn = s["intro"][lang], "", f'<a class="btn sm" aria-disabled="true">{e(T["soon"])}</a>'
     else:
-        meta = f'{T["single"]} · {T["meals"].format(m=s["meals"], p=s["portions"])}'
+        meta = f'{T["single"]} · {tk(s, T, "meals").format(m=s["meals"], p=s["portions"])}'
         price = price_html(s, lang, "p")
         btn = f'<a class="btn sm view" data-id="{s["id"]}" href="#{s["id"]}">{e(T["view"])}</a>'
     return f'''<div class="g" data-type="{s["type"]}">{photo(s, T)}<div class="t"><b>{e(s["title"][lang])}</b><div class="meta">{e(meta)}</div><div class="row"><span class="prices">{price}</span>{btn}</div></div></div>'''

@@ -525,7 +525,8 @@ def agent_knowledge():
         out.append(
             f'## {s["title"]["bg"]} (EN: {s["title"]["en"]}; NL: {s["title"]["nl"]}){stock}\n'
             f'Адрес: https://bulmarkettable.nl/#{s["id"]}\nЦена: {price}\n'
-            f'{s["meals"]} хранения × {s["portions"]} порции, около {s["minutes"]} мин.\n'
+            + (f'Мезе за {s["portions"]} души – без готвене, само се нарязва.\n' if s.get("kind") == "meze" else
+               f'{s["meals"]} хранения × {s["portions"]} порции, около {s["minutes"]} мин.\n') +
             f'Описание: {s["intro"]["bg"]}\nВ сета: {inc}\n'
             f'Ще ти трябва вкъщи: {"; ".join(n["bg"] for n in s.get("needs", []))}\n'
             f'Приготвяне: {" ".join(f"{k}. {x}" for k, x in enumerate(s["steps"]["bg"], 1))}')

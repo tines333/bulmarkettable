@@ -1339,6 +1339,116 @@
     "rev": 1
   },
   {
+    "id": "meze",
+    "kind": "meze",
+    "type": "single",
+    "product_id": 18459,
+    "price": 23.75,
+    "img": "assets/img/meze.webp",
+    "minutes": 10,
+    "meals": 1,
+    "portions": 6,
+    "weather": [
+      "cold",
+      "cool",
+      "warm",
+      "rain"
+    ],
+    "title": {
+      "bg": "Българско мезе",
+      "en": "Bulgarian meze platter",
+      "nl": "Bulgaarse borrelplank"
+    },
+    "intro": {
+      "bg": "Суджук, луканка, бабек, пастърма и кашкавал в една поръчка - без готвене, само нарязваш и сядаш на масата.",
+      "en": "Sudzhuk, lukanka, babek, pastarma and kashkaval in one order - no cooking, just slice and sit down at the table.",
+      "nl": "Soedzjoek, loekanka, babek, pastarma en kashkaval in één bestelling - niet koken, alleen snijden en aan tafel."
+    },
+    "includes": [
+      {
+        "pid": 9951,
+        "qty": "160 g",
+        "price": 4.75,
+        "bg": "Суджук Перелик",
+        "en": "Perelik sudzhuk (dry-cured sausage)",
+        "nl": "Perelik soedzjoek (gedroogde worst)"
+      },
+      {
+        "pid": 4933,
+        "qty": "180 g",
+        "price": 4.75,
+        "bg": "Троянска луканка Перелик",
+        "en": "Perelik Troyan lukanka (dry-cured sausage)",
+        "nl": "Perelik loekanka uit Trojan (gedroogde worst)"
+      },
+      {
+        "pid": 8809,
+        "qty": "180 g",
+        "price": 4.75,
+        "bg": "Бабек Перелик",
+        "en": "Perelik babek (coarse dry-cured sausage)",
+        "nl": "Perelik babek (grove gedroogde worst)"
+      },
+      {
+        "pid": 2750,
+        "qty": "100 g",
+        "price": 4.7,
+        "bg": "Свинска пастърма Чичовци, нарязана",
+        "en": "Chichovtsi pork pastarma, sliced",
+        "nl": "Chichovtsi varkenspastarma, gesneden"
+      },
+      {
+        "pid": 11479,
+        "qty": "200 g",
+        "price": 4.8,
+        "bg": "Кашкавал Боженци",
+        "en": "Bozhentsi kashkaval cheese",
+        "nl": "Bozhentsi kashkaval (kaas)"
+      }
+    ],
+    "needs": [
+      {
+        "bg": "Хляб",
+        "en": "Bread",
+        "nl": "Brood"
+      },
+      {
+        "bg": "Маслини, туршия или лютеница",
+        "en": "Olives, pickles or lyutenitsa",
+        "nl": "Olijven, tafelzuur of ljoetenitsa"
+      },
+      {
+        "bg": "Червено вино, ракия или бира",
+        "en": "Red wine, rakia or beer",
+        "nl": "Rode wijn, rakia of bier"
+      }
+    ],
+    "steps": {
+      "bg": [
+        "Извади всичко от хладилника 20-30 минути по-рано - така ароматът се усеща най-добре.",
+        "Обели обвивката на суджука, луканката и бабека.",
+        "Нарежи суджука и луканката на тънки филийки, леко под наклон, а бабека - малко по-дебело.",
+        "Нарежи кашкавала на пръчици или триъгълничета. Пастърмата е вече нарязана.",
+        "Подреди всичко на дъска или голяма чиния и поднеси с хляб, маслини и любимата си напитка."
+      ],
+      "en": [
+        "Take everything out of the fridge 20-30 minutes ahead - that is when the flavour is at its best.",
+        "Peel the casing off the sudzhuk, the lukanka and the babek.",
+        "Cut the sudzhuk and the lukanka into thin slices, slightly at an angle, and the babek a little thicker.",
+        "Cut the kashkaval into sticks or small wedges. The pastarma is already sliced.",
+        "Arrange everything on a board or a large plate and serve with bread, olives and your favourite drink."
+      ],
+      "nl": [
+        "Haal alles 20-30 minuten van tevoren uit de koelkast - dan proef je de smaak het best.",
+        "Haal het vel van de soedzjoek, de loekanka en de babek.",
+        "Snijd de soedzjoek en de loekanka in dunne plakjes, een beetje schuin, en de babek iets dikker.",
+        "Snijd de kashkaval in reepjes of puntjes. De pastarma is al gesneden.",
+        "Leg alles op een plank of een groot bord en serveer met brood, olijven en je favoriete drankje."
+      ]
+    },
+    "rev": 1
+  },
+  {
     "id": "week3",
     "type": "week3",
     "placeholder": true,
