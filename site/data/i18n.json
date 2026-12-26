@@ -96,7 +96,7 @@
     "gotovi_photo": "Снимка на продукта",
     "gotovi_more": "Виж в магазина",
     "week_kicker": "Ти избираш ястията",
-    "week_note": "Можеш да смениш всяко ястие с друго - натисни „Смени“. Цената се преизчислява веднага.",
+    "week_note": "Натисни „Смени“ върху снимката на ястието и избери който искаш сет - може и един и същ два или три пъти. Цената се променя веднага.",
     "week_card": "{n} рецепти · сменяш всяко ястие по твой вкус",
     "week_fact": "{n} рецепти",
     "week_swap": "Смени",
@@ -112,7 +112,8 @@
     "week_dishes": "Твоето меню",
     "week_all_in": "Какво получаваш за всяка рецепта",
     "week_cart": "Седмично меню - още 5% отстъпка",
-    "week_only": "Засега няма друго ястие тук."
+    "week_instead": "Вместо: {x}",
+    "week_in": "вече {n} в менюто"
   },
   "en": {
     "html_lang": "en",
@@ -211,7 +212,7 @@
     "gotovi_photo": "Product photo",
     "gotovi_more": "View in shop",
     "week_kicker": "You choose the dishes",
-    "week_note": "You can swap every dish for another one - press “Swap”. The price is updated straight away.",
+    "week_note": "Press “Swap” on the picture of a dish and choose any box you like - even the same one two or three times. The price changes straight away.",
     "week_card": "{n} recipes · swap any dish you like",
     "week_fact": "{n} recipes",
     "week_swap": "Swap",
@@ -227,7 +228,8 @@
     "week_dishes": "Your menu",
     "week_all_in": "What you get for each recipe",
     "week_cart": "Weekly menu - another 5% off",
-    "week_only": "No other dish here yet."
+    "week_instead": "Instead of: {x}",
+    "week_in": "already {n} in the menu"
   },
   "nl": {
     "html_lang": "nl",
@@ -326,7 +328,7 @@
     "gotovi_photo": "Productfoto",
     "gotovi_more": "Bekijk in de winkel",
     "week_kicker": "Jij kiest de gerechten",
-    "week_note": "Je kunt elk gerecht omwisselen - druk op ‘Wissel’. De prijs wordt meteen aangepast.",
+    "week_note": "Druk op ‘Wissel’ op de foto van een gerecht en kies elke box die je wilt - ook twee of drie keer dezelfde. De prijs verandert meteen.",
     "week_card": "{n} recepten · wissel elk gerecht naar je smaak",
     "week_fact": "{n} recepten",
     "week_swap": "Wissel",
@@ -342,6 +344,7 @@
     "week_dishes": "Jouw menu",
     "week_all_in": "Wat je krijgt per recept",
     "week_cart": "Weekmenu - nog eens 5% korting",
-    "week_only": "Hier is nog geen ander gerecht."
+    "week_instead": "In plaats van: {x}",
+    "week_in": "al {n} in het menu"
   }
 }

@@ -29,7 +29,7 @@ async function add(pid,qty,week){await ready();cart=await api('/cart/add-item','
    Ако някой от сетовете не влезе, добавените дотук се махат. */
 async function addWeek(week,pids,qty){
   const was={};((cart&&cart.items)||[]).forEach(i=>was[i.key]=i.quantity);
-  try{for(const p of pids)await add(p,qty,week)}
+  try{for(const p of new Set(pids))await add(p,qty*pids.filter(x=>x===p).length,week)} // еднаквите сетове влизат на един ред
   catch(e){for(const i of (cart&&cart.items)||[])if(weekOf(i)===week&&i.quantity!==(was[i.key]||0))await setQty(i.key,was[i.key]||0).catch(()=>{});throw e}
 }
 const weekOf=i=>((i.item_data||[]).find(d=>(d.name||d.key)==='bmt_week')||{}).value||'';

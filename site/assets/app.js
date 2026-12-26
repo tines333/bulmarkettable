@@ -17,10 +17,19 @@ function feelOf(t){return t<10?'cold':t<18?'cool':'warm'}
 /* ---------- живи цени на сетовете от bulmarket24 (сборът на продуктите и −5%) ---------- */
 const fmt=v=>{const s=(+v).toFixed(2);return (T.html_lang==='en'?s:s.replace('.',','))+' €'};
 const qtyOf=a=>+((a.closest('.buy')||document).querySelector('.qty span')||{textContent:1}).textContent||1;
+const units={}; // product_id → цена за един сет
+Object.values((T.menu||{sets:{}}).sets).forEach(x=>units[x.pid]={regular:x.reg,sale:x.sale});
+/* цената до броя е за избрания брой: 2 сета = цената за 2 */
+function paint(buy){
+  const s=buy.querySelector('[data-sale]'),r=buy.querySelector('[data-reg]'),u=s&&units[s.dataset.sale];if(!u)return;
+  const q=+buy.querySelector('.qty span').textContent||1,sum=v=>fmt(Math.round(v*100)*q/100);
+  s.textContent=sum(u.sale);if(r)r.textContent=sum(u.regular);
+  const e=buy.querySelector('.each');if(e){e.hidden=q<2;e.textContent=q+' × '+fmt(u.sale)}
+}
 const stock={}; // product_id → наличен ли е сетът
 fetch('https://bulmarket24.nl/wp-json/bmt/v1/sets').then(r=>r.json()).then(L=>{
   Object.entries(L||{}).forEach(([pid,c])=>{
-    stock[pid]=c.in_stock;
+    stock[pid]=c.in_stock;units[pid]=c;
     $$(`[data-reg="${pid}"]`).forEach(e=>e.textContent=fmt(c.regular));
     $$(`[data-sale="${pid}"]`).forEach(e=>e.textContent=fmt(c.sale));
     $$(`a.order[data-pid="${pid}"]`).forEach(a=>{
@@ -29,6 +38,7 @@ fetch('https://bulmarket24.nl/wp-json/bmt/v1/sets').then(r=>r.json()).then(L=>{
     });
     $$(`button.addcart[data-pid="${pid}"]`).forEach(b=>b.hidden=!c.in_stock);
   });
+  $$('.set .buy').forEach(paint);
   document.dispatchEvent(new CustomEvent('bmt-live',{detail:L||{}})); // седмичните менюта (week.js)
   suggest();
 }).catch(()=>{});
@@ -123,7 +133,7 @@ if(navigator.geolocation){
 
 $$('.qty').forEach(q=>{
   const n=q.querySelector('span'),a=q.closest('.buy').querySelector('a.order');
-  const upd=v=>{n.textContent=v;if(a.dataset.pid&&!a.getAttribute('aria-disabled'))a.href=`${T.shop_base}?add-to-cart=${a.dataset.pid}&quantity=${v}`};
+  const upd=v=>{n.textContent=v;paint(q.closest('.buy'));if(a.dataset.pid&&!a.getAttribute('aria-disabled'))a.href=`${T.shop_base}?add-to-cart=${a.dataset.pid}&quantity=${v}`};
   q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;upd(Math.max(1,Math.min(20,(+n.textContent)+(+b.dataset.d))))});
 });
 

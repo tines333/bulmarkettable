@@ -4,6 +4,14 @@
 const T=window.BMT_I18N, $$=s=>document.querySelectorAll(s);
 const fmt=v=>{const s=(+v).toFixed(2);return (T.html_lang==='en'?s:s.replace('.',','))+' €'};
 
+/* цената е за избрания брой */
+const unit=new Map();
+function paint(c){
+  const u=unit.get(c);if(!u)return;
+  const q=+c.querySelector('.qty span').textContent||1,sum=v=>fmt(Math.round(v*100)*q/100);
+  c.querySelector('.prices').innerHTML=(u.reg>u.now?`<span class="was">${sum(u.reg)}</span>`:'')+`<span class="price">${sum(u.now)}</span>`+(q>1?`<small class="each">${q} × ${fmt(u.now)}</small>`:'');
+}
+
 /* цени и наличност - черновите (още непубликувани) Store API не ги връща -> остават скрити */
 const cards=[...$$('.gt[data-pid]')].filter(c=>c.dataset.pid);
 const ids=cards.map(c=>c.dataset.pid).join(',');
@@ -14,7 +22,7 @@ if(ids)fetch('https://bulmarket24.nl/wp-json/wc/store/v1/products?per_page=100&i
     c.hidden=!p;
     if(!p)return;
     const d=Math.pow(10,p.prices.currency_minor_unit||2), now=p.prices.price/d, reg=p.prices.regular_price/d;
-    c.querySelector('.prices').innerHTML=(reg>now?`<span class="was">${fmt(reg)}</span>`:'')+`<span class="price">${fmt(now)}</span>`;
+    unit.set(c,{now,reg});paint(c);
     const ok=p.is_in_stock!==false&&p.is_purchasable!==false;
     c.querySelector('.addcart').hidden=!ok;
     c.querySelector('.oos').hidden=ok;
@@ -33,7 +41,7 @@ $$('.gt-th button').forEach(b=>b.addEventListener('click',()=>{
 /* бройка */
 $$('.gt .qty').forEach(q=>{
   const n=q.querySelector('span');
-  q.addEventListener('click',e=>{const b=e.target.closest('button');if(b)n.textContent=Math.max(1,Math.min(20,(+n.textContent)+(+b.dataset.d)))});
+  q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;n.textContent=Math.max(1,Math.min(20,(+n.textContent)+(+b.dataset.d)));paint(q.closest('.gt'))});
 });
 
 /* групи: Всички / Ястия с месо / Постни … */

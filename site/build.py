@@ -149,7 +149,7 @@ def set_section(s, T, lang, first):
       <h2>{e(s["title"][lang])}</h2>
       <p class="intro">{e(s["intro"][lang])}</p>
       <div class="facts"><span>🍽 {e(facts)}</span><span>⏱ {e(T["minutes"].format(n=s["minutes"]))}</span></div>
-      <div class="buy"><span class="prices">{price_html(s, lang)}</span>
+      <div class="buy"><span class="prices">{price_html(s, lang)}<small class="each" hidden></small></span>
         <span class="qty"><button data-d="-1" aria-label="-">−</button><span>1</span><button data-d="1" aria-label="+">+</button></span>
         {order_btn(s, T)}{add_btn(s, T)}</div>
       <a class="more-shop" href="{e(T["shop_base"])}">{e(T["shop_more"])}</a>
@@ -191,7 +191,7 @@ def week_section(w, T, lang):
       <h2>{e(w["title"][lang])}</h2>
       <p class="intro">{e(w["intro"][lang])}</p>
       <p class="week-note"><b>⇄</b> <span>{e(T["week_note"])}</span></p>
-      <div class="buy"><span class="prices">{week_prices()}</span>
+      <div class="buy"><span class="prices">{week_prices()}<small class="each" hidden></small></span>
         <span class="qty"><button data-d="-1" aria-label="-">−</button><span>1</span><button data-d="1" aria-label="+">+</button></span>
         <a class="btn order">{e(T["order"])}</a><button class="btn addcart" type="button">{e(T["add_cart"])}</button></div>
       <p class="save"></p>
@@ -221,8 +221,8 @@ def week_data(T, lang):
         live = LIVE.get(str(s["product_id"]))
         sets[s["id"]] = {"pid": s["product_id"], "t": s["title"][lang], "img": "/" + pic(s["img"], lang), "cat": cat(s), "reg": reg, "sale": sale,
                          "ok": bool(live.get("in_stock", True)) if live else True, "fact": tk(s, T, "meals").format(m=s["meals"], p=s["portions"])}
-    return {"extra": MENU["extra_discount"], "sets": sets,
-            "weeks": [{"id": w["id"], "def": w["default"], "slots": [{"cats": MENU["slots"][k]["cats"], "name": MENU["slots"][k]["name"][lang]} for k in w["slots"]]} for w in MENU["weeks"]]}
+    return {"extra": MENU["extra_discount"], "sets": sets, "cats": {k: c[lang] for k, c in MENU["cats"].items()},
+            "weeks": [{"id": w["id"], "def": w["default"], "slots": [{"cats": MENU["slots"][k]["cats"]} for k in w["slots"]]} for w in MENU["weeks"]]}
 
 
 def tabs(T, pre, here="sets"):
