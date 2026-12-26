@@ -1740,6 +1740,17 @@
         "bg": "Пресен магданоз (по желание)",
         "en": "Fresh parsley (optional)",
         "nl": "Verse peterselie (naar wens)"
+      },
+      {
+        "bg": "За по-богат вкус (по желание): буркан телешки костен бульон вместо 600 мл от водата",
+        "en": "For a richer taste (optional): a jar of beef bone broth instead of 600 ml of the water",
+        "nl": "Voor een vollere smaak (naar wens): een pot runderbottenbouillon in plaats van 600 ml van het water",
+        "link": {
+          "url": "https://bulmarket24.nl/produkt/trakijsko-teleshki-kosten-bulon-580-ml/",
+          "bg": "Телешки костен бульон 580 мл в BulMarket",
+          "en": "Beef bone broth, 580 ml, at BulMarket",
+          "nl": "Runderbottenbouillon van 580 ml bij BulMarket"
+        }
       }
     ],
     "steps": {
