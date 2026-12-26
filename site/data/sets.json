@@ -1615,7 +1615,7 @@
     "id": "supa-topcheta",
     "type": "single",
     "product_id": 18472,
-    "price": 17.5,
+    "price": 20.7,
     "img": "assets/img/supa-topcheta.webp",
     "minutes": 60,
     "meals": 2,
@@ -1660,6 +1660,14 @@
         "bg": "Лук",
         "en": "Onions",
         "nl": "Uien"
+      },
+      {
+        "pid": 18483,
+        "qty": "800 g",
+        "price": 3.2,
+        "bg": "Белени домати на кубчета Кръстев",
+        "en": "Krastev peeled chopped tomatoes",
+        "nl": "Krastev gepelde tomatenblokjes"
       },
       {
         "pid": 2344,
@@ -1717,11 +1725,6 @@
         "nl": "2 wortels"
       },
       {
-        "bg": "Домати - 200 г, пресни или рязани от консерва",
-        "en": "200 g tomatoes, fresh or canned chopped",
-        "nl": "200 g tomaten, vers of in blokjes uit blik"
-      },
-      {
         "bg": "Олио - 3 с.л.",
         "en": "Sunflower oil - 3 tbsp",
         "nl": "Zonnebloemolie - 3 el"
@@ -1757,11 +1760,11 @@
       "bg": [
         "Размрази каймата в хладилника от вечерта.",
         "Нарежи на ситно 2 глави лук и настържи морковите на едро. Отдели 2 с.л. от лука за каймата.",
-        "Задуши лука и морковите в олиото за 5-6 минути, докато омекнат. Добави 1 с.л. от зеленчуковата подправка и налей 3 л вода.",
+        "Задуши лука и морковите в олиото за 5-6 минути, докато омекнат. Добави 1 с.л. от зеленчуковата подправка и налей 3 л вода. За по-богат вкус смени 600 мл от водата с буркан телешки костен бульон.",
         "Омеси каймата с отделения лук, 2 с.л. измит ориз, 1 белтък, по половин ч.л. чубрица и черен пипер, малко магданоз и щипка сол.",
         "Направи малки топчета, колкото орех, и ги овалвай леко в брашно, за да не се разпадат.",
         "Щом водата заври, пусни топчетата внимателно едно по едно. Вари под капак на умерен огън 10 минути.",
-        "Добави нарязаните домати и 80 г измит ориз и вари още 20 минути, докато оризът омекне и топчетата се сварят и отвътре.",
+        "Добави половината консерва домати със сока и 80 г измит ориз и вари още 20 минути, докато оризът омекне и топчетата се сварят и отвътре.",
         "За застройката разбий 3 жълтъка с 200 г кисело мляко. Добавяй по малко от горещия бульон, около 4 черпака, и бъркай непрекъснато.",
         "Налей застройката в супата на тънка струя, като бъркаш. Загрей 2-3 минути на слаб огън, без да кипи силно.",
         "Опитай, посоли и поръси с черен пипер и магданоз. Сервирай с хляб."
@@ -1769,11 +1772,11 @@
       "en": [
         "Thaw the minced meat in the fridge overnight.",
         "Finely chop 2 onions and coarsely grate the carrots. Set 2 tbsp of the onion aside for the meatballs.",
-        "Soften the onion and carrots in the oil for 5-6 minutes. Add 1 tbsp of the vegetable seasoning and pour in 3 litres of water.",
+        "Soften the onion and carrots in the oil for 5-6 minutes. Add 1 tbsp of the vegetable seasoning and pour in 3 litres of water. For a richer taste, replace 600 ml of the water with a jar of beef bone broth.",
         "Mix the minced meat with the onion you set aside, 2 tbsp of rinsed rice, 1 egg white, half a tsp each of savory and black pepper, a little parsley and a pinch of salt.",
         "Roll small balls the size of a walnut and coat them lightly in flour so they hold together.",
         "When the water boils, gently drop in the meatballs one by one. Simmer covered over medium heat for 10 minutes.",
-        "Add the chopped tomatoes and 80 g of rinsed rice and cook for another 20 minutes, until the rice is soft and the meatballs are cooked through.",
+        "Add half the can of tomatoes with their juice and 80 g of rinsed rice and cook for another 20 minutes, until the rice is soft and the meatballs are cooked through.",
         "For the thickening, whisk 3 egg yolks with 200 g of yogurt. Add about 4 ladles of the hot broth little by little, stirring all the time.",
         "Pour the mixture into the soup in a thin stream while stirring. Warm over low heat for 2-3 minutes without boiling hard.",
         "Taste, add salt and sprinkle with black pepper and parsley. Serve with bread."
@@ -1781,17 +1784,17 @@
       "nl": [
         "Laat het gehakt een nacht ontdooien in de koelkast.",
         "Snipper 2 uien fijn en rasp de wortels grof. Houd 2 el ui apart voor de gehaktballetjes.",
-        "Fruit de ui en wortel 5-6 minuten in de olie tot ze zacht zijn. Voeg 1 el groentekruiden toe en giet er 3 liter water bij.",
+        "Fruit de ui en wortel 5-6 minuten in de olie tot ze zacht zijn. Voeg 1 el groentekruiden toe en giet er 3 liter water bij. Vervang voor een vollere smaak 600 ml van het water door een pot runderbottenbouillon.",
         "Kneed het gehakt met de achtergehouden ui, 2 el gewassen rijst, 1 eiwit, een halve tl bonenkruid, een halve tl zwarte peper, wat peterselie en een snufje zout.",
         "Rol kleine balletjes zo groot als een walnoot en haal ze licht door de bloem, zodat ze heel blijven.",
         "Laat de balletjes een voor een voorzichtig in het kokende water glijden. Laat ze 10 minuten met deksel zachtjes koken.",
-        "Voeg de gesneden tomaten en 80 g gewassen rijst toe en kook nog 20 minuten, tot de rijst zacht is en de balletjes vanbinnen gaar zijn.",
+        "Voeg de helft van het blik tomaten met sap en 80 g gewassen rijst toe en kook nog 20 minuten, tot de rijst zacht is en de balletjes vanbinnen gaar zijn.",
         "Klop voor de binding 3 eierdooiers met 200 g yoghurt. Voeg beetje bij beetje ongeveer 4 soeplepels hete bouillon toe en blijf roeren.",
         "Giet het mengsel al roerend in een dun straaltje bij de soep. Verwarm 2-3 minuten op laag vuur, zonder hard te koken.",
         "Proef, voeg zout toe en bestrooi met zwarte peper en peterselie. Serveer met brood."
       ]
     },
-    "rev": 2
+    "rev": 3
   },
   {
     "id": "week3",
