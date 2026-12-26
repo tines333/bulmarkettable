@@ -1612,6 +1612,177 @@
     "rev": 1
   },
   {
+    "id": "supa-topcheta",
+    "type": "single",
+    "product_id": 18472,
+    "price": 17.5,
+    "img": "assets/img/supa-topcheta.webp",
+    "minutes": 60,
+    "meals": 2,
+    "portions": 4,
+    "weather": [
+      "cold",
+      "cool",
+      "rain"
+    ],
+    "recipe_url": "https://bulmarket24.nl/retsepti/supa-topcheta-sas-zastroyka/",
+    "title": {
+      "bg": "Супа топчета със застройка",
+      "en": "Bulgarian meatball soup (supa topcheta)",
+      "nl": "Bulgaarse soep met gehaktballetjes (supa topcheta)"
+    },
+    "intro": {
+      "bg": "Любимата супа от детството - малки топчета от кайма с ориз в нежен бульон, застроен с кисело мляко и жълтъци.",
+      "en": "The soup every Bulgarian grew up with - little meatballs with rice in a silky broth thickened with yogurt and egg yolks.",
+      "nl": "De soep waar elke Bulgaar mee opgroeide - kleine gehaktballetjes met rijst in een zachte bouillon, gebonden met yoghurt en eierdooiers."
+    },
+    "includes": [
+      {
+        "pid": 1500,
+        "qty": "500 g",
+        "price": 6.6,
+        "bg": "Кайма смес Интермес, замразена",
+        "en": "Intermes mixed minced meat, frozen",
+        "nl": "Intermes gemengd gehakt, bevroren"
+      },
+      {
+        "pid": 7692,
+        "qty": "500 g",
+        "price": 1.6,
+        "bg": "Ориз Бисерен Кръстев",
+        "en": "Krastev Biseren rice",
+        "nl": "Krastev Biseren-rijst"
+      },
+      {
+        "pid": 1374,
+        "qty": "1 kg",
+        "price": 1.75,
+        "bg": "Лук",
+        "en": "Onions",
+        "nl": "Uien"
+      },
+      {
+        "pid": 2344,
+        "qty": "10",
+        "price": 3.45,
+        "bg": "Яйца",
+        "en": "Eggs",
+        "nl": "Eieren"
+      },
+      {
+        "pid": 2596,
+        "qty": "400 g",
+        "price": 1.3,
+        "bg": "Кисело мляко Добруджанско Ситово 2%",
+        "en": "Dobrudzhansko Sitovo yogurt 2%",
+        "nl": "Dobrudzhansko Sitovo-yoghurt 2%"
+      },
+      {
+        "pid": 998,
+        "qty": "90 g",
+        "price": 1.45,
+        "bg": "Подправка Класик от зеленчуци Пикантина",
+        "en": "Pikantina Classic vegetable seasoning",
+        "nl": "Pikantina Classic groentekruiden"
+      },
+      {
+        "pid": 3237,
+        "qty": "10 g",
+        "price": 0.4,
+        "bg": "Чубрица ронена",
+        "en": "Dried savory",
+        "nl": "Gedroogd bonenkruid"
+      },
+      {
+        "pid": 3258,
+        "qty": "10 g",
+        "price": 0.4,
+        "bg": "Магданоз сушен",
+        "en": "Dried parsley",
+        "nl": "Gedroogde peterselie"
+      },
+      {
+        "pid": 3220,
+        "qty": "10 g",
+        "price": 0.55,
+        "bg": "Черен пипер млян",
+        "en": "Ground black pepper",
+        "nl": "Gemalen zwarte peper"
+      }
+    ],
+    "needs": [
+      {
+        "bg": "Моркови - 2 броя",
+        "en": "2 carrots",
+        "nl": "2 wortels"
+      },
+      {
+        "bg": "Домати - 200 г, пресни или рязани от консерва",
+        "en": "200 g tomatoes, fresh or canned chopped",
+        "nl": "200 g tomaten, vers of in blokjes uit blik"
+      },
+      {
+        "bg": "Олио - 3 с.л.",
+        "en": "Sunflower oil - 3 tbsp",
+        "nl": "Zonnebloemolie - 3 el"
+      },
+      {
+        "bg": "Брашно - 4 с.л.",
+        "en": "Flour - 4 tbsp",
+        "nl": "Bloem - 4 el"
+      },
+      {
+        "bg": "Сол",
+        "en": "Salt",
+        "nl": "Zout"
+      },
+      {
+        "bg": "Пресен магданоз (по желание)",
+        "en": "Fresh parsley (optional)",
+        "nl": "Verse peterselie (naar wens)"
+      }
+    ],
+    "steps": {
+      "bg": [
+        "Размрази каймата в хладилника от вечерта.",
+        "Нарежи на ситно 2 глави лук и настържи морковите на едро. Отдели 2 с.л. от лука за каймата.",
+        "Задуши лука и морковите в олиото за 5-6 минути, докато омекнат. Добави 1 с.л. от зеленчуковата подправка и налей 3 л вода.",
+        "Омеси каймата с отделения лук, 2 с.л. измит ориз, 1 белтък, по половин ч.л. чубрица и черен пипер, малко магданоз и щипка сол.",
+        "Направи малки топчета, колкото орех, и ги овалвай леко в брашно, за да не се разпадат.",
+        "Щом водата заври, пусни топчетата внимателно едно по едно. Вари под капак на умерен огън 10 минути.",
+        "Добави нарязаните домати и 80 г измит ориз и вари още 20 минути, докато оризът омекне и топчетата се сварят и отвътре.",
+        "За застройката разбий 3 жълтъка с 200 г кисело мляко. Добавяй по малко от горещия бульон, около 4 черпака, и бъркай непрекъснато.",
+        "Налей застройката в супата на тънка струя, като бъркаш. Загрей 2-3 минути на слаб огън, без да кипи силно.",
+        "Опитай, посоли и поръси с черен пипер и магданоз. Сервирай с хляб."
+      ],
+      "en": [
+        "Thaw the minced meat in the fridge overnight.",
+        "Finely chop 2 onions and coarsely grate the carrots. Set 2 tbsp of the onion aside for the meatballs.",
+        "Soften the onion and carrots in the oil for 5-6 minutes. Add 1 tbsp of the vegetable seasoning and pour in 3 litres of water.",
+        "Mix the minced meat with the onion you set aside, 2 tbsp of rinsed rice, 1 egg white, half a tsp each of savory and black pepper, a little parsley and a pinch of salt.",
+        "Roll small balls the size of a walnut and coat them lightly in flour so they hold together.",
+        "When the water boils, gently drop in the meatballs one by one. Simmer covered over medium heat for 10 minutes.",
+        "Add the chopped tomatoes and 80 g of rinsed rice and cook for another 20 minutes, until the rice is soft and the meatballs are cooked through.",
+        "For the thickening, whisk 3 egg yolks with 200 g of yogurt. Add about 4 ladles of the hot broth little by little, stirring all the time.",
+        "Pour the mixture into the soup in a thin stream while stirring. Warm over low heat for 2-3 minutes without boiling hard.",
+        "Taste, add salt and sprinkle with black pepper and parsley. Serve with bread."
+      ],
+      "nl": [
+        "Laat het gehakt een nacht ontdooien in de koelkast.",
+        "Snipper 2 uien fijn en rasp de wortels grof. Houd 2 el ui apart voor de gehaktballetjes.",
+        "Fruit de ui en wortel 5-6 minuten in de olie tot ze zacht zijn. Voeg 1 el groentekruiden toe en giet er 3 liter water bij.",
+        "Kneed het gehakt met de achtergehouden ui, 2 el gewassen rijst, 1 eiwit, een halve tl bonenkruid, een halve tl zwarte peper, wat peterselie en een snufje zout.",
+        "Rol kleine balletjes zo groot als een walnoot en haal ze licht door de bloem, zodat ze heel blijven.",
+        "Laat de balletjes een voor een voorzichtig in het kokende water glijden. Laat ze 10 minuten met deksel zachtjes koken.",
+        "Voeg de gesneden tomaten en 80 g gewassen rijst toe en kook nog 20 minuten, tot de rijst zacht is en de balletjes vanbinnen gaar zijn.",
+        "Klop voor de binding 3 eierdooiers met 200 g yoghurt. Voeg beetje bij beetje ongeveer 4 soeplepels hete bouillon toe en blijf roeren.",
+        "Giet het mengsel al roerend in een dun straaltje bij de soep. Verwarm 2-3 minuten op laag vuur, zonder hard te koken.",
+        "Proef, voeg zout toe en bestrooi met zwarte peper en peterselie. Serveer met brood."
+      ]
+    },
+    "rev": 1
+  },
+  {
     "id": "week3",
     "type": "week3",
     "placeholder": true,
