@@ -1,0 +1,138 @@
+{
+ "_": "cats = категориите (табовете) по ред; sets = кой сет в коя категория е; weeks = седмичните менюта: slots = кои категории може да влязат на това място; default = ястията в началото. Допълнителната отстъпка се прилага в bulmarket24 от Code Snippet „BulMarket Table - седмични менюта“ - ако се смени тук, смени я и там.",
+ "extra_discount": 0.05,
+ "cats": {
+  "salad": {
+   "bg": "Салати, разядки и мезета",
+   "en": "Salads, dips and meze",
+   "nl": "Salades, dips en borrelhapjes"
+  },
+  "soup": {
+   "bg": "Супи и предястия",
+   "en": "Soups and starters",
+   "nl": "Soepen en voorgerechten"
+  },
+  "bake": {
+   "bg": "Баници и питки",
+   "en": "Banitsa and breads",
+   "nl": "Banitsa en brood"
+  },
+  "main": {
+   "bg": "Основни ястия",
+   "en": "Main dishes",
+   "nl": "Hoofdgerechten"
+  },
+  "dessert": {
+   "bg": "Десерти",
+   "en": "Desserts",
+   "nl": "Desserts"
+  }
+ },
+ "sets": {
+  "lyutika-chushki-domati": "salad",
+  "meze": "salad",
+  "chorba-bob-leshta": "soup",
+  "banitsa": "bake",
+  "sodena-pitka": "bake",
+  "piperki": "main",
+  "raki": "main",
+  "sarmi-kartofi": "main",
+  "lozovi-sarmi": "main",
+  "kapama": "main",
+  "biskvitena-torta": "dessert",
+  "buhtichki": "dessert"
+ },
+ "slots": {
+  "starter": {
+   "cats": [
+    "soup",
+    "bake"
+   ],
+   "name": {
+    "bg": "Супа или предястие",
+    "en": "Soup or starter",
+    "nl": "Soep of voorgerecht"
+   }
+  },
+  "salad": {
+   "cats": [
+    "salad"
+   ],
+   "name": {
+    "bg": "Салата или разядка",
+    "en": "Salad or dip",
+    "nl": "Salade of dip"
+   }
+  },
+  "main": {
+   "cats": [
+    "main"
+   ],
+   "name": {
+    "bg": "Основно ястие",
+    "en": "Main dish",
+    "nl": "Hoofdgerecht"
+   }
+  },
+  "dessert": {
+   "cats": [
+    "dessert"
+   ],
+   "name": {
+    "bg": "Десерт",
+    "en": "Dessert",
+    "nl": "Dessert"
+   }
+  }
+ },
+ "weeks": [
+  {
+   "id": "week3",
+   "slots": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "default": [
+    "chorba-bob-leshta",
+    "piperki",
+    "biskvitena-torta"
+   ],
+   "title": {
+    "bg": "Седмично меню - 3 рецепти",
+    "en": "Weekly menu - 3 recipes",
+    "nl": "Weekmenu - 3 recepten"
+   },
+   "intro": {
+    "bg": "Супа или предястие, основно и десерт в една поръчка - с още 5% отстъпка от цената на сетовете.",
+    "en": "A soup or starter, a main dish and a dessert in one order - with another 5% off the price of the boxes.",
+    "nl": "Een soep of voorgerecht, een hoofdgerecht en een dessert in één bestelling - met nog eens 5% korting op de prijs van de boxen."
+   }
+  },
+  {
+   "id": "week4",
+   "slots": [
+    "salad",
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "default": [
+    "lyutika-chushki-domati",
+    "banitsa",
+    "kapama",
+    "buhtichki"
+   ],
+   "title": {
+    "bg": "Седмично меню - 4 рецепти",
+    "en": "Weekly menu - 4 recipes",
+    "nl": "Weekmenu - 4 recepten"
+   },
+   "intro": {
+    "bg": "Салата или разядка, супа или предястие, основно и десерт в една поръчка - с още 5% отстъпка от цената на сетовете.",
+    "en": "A salad or dip, a soup or starter, a main dish and a dessert in one order - with another 5% off the price of the boxes.",
+    "nl": "Een salade of dip, een soep of voorgerecht, een hoofdgerecht en een dessert in één bestelling - met nog eens 5% korting op de prijs van de boxen."
+   }
+  }
+ ]
+}

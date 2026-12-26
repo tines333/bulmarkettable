@@ -14,11 +14,18 @@ SITE = "https://bulmarkettable.nl/"
 I18N = json.loads((ROOT / "data/i18n.json").read_text(encoding="utf-8"))
 SETS = json.loads(Path(os.environ.get("SETS_FILE") or ROOT / "data/sets.json").read_text(encoding="utf-8"))
 e = html.escape
-VER = hashlib.md5(b"".join((ROOT/"assets"/f).read_bytes() for f in ("style.css", "app.js", "sky.js", "cart.js", "agent.js", "gotovi.js"))).hexdigest()[:8]
+VER = hashlib.md5(b"".join((ROOT/"assets"/f).read_bytes() for f in ("style.css", "app.js", "sky.js", "cart.js", "week.js", "agent.js", "gotovi.js"))).hexdigest()[:8]
 # „Ако не ви се готви“ - готови ястия (консерви и буркани), продукти от bulmarket24
 # Периоди с традиционни ястия (пости, Бъдни вечер): кои сетове се предлагат първи - app.js
 SEASONS = json.loads((ROOT / "data/seasons.json").read_text(encoding="utf-8"))
 GOTOVI = json.loads((ROOT / "data/gotovi.json").read_text(encoding="utf-8"))
+# Категориите на сетовете и седмичните менюта (3 и 4 рецепти, клиентът сменя ястията) - assets/week.js
+MENU = json.loads((ROOT / "data/menu.json").read_text(encoding="utf-8"))
+SETS = [s for s in SETS if not s.get("placeholder")]
+
+
+def cat(s):
+    return MENU["sets"].get(s["id"], "main")
 
 
 DISCOUNT = Decimal("0.05")  # всички сетове: 5% под сбора на продуктите поотделно
@@ -134,7 +141,7 @@ def set_section(s, T, lang, first):
     needs = "".join(f"<li>{e(n[lang])}{need_link(n, lang)}</li>" for n in s["needs"])
     steps = "".join(f"<li>{e(x)}</li>" for x in s["steps"][lang])
     return f'''
-<section class="set{' on' if first else ''}" id="set-{s["id"]}" data-type="{s["type"]}" data-weather="{' '.join(s.get("weather", []))}">
+<section class="set{' on' if first else ''}" id="set-{s["id"]}" data-type="{cat(s)}" data-weather="{' '.join(s.get("weather", []))}">
   <div class="hero">
     {photo(s, T)}
     <div>
@@ -157,26 +164,71 @@ def set_section(s, T, lang, first):
 
 
 def card(s, T, lang):
-    if s.get("placeholder"):
-        meta, price, btn = s["intro"][lang], "", f'<a class="btn sm" aria-disabled="true">{e(T["soon"])}</a>'
-    else:
-        meta = f'{T["single"]} · {tk(s, T, "meals").format(m=s["meals"], p=s["portions"])}'
-        price = price_html(s, lang, "p")
-        btn = f'<a class="btn sm view" data-id="{s["id"]}" href="#{s["id"]}">{e(T["view"])}</a>'
-    return f'''<div class="g" data-type="{s["type"]}">{photo(s, T)}<div class="t"><b>{e(s["title"][lang])}</b><div class="meta">{e(meta)}</div><div class="row"><span class="prices">{price}</span>{btn}</div></div></div>'''
+    meta = f'{MENU["cats"][cat(s)][lang]} · {tk(s, T, "meals").format(m=s["meals"], p=s["portions"])}'
+    price = price_html(s, lang, "p")
+    btn = f'<a class="btn sm view" data-id="{s["id"]}" href="#{s["id"]}">{e(T["view"])}</a>'
+    return f'''<div class="g" data-type="{cat(s)}">{photo(s, T)}<div class="t"><b>{e(s["title"][lang])}</b><div class="meta">{e(meta)}</div><div class="row"><span class="prices">{price}</span>{btn}</div></div></div>'''
 
 
 def mini(s, T, lang):
     ph = photo(s, T, "mph")
-    if s.get("placeholder"):
-        return f'<a class="mini soon" data-id="{s["id"]}" data-type="{s["type"]}" aria-disabled="true">{ph}<span><b>{e(s["title"][lang])}</b><small>{e(T["soon"])}</small></span></a>'
-    return f'<a class="mini" data-id="{s["id"]}" data-type="{s["type"]}" href="#{s["id"]}">{ph}<span><b>{e(s["title"][lang])}</b><small class="prices">{price_html(s, lang, "p")}</small></span></a>'
+    return f'<a class="mini" data-id="{s["id"]}" data-type="{cat(s)}" href="#{s["id"]}">{ph}<span><b>{e(s["title"][lang])}</b><small class="prices">{price_html(s, lang, "p")}</small></span></a>'
+
+
+# ---------- седмични менюта: ястията, цените и смяната се рисуват от assets/week.js ----------
+def week_prices(html_cls="price"):
+    return f'<span class="was w1"></span><span class="was w2"></span><span class="{html_cls} w3"></span>'
+
+
+def week_section(w, T, lang):
+    n = len(w["slots"])
+    return f"""
+<section class="set week" id="set-{w["id"]}" data-type="{w["id"]}" data-weather="">
+  <div class="hero">
+    <div class="ph mosaic m{n}" data-mosaic="{w["id"]}"></div>
+    <div>
+      <div class="kicker">{e(T["week_kicker"])}</div>
+      <h2>{e(w["title"][lang])}</h2>
+      <p class="intro">{e(w["intro"][lang])}</p>
+      <p class="week-note"><b>⇄</b> <span>{e(T["week_note"])}</span></p>
+      <div class="buy"><span class="prices">{week_prices()}</span>
+        <span class="qty"><button data-d="-1" aria-label="-">−</button><span>1</span><button data-d="1" aria-label="+">+</button></span>
+        <a class="btn order">{e(T["order"])}</a><button class="btn addcart" type="button">{e(T["add_cart"])}</button></div>
+      <p class="save"></p>
+      <a class="more-shop" href="{e(T["shop_base"])}">{e(T["shop_more"])}</a>
+    </div>
+  </div>
+  <div class="week-b"><h3>{e(T["week_dishes"])}</h3><div class="slots s{n}"></div>
+    <div class="box week-inc"><h3>{e(T["week_all_in"])}</h3><div class="winc"></div></div></div>
+</section>"""
+
+
+def week_card(w, T, lang):
+    return f"""<div class="g wk" data-type="{w["id"]}" data-week="{w["id"]}"><div class="ph mosaic m{len(w["slots"])}" data-mosaic="{w["id"]}"></div><div class="t"><b>{e(w["title"][lang])}</b><div class="meta">⇄ {e(T["week_card"].format(n=len(w["slots"])))}</div><div class="row"><span class="prices">{week_prices("p")}</span><a class="btn sm view" data-id="{w["id"]}" href="#{w["id"]}">{e(T["view"])}</a></div></div></div>"""
+
+
+def week_mini(w, T, lang):
+    return f"""<a class="mini wk" data-id="{w["id"]}" data-type="{w["id"]}" data-week="{w["id"]}" href="#{w["id"]}"><div class="mph mosaic m{len(w["slots"])}" data-mosaic="{w["id"]}"></div><span><b>{e(w["title"][lang])}</b><small class="prices">{week_prices("p")}</small></span></a>"""
+
+
+def week_data(T, lang):
+    """Данните за week.js: сетовете по категории с цените и местата в менютата."""
+    sets = {}
+    for s in SETS:
+        if not s.get("product_id") or not prices(s):
+            continue
+        reg, sale = prices(s)
+        live = LIVE.get(str(s["product_id"]))
+        sets[s["id"]] = {"pid": s["product_id"], "t": s["title"][lang], "img": "/" + pic(s["img"], lang), "cat": cat(s), "reg": reg, "sale": sale,
+                         "ok": bool(live.get("in_stock", True)) if live else True, "fact": tk(s, T, "meals").format(m=s["meals"], p=s["portions"])}
+    return {"extra": MENU["extra_discount"], "sets": sets,
+            "weeks": [{"id": w["id"], "def": w["default"], "slots": [{"cats": MENU["slots"][k]["cats"], "name": MENU["slots"][k]["name"][lang]} for k in w["slots"]]} for w in MENU["weeks"]]}
 
 
 def tabs(T, pre, here="sets"):
     """Филтрите на сетовете + зеленият таб „Ако не ви се готви“ (води към /gotovi/).
     На страницата с готовите ястия филтрите са линкове към началната (?f=…)."""
-    f = [("all", T["tab_all"]), ("single", T["tab_single"]), ("week3", T["tab_week3"]), ("week4", T["tab_week4"])]
+    f = [("all", T["tab_all"])] + [(k, c[T["html_lang"]]) for k, c in MENU["cats"].items()] + [("week3", T["tab_week3"]), ("week4", T["tab_week4"])]
     if here == "sets":
         on = ' class="on"'
         b = "".join(f'<button{on if k == "all" else ""} data-f="{k}">{e(t)}</button>' for k, t in f)
@@ -219,7 +271,7 @@ GEAR = '''<a class="gear" href="/admin" title="{t}" aria-label="{t}"><svg viewBo
 def js_texts(T, lang):
     js_t = {k: T[k] for k in ("wx_now", "wx_error", "wx_here", "wx", "feel", "days", "today", "shop_base", "rail_empty", "html_lang", "out_of_stock", "order", "add_cart", "cart_title", "cart_empty", "cart_total", "cart_order",
                                   "cart_back_bmt", "cart_back_shop", "added", "view_cart", "cart_error", "remove", "cart_sync",
-                                  "agent_title", "agent_sub", "agent_ph", "agent_send", "agent_greet", "agent_err", "agent_close")}
+                                  "agent_title", "agent_sub", "agent_ph", "agent_send", "agent_greet", "agent_err", "agent_close", "week_cart")}
     real = [s for s in SETS if not s.get("placeholder")]
     js_t["set_names"] = {str(x["product_id"]): x["title"][lang] for x in real if x.get("product_id")}
     js_t["seasons"] = [dict(x, label=x["label"][lang]) for x in SEASONS]
@@ -299,9 +351,11 @@ def page(lang):
     pre = LANGS[lang]
     real = [s for s in SETS if not s.get("placeholder")]
     sections = "".join(set_section(s, T, lang, i == 0) for i, s in enumerate(real))
-    cards = "".join(card(s, T, lang) for s in SETS)
-    # „Още сетове“: най-новите сетове първи (последните в sets.json), „Очаквайте скоро“ най-отзад
-    minis = "".join(mini(s, T, lang) for s in real[::-1] + [s for s in SETS if s.get("placeholder")])
+    sections += "".join(week_section(w, T, lang) for w in MENU["weeks"])
+    cards = "".join(week_card(w, T, lang) for w in MENU["weeks"]) + "".join(card(s, T, lang) for s in SETS)
+    # „Още сетове“: най-новите сетове първи (последните в sets.json), накрая седмичните менюта
+    minis = "".join(mini(s, T, lang) for s in real[::-1]) + "".join(week_mini(w, T, lang) for w in MENU["weeks"])
+    js = dict(js_texts(T, lang), menu=week_data(T, lang), **{k: v for k, v in T.items() if k.startswith("week_")})
     return f'''{head(T, T["meta_title"], T["meta_desc"], "", pic(real[0]["img"], lang))}
 <body>
 {topbar(T, lang)}
@@ -324,10 +378,11 @@ def page(lang):
 </main>
 <footer>{e(T["footer"])} <a class="geo" href="https://db-ip.com" rel="nofollow noopener">IP Geolocation by DB-IP</a>
   {GEAR.format(t=e(T["settings"]))}</footer>
-<script>window.BMT_I18N={json.dumps(js_texts(T, lang), ensure_ascii=False)};</script>
+<script>window.BMT_I18N={json.dumps(js, ensure_ascii=False)};</script>
 <script src="/assets/sky.js?v={VER}" defer></script>
-<script src="/assets/app.js?v={VER}" defer></script>
 <script src="/assets/cart.js?v={VER}" defer></script>
+<script src="/assets/week.js?v={VER}" defer></script>
+<script src="/assets/app.js?v={VER}" defer></script>
 <button class="sisi-fab" type="button" hidden aria-label="{e(T["agent_open"])}" title="{e(T["agent_open"])}"><img src="/assets/img/sisi-face.webp" alt="" width="60" height="60"></button>
 <script src="/assets/agent.js?v={VER}" defer></script>
 </body>

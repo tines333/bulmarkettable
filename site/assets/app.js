@@ -29,6 +29,7 @@ fetch('https://bulmarket24.nl/wp-json/bmt/v1/sets').then(r=>r.json()).then(L=>{
     });
     $$(`button.addcart[data-pid="${pid}"]`).forEach(b=>b.hidden=!c.in_stock);
   });
+  document.dispatchEvent(new CustomEvent('bmt-live',{detail:L||{}})); // седмичните менюта (week.js)
   suggest();
 }).catch(()=>{});
 
@@ -47,6 +48,7 @@ function season(d){
 const SEASON=season(NOW), inSeason=id=>SEASON?SEASON.sets.indexOf(id):-1;
 if(SEASON)$$('.set').forEach(s=>{if(inSeason(s.id.slice(4))>=0)s.querySelector('.kicker').textContent=SEASON.label});
 
+const isWeek=t=>/^week\d$/.test(t), inFilter=t=>isWeek(filter)?isWeek(t):filter==='all'?!isWeek(t):t===filter;
 const setOf=id=>document.getElementById('set-'+id);
 const inStock=id=>{const a=setOf(id)&&setOf(id).querySelector('a.order');if(!a)return false;const v=stock[a.dataset.pid];return v===undefined?!a.getAttribute('aria-disabled'):v};
 const fits=id=>feelNow&&(setOf(id).dataset.weather||'').split(' ').some(w=>w===feelNow||(rainNow&&w==='rain'));
@@ -60,7 +62,7 @@ function suggest(){
   const box=$('.minis');
   ranked(RAIL).forEach(id=>box.appendChild(box.querySelector(`.mini[data-id="${id}"]`)));
   if(!touched){
-    const ids=ranked([...$$('.set')].filter(s=>filter==='all'||s.dataset.type===filter).map(s=>s.id.slice(4)));
+    const ids=ranked([...$$('.set')].filter(s=>isWeek(filter)?s.dataset.type===filter:inFilter(s.dataset.type)).map(s=>s.id.slice(4)));
     const id=ids.find(inStock)||ids[0];
     if(id)showSet(id);
   }
@@ -69,7 +71,9 @@ function suggest(){
 function updRail(){
   let n=0;
   $$('.mini').forEach(m=>{
-    const ok=m.dataset.id!==current&&(filter==='all'||m.dataset.type===filter)&&n<3;
+    // при „Всички“ под трите сета стои и седмичното меню (без в постите - десертите не са постни)
+    if(filter==='all'&&isWeek(m.dataset.type)){m.hidden=!(m.dataset.id==='week3'&&current!=='week3'&&(!SEASON||SEASON.week));return}
+    const ok=m.dataset.id!==current&&inFilter(m.dataset.type)&&n<3;
     m.hidden=!ok; if(ok)n++;
   });
   const em=$('.rail-empty'); if(em)em.hidden=n>0;
@@ -129,21 +133,21 @@ $$('.tabs button').forEach(b=>b.addEventListener('click',()=>{
   $$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.f===filter));
   $$('.g').forEach(g=>g.style.display=(filter==='all'||g.dataset.type===filter)?'':'none');
   const cur=document.getElementById('set-'+current);
-  if(cur&&filter!=='all'&&cur.dataset.type!==filter){
-    const m=[...$$('.set')].find(s=>s.dataset.type===filter);
-    if(m){showSet(m.id.slice(4));return}
+  if(cur&&(filter==='all'?isWeek(cur.dataset.type):cur.dataset.type!==filter)){
+    const ids=ranked([...$$('.set')].filter(s=>isWeek(filter)?s.dataset.type===filter:inFilter(s.dataset.type)).map(s=>s.id.slice(4)));
+    if(ids.length){showSet(ids.find(inStock)||ids[0]);return}
   }
   updRail();
 }));
 
 const open=(e,id)=>{e.preventDefault();touched=true;history.replaceState(null,'','#'+id);showSet(id,true)};
 $$('.g a.view').forEach(a=>a.addEventListener('click',e=>open(e,a.dataset.id)));
-$$('.mini:not(.soon)').forEach(a=>a.addEventListener('click',e=>open(e,a.dataset.id)));
-$$('.mini.soon').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+document.addEventListener('bmt-open',e=>{touched=true;history.replaceState(null,'','#'+e.detail);showSet(e.detail,true)}); // „Виж рецептата“ в менюто
+$$('.mini').forEach(a=>a.addEventListener('click',e=>open(e,a.dataset.id)));
 if(location.hash&&setOf(location.hash.slice(1)))showSet(location.hash.slice(1));
 else touched=false;
 suggest();
-/* ?f=single / week3 / week4 - идва от табовете на „Ако не ви се готви“ */
+/* ?f=<категория> / week3 / week4 - идва от табовете на „Ако не ви се готви“ */
 const f0=Q.get('f'),fb=f0&&document.querySelector(`.tabs button[data-f="${f0}"]`);
 if(fb)fb.click();
 })();

@@ -24,7 +24,16 @@ async function api(path,method,body,useTok){
 /* Store API пази количката само ако пишем с вече даден token - затова първо GET */
 async function ready(){if(!tok)await api('/cart')}
 async function load(){cart=await api('/cart');render();return cart}
-async function add(pid,qty){await ready();cart=await api('/cart/add-item','POST',{id:+pid,quantity:qty});render();return cart}
+async function add(pid,qty,week){await ready();cart=await api('/cart/add-item','POST',{id:+pid,quantity:qty,...(week?{bmt_week:week}:{})});render();return cart}
+/* седмично меню: bmt_week = „week3:<id>-<id>-<id>“ - по него bulmarket24 дава още 5% (Code Snippet „седмични менюта“).
+   Ако някой от сетовете не влезе, добавените дотук се махат. */
+async function addWeek(week,pids,qty){
+  const was={};((cart&&cart.items)||[]).forEach(i=>was[i.key]=i.quantity);
+  try{for(const p of pids)await add(p,qty,week)}
+  catch(e){for(const i of (cart&&cart.items)||[])if(weekOf(i)===week&&i.quantity!==(was[i.key]||0))await setQty(i.key,was[i.key]||0).catch(()=>{});throw e}
+}
+const weekOf=i=>((i.item_data||[]).find(d=>(d.name||d.key)==='bmt_week')||{}).value||'';
+const weekOn=i=>(i.item_data||[]).some(d=>(d.name||d.key)==='bmt_week_on');
 async function setQty(key,qty){cart=await api(qty>0?'/cart/update-item':'/cart/remove-item','POST',qty>0?{key,quantity:qty}:{key});render()}
 
 /* ---------- чекмеджето ---------- */
@@ -60,7 +69,7 @@ function render(){
     const max=(i.quantity_limits&&i.quantity_limits.maximum)||99;
     return `<div class="ci" data-key="${i.key}">
       <div class="ci-img"${img?` style="background-image:url('${img}')"`:''}></div>
-      <div class="ci-b"><a class="ci-n" href="${i.permalink}">${name.replace(/</g,'&lt;')}</a>
+      <div class="ci-b"><a class="ci-n" href="${i.permalink}">${name.replace(/</g,'&lt;')}</a>${weekOn(i)?`<small class="ci-w">⇄ ${T.week_cart}</small>`:''}
         <div class="ci-r"><span class="qty"><button data-q="${i.quantity-1}" aria-label="-">−</button><span>${i.quantity}</span><button data-q="${Math.min(max,i.quantity+1)}" aria-label="+">+</button></span>
         <b>${money(line,cu)}</b></div></div>
       <button class="ci-x" data-q="0" type="button" title="${T.remove}" aria-label="${T.remove}">×</button></div>`;
@@ -87,7 +96,7 @@ function toast(){
     t.querySelector('button').onclick=()=>{t.classList.remove('on');open()};document.body.appendChild(t)}
   t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4000);
 }
-$$('button.addcart').forEach(b=>b.addEventListener('click',async()=>{
+$$('button.addcart[data-pid]').forEach(b=>b.addEventListener('click',async()=>{
   b.disabled=true;
   try{await add(b.dataset.pid,qtyOf(b));toast()}catch(e){alert(T.cart_error)}
   b.disabled=false;
@@ -119,11 +128,12 @@ async function init(){
     save(nt);
     if(old&&uid(old)&&uid(old)!==uid(nt)){
       /* друга количка: това, което е било избрано тук, се добавя към нея */
-      try{const oc=await api('/cart','GET',null,old);for(const i of oc.items)await api('/cart/add-item','POST',{id:i.id,quantity:i.quantity})}catch(e){}
+      try{const oc=await api('/cart','GET',null,old);for(const i of oc.items)await api('/cart/add-item','POST',{id:i.id,quantity:i.quantity,...(weekOf(i)?{bmt_week:weekOf(i)}:{})})}catch(e){}
     }
   }
   if(tok)await load();
 }
+window.BMTCart={addWeek,toast,go:()=>{location.href=shopUrl('kolichka/')}};
 init().catch(()=>{});
 /* върнал се е от bulmarket24 в същия раздел - опресни бройката */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tok)load().catch(()=>{})});

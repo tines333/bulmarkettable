@@ -1,13 +1,13 @@
 [
   {
-    "id": "praznici", "from": "12-25", "to": "12-31",
+    "id": "praznici", "from": "12-25", "to": "12-31", "week": true,
     "label": {"bg": "Сет за празниците", "en": "A box for the holidays", "nl": "Een box voor de feestdagen"},
-    "sets": ["banitsa", "meze"]
+    "sets": ["banitsa", "kapama", "meze"]
   },
   {
-    "id": "nova-godina", "from": "01-01", "to": "01-01",
+    "id": "nova-godina", "from": "01-01", "to": "01-01", "week": true,
     "label": {"bg": "Сет за празниците", "en": "A box for the holidays", "nl": "Een box voor de feestdagen"},
-    "sets": ["banitsa", "meze"]
+    "sets": ["banitsa", "kapama", "meze"]
   },
   {
     "id": "badni-vecher", "from": "12-24", "to": "12-24",

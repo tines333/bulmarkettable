@@ -1449,6 +1449,169 @@
     "rev": 1
   },
   {
+    "id": "kapama",
+    "type": "single",
+    "product_id": 18462,
+    "price": 32.85,
+    "img": "assets/img/kapama.webp",
+    "minutes": 240,
+    "meals": 2,
+    "portions": 4,
+    "weather": [
+      "cold",
+      "cool",
+      "rain"
+    ],
+    "recipe_url": "https://bulmarket24.nl/retsepti/novogodishna-kapama-sas-sarmi-i-nadenitsa/",
+    "title": {
+      "bg": "Новогодишна капама със сарми и наденица",
+      "en": "New Year's kapama with sarmi and sausage",
+      "nl": "Nieuwjaarskapama met sarmi en worst"
+    },
+    "intro": {
+      "bg": "Празничното ястие на България - сърми с кайма и ориз, кисело зеле и наденица, печени бавно три часа в глинен съд.",
+      "en": "Bulgaria's festive dish - cabbage rolls with minced meat and rice, sauerkraut and sausage, baked slowly for three hours in a clay pot.",
+      "nl": "Het feestgerecht van Bulgarije - koolrolletjes met gehakt en rijst, zuurkool en worst, drie uur langzaam gegaard in een aardewerken pot."
+    },
+    "includes": [
+      {
+        "pid": 9449,
+        "qty": "1680 g",
+        "price": 5.6,
+        "bg": "Зелеви листа туршия Попа",
+        "en": "Popa pickled cabbage leaves",
+        "nl": "Popa ingelegde koolbladeren"
+      },
+      {
+        "pid": 1500,
+        "qty": "500 g",
+        "price": 6.6,
+        "bg": "Кайма смес Интермес, замразена",
+        "en": "Intermes mixed minced meat, frozen",
+        "nl": "Intermes gemengd gehakt, bevroren"
+      },
+      {
+        "pid": 2049,
+        "qty": "880 g",
+        "price": 9.7,
+        "bg": "Наденица Родопска Кен",
+        "en": "Ken Rodopska sausage",
+        "nl": "Ken Rodopska-worst"
+      },
+      {
+        "pid": 7692,
+        "qty": "500 g",
+        "price": 1.6,
+        "bg": "Ориз Бисерен Кръстев",
+        "en": "Krastev Biseren rice",
+        "nl": "Krastev Biseren-rijst"
+      },
+      {
+        "pid": 9602,
+        "qty": "80 g",
+        "price": 5.35,
+        "bg": "Сушени сладки чушки Био НЛ",
+        "en": "Bio NL dried sweet peppers",
+        "nl": "Bio NL gedroogde zoete paprika's"
+      },
+      {
+        "pid": 1374,
+        "qty": "1 kg",
+        "price": 1.75,
+        "bg": "Лук",
+        "en": "Onions",
+        "nl": "Uien"
+      },
+      {
+        "pid": 4220,
+        "qty": "50 g",
+        "price": 1.15,
+        "bg": "Червен пипер сладък",
+        "en": "Sweet paprika",
+        "nl": "Zoet paprikapoeder"
+      },
+      {
+        "pid": 3220,
+        "qty": "10 g",
+        "price": 0.55,
+        "bg": "Черен пипер млян",
+        "en": "Ground black pepper",
+        "nl": "Gemalen zwarte peper"
+      },
+      {
+        "pid": 3253,
+        "qty": "6 g",
+        "price": 0.55,
+        "bg": "Дафинов лист",
+        "en": "Bay leaves",
+        "nl": "Laurierblad"
+      }
+    ],
+    "needs": [
+      {
+        "bg": "Дълбок глинен съд или тенджера за фурна с капак - 4-5 л",
+        "en": "A deep clay pot or ovenproof pan with a lid - 4-5 l",
+        "nl": "Een diepe aardewerken pot of ovenpan met deksel - 4-5 l"
+      },
+      {
+        "bg": "Олио или свинска мас - 3 с.л.",
+        "en": "Sunflower oil or lard - 3 tbsp",
+        "nl": "Zonnebloemolie of reuzel - 3 el"
+      },
+      {
+        "bg": "Сол",
+        "en": "Salt",
+        "nl": "Zout"
+      },
+      {
+        "bg": "Праз - 1 стрък (по желание)",
+        "en": "1 leek (optional)",
+        "nl": "1 prei (naar wens)"
+      },
+      {
+        "bg": "Свински пържоли или пилешки бутчета - 500 г (по желание)",
+        "en": "Pork steaks or chicken drumsticks - 500 g (optional)",
+        "nl": "Varkenslapjes of kippenpoten - 500 g (naar wens)"
+      }
+    ],
+    "steps": {
+      "bg": [
+        "Размрази каймата в хладилника от вечерта. Накисни 5-6 сушени чушки в топла вода за 30 минути.",
+        "Изплакни зелевите листа. Ако са много солени, ги остави за 20 минути в студена вода. Изрежи твърдите жилки.",
+        "Нарежи на ситно 3 глави лук и ги запържи в мазнината. Добави 200 г измит ориз и бъркай, докато стане прозрачен.",
+        "Свали от огъня, сложи 1 с.л. червен пипер, половин ч.л. черен пипер и каймата и омеси.",
+        "Завий 12-14 сърми, не много стегнато, защото оризът набъбва. Останалите листа нарежи на ленти.",
+        "Постели половината нарязано зеле в съда и нареди сърмите. Ако слагаш месо, то е следващият слой. Покрий с останалото зеле.",
+        "Нарежи наденицата на едри парчета и я сложи отгоре с чушките и 2 дафинови листа. Налей топла вода до средата на съда.",
+        "Захлупи и печи 3 часа на 160 градуса. Проверявай от време на време и долей малко топла вода, ако е нужно.",
+        "Махни капака за последните 15-20 минути, за да се зачерви наденицата. Опитай и посоли само ако трябва - зелето е солено."
+      ],
+      "en": [
+        "Thaw the minced meat in the fridge overnight. Soak 5-6 dried peppers in warm water for 30 minutes.",
+        "Rinse the cabbage leaves. If they are very salty, leave them in cold water for 20 minutes. Cut out the hard ribs.",
+        "Finely chop 3 onions and fry them in the oil or lard. Add 200 g of rinsed rice and stir until it turns translucent.",
+        "Take off the heat, add 1 tbsp of sweet paprika, half a tsp of black pepper and the minced meat and mix well.",
+        "Roll 12-14 sarmi, not too tightly, because the rice swells. Cut the remaining leaves into strips.",
+        "Spread half of the sliced cabbage in the pot and arrange the sarmi on top. If you use extra meat, it goes in next. Cover with the rest of the cabbage.",
+        "Cut the sausage into large pieces and put it on top with the peppers and 2 bay leaves. Pour in warm water to halfway up the pot.",
+        "Cover and bake for 3 hours at 160 degrees. Check now and then and add a little warm water if needed.",
+        "Take the lid off for the last 15-20 minutes so the sausage browns. Taste and add salt only if needed - the cabbage is salty."
+      ],
+      "nl": [
+        "Laat het gehakt een nacht ontdooien in de koelkast. Week 5-6 gedroogde paprika's 30 minuten in warm water.",
+        "Spoel de koolbladeren af. Zijn ze erg zout, leg ze dan 20 minuten in koud water. Snijd de harde nerven weg.",
+        "Snipper 3 uien fijn en fruit ze in het vet. Voeg 200 g gewassen rijst toe en roer tot die glazig is.",
+        "Haal van het vuur, voeg 1 el paprikapoeder, een halve tl zwarte peper en het gehakt toe en kneed goed.",
+        "Rol 12-14 sarmi, niet te strak, want de rijst zet uit. Snijd de rest van de bladeren in repen.",
+        "Verdeel de helft van de gesneden kool over de bodem van de pot en leg de sarmi erop. Gebruik je extra vlees, dan komt dat nu. Dek af met de rest van de kool.",
+        "Snijd de worst in grote stukken en leg die bovenop met de paprika's en 2 laurierblaadjes. Giet er warm water bij tot de helft van de pot.",
+        "Doe het deksel erop en laat 3 uur garen op 160 graden. Kijk af en toe en giet zo nodig wat warm water bij.",
+        "Haal het deksel er de laatste 15-20 minuten af, zodat de worst bruin wordt. Proef en voeg alleen zout toe als het nodig is - de kool is al zout."
+      ]
+    },
+    "rev": 1
+  },
+  {
     "id": "week3",
     "type": "week3",
     "placeholder": true,

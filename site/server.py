@@ -495,6 +495,7 @@ bulmarkettable.nl е сайт със сетове по рецепта: всек�
 - Поръчка до 14:00 (пон-пет) или до 12:00 (събота) тръгва в същия ден. Неделя е неработен ден.
 - Плащането става в bulmarket24.nl при завършване на поръчката.
 - Цената на сета е сборът на продуктите, задраскан, и цена с 5% отстъпка.
+- Седмично меню: 3 рецепти (супа или предястие, основно, десерт) - https://bulmarkettable.nl/#week3, или 4 рецепти (и салата или разядка) - https://bulmarkettable.nl/#week4. Клиентът сменя всяко ястие с бутона „Смени“ и цената се променя веднага. Менюто е с още 5% отстъпка върху цената на сетовете в него (важи, докато всички сетове от менюто са в кошницата в еднакъв брой).
 Магазин: Heezerweg 137, 5614 HD Eindhoven. Телефон {SHOP_PHONE}, имейл bulmarket.nl@gmail.com."""
 
 
@@ -510,7 +511,7 @@ def agent_knowledge():
     """Сетовете от /data (каквото е на сайта) + живите цени; обновява се на 30 мин. (иначе кешът при Claude се пази)."""
     if agent_kb["text"] and time.time() - agent_kb["t"] < 1800:
         return agent_kb["text"]
-    live, out = live_prices(), []
+    live, out, menu = live_prices(), [], load_json(ROOT / "data/menu.json")
     for s in load_json(SETS_FILE):
         if s.get("placeholder"):
             continue
@@ -524,7 +525,7 @@ def agent_knowledge():
         inc = "; ".join(f'{g[0]["bg"]} {(str(len(g)) + " × ") if len(g) > 1 else ""}{g[0]["qty"]}' for g in grp.values())
         out.append(
             f'## {s["title"]["bg"]} (EN: {s["title"]["en"]}; NL: {s["title"]["nl"]}){stock}\n'
-            f'Адрес: https://bulmarkettable.nl/#{s["id"]}\nЦена: {price}\n'
+            f'Адрес: https://bulmarkettable.nl/#{s["id"]}\nКатегория: {menu["cats"][menu["sets"].get(s["id"], "main")]["bg"]}\nЦена: {price}\n'
             + (f'Мезе за {s["portions"]} души – без готвене, само се нарязва.\n' if s.get("kind") == "meze" else
                f'{s["meals"]} хранения × {s["portions"]} порции, около {s["minutes"]} мин.\n') +
             f'Описание: {s["intro"]["bg"]}\nВ сета: {inc}\n'
@@ -924,11 +925,11 @@ class H(BaseHTTPRequestHandler):
         return self.send(204, b"", headers=h)
 
     def api_sets(self):
-        out = []
+        out, cats = [], load_json(ROOT / "data/menu.json")["sets"]
         for s in load_json(SETS_FILE):
             if s.get("placeholder") or not s.get("product_id"):
                 continue
-            out.append({"id": s["id"], "product_id": s["product_id"], "items": [i["pid"] for i in s.get("includes", []) if i.get("pid")]})
+            out.append({"id": s["id"], "product_id": s["product_id"], "cat": cats.get(s["id"], "main"), "items": [i["pid"] for i in s.get("includes", []) if i.get("pid")]})
         self.json(200, out, {"Cache-Control": "public, max-age=30", "Access-Control-Allow-Origin": "*"})
 
     def file(self, f, cache, base=None):
