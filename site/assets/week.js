@@ -7,20 +7,19 @@ const T=window.BMT_I18N, M=T.menu; if(!M)return;
 const $$=(s,r)=>(r||document).querySelectorAll(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=c=>{const s=(c/100).toFixed(2);return (T.html_lang==='en'?s:s.replace('.',','))+' €'};
 const cents=v=>Math.round(v*100), week=c=>Math.floor((c*Math.round((1-M.extra)*100)+50)/100);
-const KEY='bmt_week';
-let saved={}; try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+try{localStorage.removeItem('bmt_week')}catch(e){} // смените вече не се помнят (старите записи се чистят)
 const S=id=>M.sets[id];
 const optsOf=sl=>Object.keys(M.sets).filter(id=>sl.cats.includes(S(id).cat));
 const ALL=Object.keys(M.sets), pick={};
 const qty=w=>+document.querySelector(`#set-${w.id} .qty span`).textContent||1;
 
-/* начално меню: последно избраното от човека, иначе това от menu.json; изчерпан сет се сменя с наличен */
+/* менюто тръгва от нашето предложение (menu.json); изчерпан сет се сменя с наличен.
+   Смените важат, докато човекът е на менюто - reset() връща предложението (в кошницата остава каквото е избрал) */
 function init(){
   M.weeks.forEach(w=>{
-    const old=saved[w.id]||[];
     pick[w.id]=w.slots.map((sl,k)=>{
       const o=optsOf(sl), good=id=>id&&S(id)&&S(id).ok; // sl.cats е само за началото; човекът може да избере всичко
-      return [pick[w.id]&&pick[w.id][k],old[k],w.def[k]].find(good)||o.find(good)||ALL.find(good)||o[0];
+      return [pick[w.id]&&pick[w.id][k],w.def[k]].find(good)||o.find(good)||ALL.find(good)||o[0];
     });
   });
 }
@@ -74,7 +73,7 @@ function choose(w,k,from){
     Object.keys(M.cats).map(c=>{const o=ALL.filter(i=>S(i).cat===c);return o.length?`<h4>${esc(M.cats[c])}</h4><div class="opts-l">${o.map(opt).join('')}</div>`:''}).join('')+`</div>`;
   dlg.onclick=e=>{
     const o=e.target.closest('.opt');
-    if(o){ids[k]=o.dataset.id;saved[w.id]=ids;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(_){}draw(w);dlg.close()}
+    if(o){ids[k]=o.dataset.id;draw(w);dlg.close()}
     else if(e.target===dlg||e.target.closest('.pick-x'))dlg.close();
   };
   dlg.showModal();document.body.classList.add('noscroll');
@@ -82,6 +81,18 @@ function choose(w,k,from){
 }
 dlg.addEventListener('close',()=>{document.body.classList.remove('noscroll');if(back)back()});
 const drawAll=()=>M.weeks.forEach(draw);
+
+function reset(id){
+  const w=M.weeks.find(x=>x.id===id);if(!w)return;
+  delete pick[id];document.querySelector(`#set-${id} .qty span`).textContent=1;
+  init();draw(w);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('.tabs button[data-f],.mini[data-week],.g a.view');
+  if(b)reset(b.dataset.f||b.dataset.id);
+},true);
+/* върнат с „Назад“ от друга страница: браузърът пази старото състояние */
+window.addEventListener('pageshow',e=>{if(e.persisted)M.weeks.forEach(w=>reset(w.id))});
 
 M.weeks.forEach(w=>{
   const box=document.getElementById('set-'+w.id);
